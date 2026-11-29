@@ -15,8 +15,8 @@ node_modules/
 .eas-inspect-archive/
 
 # Generated native/build output
-android/
-ios/
+/android/
+/ios/
 web-build/
 dist/
 build/

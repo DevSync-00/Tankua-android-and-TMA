@@ -420,7 +420,9 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const loginWithTelegramNative = async (idToken, nonce) => {
+  // Sends either { idToken, nonce } (native SDK) or { code, codeVerifier, redirectUri }
+  // (in-app WebView, PKCE) to the telegram-oidc edge function and attaches the session.
+  const completeTelegramOidcLogin = async (payload) => {
     try {
       const supabaseUrl =
         process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://dotjlikaurcjwabarqcy.supabase.co';
@@ -447,7 +449,7 @@ export const AuthProvider = ({ children }) => {
             'apikey': supabaseAnonKey,
             'Authorization': `Bearer ${supabaseAnonKey}`,
           },
-          body: JSON.stringify({ idToken, nonce }),
+          body: JSON.stringify(payload),
           signal: controller.signal,
         });
       } catch (fetchErr) {
@@ -518,6 +520,11 @@ export const AuthProvider = ({ children }) => {
       throw new Error(error.message || 'Telegram OIDC login failed. Please try again.');
     }
   };
+
+  const loginWithTelegramNative = (idToken, nonce) => completeTelegramOidcLogin({ idToken, nonce });
+
+  const loginWithTelegramCode = ({ code, codeVerifier, redirectUri }) =>
+    completeTelegramOidcLogin({ code, codeVerifier, redirectUri });
 
   const logout = async () => {
     try {
@@ -630,6 +637,7 @@ export const AuthProvider = ({ children }) => {
         loginWithGoogle,
         loginWithTelegram,
         loginWithTelegramNative,
+        loginWithTelegramCode,
         logout,
         deleteAccount,
         updateProfile,

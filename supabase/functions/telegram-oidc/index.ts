@@ -6,6 +6,61 @@ const cors = {
   'Access-Control-Allow-Headers': 'authorization, apikey, content-type',
 };
 
+const DEFAULT_WEB_REDIRECT_URIS = ['https://www.tankua.co/auth/telegram/callback'];
+
+async function exchangeAuthorizationCode(params: {
+  code: string;
+  codeVerifier: string;
+  redirectUri: string;
+  clientId: string;
+}): Promise<string> {
+  const clientSecret = Deno.env.get('TELEGRAM_OIDC_CLIENT_SECRET');
+  if (!clientSecret) {
+    throw new Error('Telegram web sign-in is not configured on server (missing client secret)');
+  }
+
+  const allowedRedirects = (Deno.env.get('TELEGRAM_OIDC_REDIRECT_URIS') || '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean);
+  const redirects = allowedRedirects.length ? allowedRedirects : DEFAULT_WEB_REDIRECT_URIS;
+  if (!redirects.includes(params.redirectUri)) {
+    throw new Error('Unexpected Telegram redirect URI');
+  }
+  if (!params.codeVerifier) {
+    throw new Error('Missing PKCE code verifier');
+  }
+
+  const response = await fetch('https://oauth.telegram.org/token', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Authorization: `Basic ${btoa(`${params.clientId}:${clientSecret}`)}`,
+    },
+    body: new URLSearchParams({
+      grant_type: 'authorization_code',
+      code: params.code,
+      redirect_uri: params.redirectUri,
+      client_id: params.clientId,
+      code_verifier: params.codeVerifier,
+    }),
+  });
+
+  const text = await response.text();
+  let payload: { id_token?: string; error?: string; error_description?: string } = {};
+  try {
+    payload = JSON.parse(text);
+  } catch {
+    // fall through with empty payload
+  }
+
+  if (!response.ok || !payload.id_token) {
+    const reason = payload.error_description || payload.error || `HTTP ${response.status}`;
+    throw new Error(`Telegram code exchange failed: ${reason}`);
+  }
+  return payload.id_token;
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: cors });
@@ -30,13 +85,28 @@ Deno.serve(async (req) => {
       throw new Error('Telegram OIDC service is not configured on server');
     }
 
-    const { idToken, nonce } = await req.json();
+    const body = await req.json();
+    let idToken: string | undefined = body.idToken;
+    let nonce: string | null = body.nonce || null;
+
+    // In-app WebView sign-in sends an authorization code (PKCE) instead of an
+    // id_token. Exchange it server-side, where the client secret lives.
+    if (!idToken && body.code) {
+      idToken = await exchangeAuthorizationCode({
+        code: String(body.code),
+        codeVerifier: String(body.codeVerifier || ''),
+        redirectUri: String(body.redirectUri || ''),
+        clientId: Deno.env.get('TELEGRAM_OIDC_WEB_CLIENT_ID') || '8974307872',
+      });
+      nonce = null;
+    }
+
     if (!idToken) {
       throw new Error('Missing idToken in request payload');
     }
 
     // 1. Verify RS256 JWKS signature and OIDC token claims
-    const claims = await verifyTelegramOIDC(idToken, nonce || null, allowedAudiences);
+    const claims = await verifyTelegramOIDC(idToken, nonce, allowedAudiences);
     const telegramId = claims.id || Number(claims.sub);
     if (!telegramId) {
       throw new Error('Could not extract valid Telegram user ID from token');

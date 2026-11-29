@@ -63,6 +63,33 @@ const withTelegramLogin = (config) => {
     return cfg;
   });
 
+  // The Telegram Login SDK is published on GitHub Packages. Gradle 9 resolves the
+  // module's dependencies with the root project's repositories, so the repo has to
+  // be declared there; android/ is regenerated on EAS, so inject it at prebuild.
+  updatedConfig = withProjectBuildGradle(updatedConfig, (cfg) => {
+    const repoUrl = 'https://maven.pkg.github.com/TelegramMessenger/telegram-login-android';
+    if (cfg.modResults.language !== 'groovy' || cfg.modResults.contents.includes(repoUrl)) {
+      return cfg;
+    }
+    const anchor = /allprojects\s*\{\s*repositories\s*\{/;
+    if (!anchor.test(cfg.modResults.contents)) {
+      throw new Error('withTelegramLogin: could not find allprojects.repositories in android/build.gradle');
+    }
+    cfg.modResults.contents = cfg.modResults.contents.replace(
+      anchor,
+      (match) => `${match}
+    maven {
+      url = uri("${repoUrl}")
+      content { includeGroup("org.telegram") }
+      credentials {
+        username = project.findProperty("gpr.user") ?: System.getenv("GITHUB_USERNAME") ?: ""
+        password = project.findProperty("gpr.key") ?: System.getenv("GITHUB_TOKEN") ?: ""
+      }
+    }`,
+    );
+    return cfg;
+  });
+
   return updatedConfig;
 };
 
@@ -80,11 +107,6 @@ export default ({ config }) => {
       orientation: 'portrait',
       icon: './assets/icon.png',
       userInterfaceStyle: 'automatic',
-      splash: {
-        image: './assets/splash.png',
-        resizeMode: 'contain',
-        backgroundColor: '#FFB800',
-      },
       assetBundlePatterns: ['**/*'],
       ios: {
         supportsTablet: true,
@@ -109,6 +131,10 @@ export default ({ config }) => {
       },
       plugins: [
         '@react-native-google-signin/google-signin',
+        'expo-font',
+        'expo-sharing',
+        'expo-status-bar',
+        'expo-web-browser',
         [
           'expo-notifications',
           {
@@ -138,7 +164,6 @@ export default ({ config }) => {
             android: {
               enableMinifyInReleaseBuilds: false,
               enableShrinkResourcesInReleaseBuilds: false,
-              ndkVersion: '27.1.12297006',
             },
           },
         ],

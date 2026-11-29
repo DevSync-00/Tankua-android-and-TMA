@@ -89,18 +89,16 @@ export async function verifyTelegramOIDC(
 
   // Fetch JWKS and locate matching key
   const jwks = await fetchJWKS();
-  const matchingKey = jwks.keys.find((k) => k.kid === header.kid);
-  if (!matchingKey) {
+  let targetKey = jwks.keys.find((k) => k.kid === header.kid);
+  if (!targetKey) {
     // Retry once with fresh cache on kid miss
     jwksCache = null;
     const freshJwks = await fetchJWKS();
-    const freshKey = freshJwks.keys.find((k) => k.kid === header.kid);
-    if (!freshKey) {
+    targetKey = freshJwks.keys.find((k) => k.kid === header.kid);
+    if (!targetKey) {
       throw new Error(`Public key with kid '${header.kid}' not found in Telegram JWKS`);
     }
   }
-
-  const targetKey = matchingKey || jwks.keys[0];
 
   // Import CryptoKey for RSASSA-PKCS1-v1_5 SHA-256
   const cryptoKey = await crypto.subtle.importKey(
