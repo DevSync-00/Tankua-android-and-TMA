@@ -1,14 +1,26 @@
 import Constants from 'expo-constants';
-import {
-  GoogleSignin,
-  isSuccessResponse,
-  statusCodes,
-} from '@react-native-google-signin/google-signin';
 import { supabase } from '../config/supabase';
+
+// The Google Sign-In package looks up its native module as soon as it is
+// imported and throws when the module is missing (Expo Go, web). Load it
+// lazily so the rest of the app still starts; only Google sign-in is disabled.
+let googleSignInModule = null;
+try {
+  googleSignInModule = require('@react-native-google-signin/google-signin');
+} catch (error) {
+  console.warn('[googleAuth] Google Sign-In native module is not available in this build.');
+}
+
+const { GoogleSignin, isSuccessResponse, statusCodes = {} } = googleSignInModule || {};
 
 const webClientId = Constants.expoConfig?.extra?.googleWebClientId;
 
+export function isGoogleSignInAvailable() {
+  return Boolean(GoogleSignin);
+}
+
 export function configureGoogleSignIn() {
+  if (!GoogleSignin) return;
   if (!webClientId) {
     throw new Error('Google Sign-In is not configured for this build.');
   }
@@ -19,6 +31,9 @@ export function configureGoogleSignIn() {
 }
 
 export async function signInWithGoogle() {
+  if (!GoogleSignin) {
+    throw new Error('Google Sign-In is not available in this build. Use a development or release build.');
+  }
   try {
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
     const response = await GoogleSignin.signIn();

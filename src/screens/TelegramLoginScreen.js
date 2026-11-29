@@ -27,6 +27,7 @@ import {
   isNativeTelegramLoginSupported,
   performTelegramNativeLogin,
 } from '../services/telegramNativeAuth';
+import { createTelegramAuthRequest, parseTelegramRedirect } from '../services/telegramWebAuth';
 
 // ---------------------------------------------------------------------------
 // Flow overview:
@@ -34,15 +35,15 @@ import {
 //   1. Taps Telegram button -> performTelegramNativeLogin() launches native SDK intent.
 //   2. User authenticates inside Telegram app -> App Link callback fires -> id_token returned.
 //   3. POST id_token to Edge Function (/functions/v1/telegram-oidc) -> session set.
-//  Fallback Flow (WebView/Browser):
-//   1. Open oauth.telegram.org/auth?bot_id=...&origin=...&return_to=...
-//   2. User authenticates in web/app -> Telegram redirects to return_to with #tgAuthResult=...
-//   3. Intercept payload, decode, POST to /functions/v1/telegram-auth -> session set.
+//  WebView Flow (OpenID Connect authorization code + PKCE):
+//   1. Load oauth.telegram.org/auth?response_type=code&client_id=...&redirect_uri=...
+//   2. User confirms in Telegram -> page redirects to redirect_uri?code=...&state=...
+//   3. Intercept that redirect, POST code + verifier to /functions/v1/telegram-oidc -> session set.
+//  The redirect URI must be listed in @BotFather mini app -> Login Widget -> Redirect URIs.
 // ---------------------------------------------------------------------------
 
 const BOT_ID = process.env.EXPO_PUBLIC_TELEGRAM_BOT_ID ?? '';
 const AUTH_MODE = process.env.EXPO_PUBLIC_TELEGRAM_AUTH_MODE || 'native';
-const BOT_USERNAME = process.env.EXPO_PUBLIC_TELEGRAM_BOT_USERNAME || 'tankuaverifybot';
 
 const TelegramIcon = ({ size = 28, color = '#FFFFFF' }) => (
   <Svg width={size} height={size} viewBox="0 0 640 640">
@@ -53,50 +54,13 @@ const TelegramIcon = ({ size = 28, color = '#FFFFFF' }) => (
   </Svg>
 );
 
-const getWidgetHtml = () => `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <style>
-    body {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #FFFFFF;
-      font-family: -apple-system, Roboto, sans-serif;
-    }
-  </style>
-  <script type="text/javascript">
-    function onTelegramAuth(user) {
-      if (window.ReactNativeWebView) {
-        window.ReactNativeWebView.postMessage(JSON.stringify({
-          type: 'TELEGRAM_AUTH_USER',
-          user: user
-        }));
-      }
-    }
-  </script>
-</head>
-<body>
-  <script async src="https://telegram.org/js/telegram-widget.js?22"
-          data-telegram-login="${BOT_USERNAME}"
-          data-size="large"
-          data-radius="14"
-          data-onauth="onTelegramAuth(user)"
-          data-request-access="write"></script>
-</body>
-</html>
-`;
-
+// Keep Telegram's pages in this WebView: open popups and target=_blank links in place.
 const INJECTED_JS = `
 (function() {
   try {
     window.open = function(url) {
       if (url) window.location.href = url;
+      return null;
     };
     document.addEventListener('click', function(e) {
       var a = e.target && e.target.closest && e.target.closest('a');
@@ -105,75 +69,13 @@ const INJECTED_JS = `
       }
     }, true);
   } catch(e) {}
-  try {
-    document.cookie.split(';').forEach(function(c) {
-      var name = c.trim().split('=')[0];
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.telegram.org';
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/domain=oauth.telegram.org';
-      document.cookie = name + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
-    });
-  } catch(e) {}
-
-  function checkHash() {
-    try {
-      var hash = window.location.hash;
-      if (hash && hash.indexOf('tgAuthResult=') !== -1) {
-        var idx = hash.indexOf('tgAuthResult=');
-        var result = hash.slice(idx + 'tgAuthResult='.length);
-        if (result) {
-          window.ReactNativeWebView.postMessage(
-            JSON.stringify({ type: 'tgAuthResult', data: result })
-          );
-        }
-      }
-    } catch(e) {}
-  }
-
-  checkHash();
-  window.addEventListener('hashchange', checkHash);
-
-  var origPush = history.pushState;
-  history.pushState = function() { origPush.apply(this, arguments); checkHash(); };
-  var origReplace = history.replaceState;
-  history.replaceState = function() { origReplace.apply(this, arguments); checkHash(); };
-
-  var origError = console.error;
-  console.error = function() {
-    window.ReactNativeWebView.postMessage(
-      JSON.stringify({ type: 'consoleError', msg: Array.from(arguments).join(' ') })
-    );
-    origError.apply(this, arguments);
-  };
-
   true;
 })();
 `;
 
-function decodeTgAuthResult(raw) {
-  try {
-    const str = raw.split('&')[0];
-    const urlDecoded = decodeURIComponent(str);
-    if (urlDecoded.startsWith('{')) {
-      return JSON.parse(urlDecoded);
-    }
-    const base64 = str.replace(/-/g, '+').replace(/_/g, '/');
-    const padded = base64 + '=='.slice(0, (4 - (base64.length % 4)) % 4);
-    const decoded = decodeURIComponent(
-      atob(padded)
-        .split('')
-        .map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))
-        .join(''),
-    );
-    return JSON.parse(decoded);
-  } catch (e) {
-    console.warn('[TelegramLoginScreen] decodeTgAuthResult failed:', e.message);
-    return null;
-  }
-}
-
 const TelegramLoginScreen = ({ navigation }) => {
   const { height } = useWindowDimensions();
-  const { loginWithTelegram, loginWithTelegramNative } = useAuth();
+  const { loginWithTelegramNative, loginWithTelegramCode } = useAuth();
   const { showToast } = useFeedback();
   const webViewRef = useRef(null);
 
@@ -190,7 +92,8 @@ const TelegramLoginScreen = ({ navigation }) => {
   const [showDelayedFallback, setShowDelayedFallback] = useState(false);
   const [fatalError, setFatalError] = useState(null);
   const [webViewKey, setWebViewKey] = useState('initial');
-  const [nonce, setNonce] = useState(() => Math.random().toString(36).slice(2));
+  const [authRequest, setAuthRequest] = useState(null);
+  const authRequestRef = useRef(null);
 
   const topWaveHeight = Math.max(110, Math.min(height * 0.18, 150));
   const bottomWaveHeight = Math.max(140, Math.min(height * 0.22, 190));
@@ -279,98 +182,86 @@ const TelegramLoginScreen = ({ navigation }) => {
     AsyncStorage.getItem('webview_reset_key').then((val) => {
       if (val) {
         setWebViewKey(`reset-${val}`);
-        setNonce(Math.random().toString(36).slice(2));
       }
     });
   }, []);
 
-  // ── Auth result handler ──────────────────────────────────────────────────
-  const handleTelegramResult = useCallback(
-    async (base64Result) => {
-      if (processingRef.current) return;
+  // ── Build a fresh PKCE request whenever a new WebView session starts ───────
+  useEffect(() => {
+    if (!useWebViewFallback) return undefined;
+    let cancelled = false;
+    authRequestRef.current = null;
+    setAuthRequest(null);
+    createTelegramAuthRequest()
+      .then((request) => {
+        if (cancelled) return;
+        authRequestRef.current = request;
+        setAuthRequest(request);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        setIsPageLoading(false);
+        setFatalError(err?.message || 'Could not start Telegram sign-in.');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [useWebViewFallback, webViewKey]);
+
+  // ── Redirect handler: exchange the authorization code for a session ──────
+  const handleRedirect = useCallback(
+    async (url) => {
+      const request = authRequestRef.current;
+      if (!request) return false;
+      const result = parseTelegramRedirect(url, request.state);
+      if (!result) return false;
+      if (processingRef.current) return true;
+
+      if (result.error) {
+        setFatalError(result.error);
+        return true;
+      }
+
       processingRef.current = true;
       setIsProcessing(true);
-
       try {
-        const authData = decodeTgAuthResult(base64Result);
-        if (!authData || !authData.id || !authData.hash) {
-          throw new Error('Invalid Telegram auth payload.');
-        }
-        await loginWithTelegram(authData);
+        await loginWithTelegramCode({
+          code: result.code,
+          codeVerifier: request.codeVerifier,
+          redirectUri: request.redirectUri,
+        });
       } catch (err) {
         processingRef.current = false;
         setIsProcessing(false);
-        showToast({
-          type: 'error',
-          title: 'Login Failed',
-          message: err.message || 'Could not complete Telegram login. Please try again.',
-        });
+        setFatalError(err?.message || 'Could not complete Telegram login. Please try again.');
       }
+      return true;
     },
-    [loginWithTelegram, showToast],
+    [loginWithTelegramCode],
   );
-
-  // ── URL interception (fragment-based redirect) ───────────────────────────
-  const extractResult = (url = '') => {
-    const idx = url.indexOf('#tgAuthResult=');
-    if (idx !== -1) return url.slice(idx + '#tgAuthResult='.length);
-    return null;
-  };
 
   const handleNavigationStateChange = useCallback(
     (navState) => {
-      const result = extractResult(navState.url);
-      if (result) handleTelegramResult(result);
+      handleRedirect(navState.url);
     },
-    [handleTelegramResult],
+    [handleRedirect],
   );
 
   const handleShouldStartLoadWithRequest = useCallback(
     (request) => {
-      if (request.url?.startsWith('tg://')) {
-        Linking.openURL(request.url).catch(() => {});
+      const url = request.url || '';
+      if (authRequestRef.current && parseTelegramRedirect(url, authRequestRef.current.state)) {
+        handleRedirect(url);
         return false;
       }
-      const result = extractResult(request.url);
-      if (result) {
-        handleTelegramResult(result);
+      // Telegram's page hands off to the Telegram app with tg:// or intent:// links.
+      if (!/^https?:/i.test(url) && !/^about:/i.test(url)) {
+        Linking.openURL(url).catch(() => {});
         return false;
       }
       return true;
     },
-    [handleTelegramResult],
-  );
-
-  // ── Messages from injected JS ────────────────────────────────────────────
-  const handleMessage = useCallback(
-    async (event) => {
-      try {
-        const msg = JSON.parse(event.nativeEvent.data);
-        if (msg?.type === 'TELEGRAM_AUTH_USER' && msg?.user?.id) {
-          if (processingRef.current) return;
-          processingRef.current = true;
-          setIsProcessing(true);
-          try {
-            await loginWithTelegram(msg.user);
-          } catch (err) {
-            processingRef.current = false;
-            setIsProcessing(false);
-            showToast({
-              type: 'error',
-              title: 'Login Failed',
-              message: err.message || 'Could not complete Telegram login. Please try again.',
-            });
-          }
-        } else if (msg?.type === 'tgAuthResult' && msg?.data) {
-          handleTelegramResult(msg.data);
-        } else if (msg?.type === 'consoleError') {
-          console.warn('[TelegramWebView]', msg.msg);
-        }
-      } catch {
-        // Ignore non-JSON messages
-      }
-    },
-    [handleTelegramResult, loginWithTelegram, showToast],
+    [handleRedirect],
   );
 
   // ── Load state handlers ──────────────────────────────────────────────────
@@ -402,9 +293,7 @@ const TelegramLoginScreen = ({ navigation }) => {
   const handleRetry = () => {
     processingRef.current = false;
     pageLoadedRef.current = false;
-    const newNonce = Math.random().toString(36).slice(2);
-    setNonce(newNonce);
-    setWebViewKey(`retry-${newNonce}`);
+    setWebViewKey(`retry-${Date.now()}`);
     setFatalError(null);
     setIsProcessing(false);
     setIsPageLoading(true);
@@ -593,19 +482,15 @@ const TelegramLoginScreen = ({ navigation }) => {
                     <Text style={styles.retryButtonText}>Try Again</Text>
                   </TouchableOpacity>
                 </View>
-              ) : (
+              ) : authRequest ? (
                 <WebView
                   key={webViewKey}
                   ref={webViewRef}
-                  source={{
-                    html: getWidgetHtml(),
-                    baseUrl: 'https://www.tankua.co',
-                  }}
+                  source={{ uri: authRequest.url }}
                   style={styles.webView}
                   injectedJavaScript={INJECTED_JS}
                   onNavigationStateChange={handleNavigationStateChange}
                   onShouldStartLoadWithRequest={handleShouldStartLoadWithRequest}
-                  onMessage={handleMessage}
                   onLoadStart={handleLoadStart}
                   onLoadEnd={handleLoadEnd}
                   onError={handleError}
@@ -622,14 +507,14 @@ const TelegramLoginScreen = ({ navigation }) => {
                       : 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1'
                   }
                 />
-              )}
+              ) : null}
 
-              {/* In-App Widget Loading Overlay */}
+              {/* Loading overlay */}
               {(isPageLoading || isProcessing) && !fatalError && (
                 <View style={styles.overlay}>
                   <ActivityIndicator size="large" color={COLORS.primary} />
                   <Text style={styles.overlayText}>
-                    {isProcessing ? 'Signing you in…' : 'Loading Telegram Widget…'}
+                    {isProcessing ? 'Signing you in…' : 'Loading Telegram…'}
                   </Text>
                 </View>
               )}
