@@ -559,12 +559,35 @@ export function guillochePaths(width, height, { lines = 14, waves = 5, amplitude
 }
 
 // The passport's gold seal: a ring of ticks around a Meskel daisy.
+// The Tankua paper-boat logo (assets/favicon.png), traced on its 1024px grid.
+// `hull` is filled with the mark colour; `folds` are stroked in the background
+// colour, the way the logo's dark fold lines cut through the yellow.
+export const TANKUA_BOAT = {
+  hull: 'M68 565L465 437L580 260L662 377L917 292L808 553L790 575L668 660L630 672L272 750L245 745Z',
+  folds: [
+    'M150 572L708 574',
+    'M584 318L606 560',
+    'M412 546L580 276L748 498L742 522L712 568',
+    'M752 500L868 350',
+  ],
+  foldWidth: 16,
+};
+
+// Seal placement of the boat inside the 120-unit emblem.
+export const EMBLEM_BOAT = { x: 19.4, y: 20.3, scale: 0.0825 };
+
+export function boatMarkup(color = COVER.gold, background = COVER.leather) {
+  const folds = TANKUA_BOAT.folds
+    .map((d) => `<path d="${d}" fill="none" stroke="${background}" stroke-width="${TANKUA_BOAT.foldWidth}" stroke-linecap="round" stroke-linejoin="round"/>`)
+    .join('');
+  return `<path d="${TANKUA_BOAT.hull}" fill="${color}"/>${folds}`;
+}
+
 export function emblemMarkup(size = 120, color = COVER.gold, background = COVER.leather) {
-  const palette = { ...PALETTES.gold, accent: color, ink: color, deep: background };
   const ticks = range(24).map((i) => {
     const a = (Math.PI * 2 * i) / 24;
     return `<line x1="${r1(60 + Math.cos(a) * 41)}" y1="${r1(60 + Math.sin(a) * 41)}" x2="${r1(60 + Math.cos(a) * 46)}" y2="${r1(60 + Math.sin(a) * 46)}" stroke="${color}" stroke-width="1"/>`;
   }).join('');
-  const daisy = MOTIFS.adey.shapes.map((s) => shapeMarkup(s, palette)).join('');
-  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="0.6" stroke-dasharray="1.5 2.5"/>${ticks}<g transform="translate(20 20) scale(0.8)">${daisy}</g></svg>`;
+  const { x, y, scale } = EMBLEM_BOAT;
+  return `<svg viewBox="0 0 120 120" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="56" fill="none" stroke="${color}" stroke-width="1.6"/><circle cx="60" cy="60" r="50" fill="none" stroke="${color}" stroke-width="0.6" stroke-dasharray="1.5 2.5"/>${ticks}<g transform="translate(${x} ${y}) scale(${scale})">${boatMarkup(color, background)}</g></svg>`;
 }

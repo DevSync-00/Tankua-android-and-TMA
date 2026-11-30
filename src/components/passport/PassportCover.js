@@ -3,22 +3,25 @@ import { StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, G, Line, Path } from 'react-native-svg';
 import { TText, TMA } from '../tma';
-import { COVER, guillochePaths, paletteFor } from '../../passport/art';
-import { MotifShapes } from './PassportArt';
+import { COVER, EMBLEM_BOAT, TANKUA_BOAT, guillochePaths } from '../../passport/art';
 
-// The gold sun-and-daisy seal on the passport cover.
-export function PassportEmblem({ size = 96, color = COVER.gold }) {
-  const palette = { ...paletteFor('gold'), accent: color, ink: color, deep: COVER.leather };
+// The cover seal: the Tankua paper boat inside a gold ring.
+export function PassportEmblem({ size = 96, color = COVER.gold, background = COVER.leather }) {
   const ticks = useMemo(() => Array.from({ length: 24 }, (_, i) => {
     const a = (Math.PI * 2 * i) / 24;
     return { x1: 60 + Math.cos(a) * 41, y1: 60 + Math.sin(a) * 41, x2: 60 + Math.cos(a) * 46, y2: 60 + Math.sin(a) * 46 };
   }), []);
   return (
-    <Svg width={size} height={size} viewBox="0 0 120 120">
+    <Svg width={size} height={size} viewBox="0 0 120 120" accessibilityLabel="Tankua">
       <Circle cx={60} cy={60} r={56} fill="none" stroke={color} strokeWidth={1.6} />
       <Circle cx={60} cy={60} r={50} fill="none" stroke={color} strokeWidth={0.6} strokeDasharray="1.5 2.5" />
       {ticks.map((t, i) => <Line key={i} {...t} stroke={color} strokeWidth={1} />)}
-      <G x={20} y={20} scale={0.8}><MotifShapes motif="adey" palette={palette} /></G>
+      <G x={EMBLEM_BOAT.x} y={EMBLEM_BOAT.y} scale={EMBLEM_BOAT.scale}>
+        <Path d={TANKUA_BOAT.hull} fill={color} />
+        {TANKUA_BOAT.folds.map((d) => (
+          <Path key={d} d={d} fill="none" stroke={background} strokeWidth={TANKUA_BOAT.foldWidth} strokeLinecap="round" strokeLinejoin="round" />
+        ))}
+      </G>
     </Svg>
   );
 }
