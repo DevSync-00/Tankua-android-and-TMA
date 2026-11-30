@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
@@ -119,13 +120,7 @@ const NotificationsScreen = ({ navigation }) => {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
         {/* Custom Header */}
-        <View style={styles.customHeader}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.customBackButton}>
-            <Ionicons name="arrow-back" size={20} color={COLORS.secondary} />
-          </TouchableOpacity>
-          <Text style={styles.customHeaderTitle}>Notifications</Text>
-          <View style={styles.customHeaderRight} />
-        </View>
+        <SubHeader title="Notifications" onBack={() => navigation.goBack()} />
         <Loader />
       </SafeAreaView>
     );
@@ -134,20 +129,14 @@ const NotificationsScreen = ({ navigation }) => {
   const handleNotificationPress = async (notification) => {
     await markAsRead(notification.id);
     if (notification.type === 'profile_completion' || notification.action_type === 'navigate_profile') {
-      navigation.navigate('MyAccount', { focusField: notification.target_field || 'name' });
+      navigation.navigateDeprecated('MyAccount', { focusField: notification.target_field || 'name' });
     }
   };
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
       {/* Custom Header */}
-      <View style={styles.customHeader}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.customBackButton}>
-          <Ionicons name="arrow-back" size={20} color={COLORS.secondary} />
-        </TouchableOpacity>
-        <Text style={styles.customHeaderTitle}>Notifications</Text>
-        <View style={styles.customHeaderRight} />
-      </View>
+      <SubHeader title="Notifications" onBack={() => navigation.goBack()} />
 
       <ScrollView
         contentContainerStyle={styles.content}
@@ -226,7 +215,7 @@ const NotificationsScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.backgroundSecondary,

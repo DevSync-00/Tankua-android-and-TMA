@@ -9,6 +9,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../../config/theme';
@@ -87,16 +88,7 @@ const AddAdminScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <View style={styles.header}>
-        <TouchableOpacity
-          style={styles.backButton}
-          onPress={() => navigation.goBack()}
-        >
-          <Ionicons name="arrow-back" size={24} color={COLORS.secondary} />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Add New Admin</Text>
-        <View style={styles.placeholder} />
-      </View>
+      <SubHeader title="Add New Admin" onBack={() => navigation.goBack()} />
 
       <ScrollView
         style={styles.scrollView}
@@ -225,7 +217,7 @@ const AddAdminScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.backgroundSecondary,

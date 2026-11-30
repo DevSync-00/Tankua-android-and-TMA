@@ -8,6 +8,7 @@ import {
   ActivityIndicator,
   TouchableOpacity,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
@@ -70,7 +71,7 @@ const CancelBookingScreen = ({ navigation, route }) => {
           : 'Your seats are back on sale for other travelers.',
         variant: 'info',
       });
-      navigation.navigate('MainTabs', { screen: 'Trips' });
+      navigation.navigateDeprecated('MainTabs', { screen: 'Trips' });
     } catch (error) {
       showToast({ type: 'error', title: 'Could not cancel', message: error?.message || 'Please try again.' });
       loadQuote();
@@ -242,7 +243,7 @@ const CancelBookingScreen = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   topBar: {
     paddingHorizontal: SPACING.md,
     paddingTop: SPACING.sm,

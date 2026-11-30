@@ -10,6 +10,7 @@ import {
   useWindowDimensions,
   Linking,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { WebView } from 'react-native-webview';
@@ -526,7 +527,7 @@ const TelegramLoginScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   root: {
     flex: 1,
     backgroundColor: '#FFFFFF',

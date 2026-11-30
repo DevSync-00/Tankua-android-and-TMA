@@ -816,6 +816,55 @@ async function deleteProfile(session, env) {
   return json({ success: true });
 }
 
+// ---------------------------------------------------------------------------
+// Travel passport. The document comes from get_passport_for_user(), the same
+// database function the mobile app reads, so both show identical passports.
+// ---------------------------------------------------------------------------
+const PASSPORT_PRINT_TTL_SECONDS = 10 * 60;
+
+async function readPassport(env, userId) {
+  return supabase(env, 'rpc/get_passport_for_user', { method: 'POST', body: { p_user_id: userId } });
+}
+
+async function getPassport(session, env) {
+  return json({ passport: await readPassport(env, session.uid) });
+}
+
+// The printable yearbook opens in the phone's browser, where printing and
+// "Save as PDF" work, so it cannot rely on the Mini App's cookie. It gets a
+// signed, ten-minute link that can only read this traveller's passport.
+async function createPassportPrintLink(request, session, env) {
+  const { year } = (await request.json().catch(() => null)) || {};
+  if (!Number.isInteger(year) || year < 2020 || year > 2100) return json({ error: 'Choose a valid year' }, 400);
+  const token = await signSession({
+    uid: session.uid, year, purpose: 'passport-print', exp: Math.floor(Date.now() / 1000) + PASSPORT_PRINT_TTL_SECONDS,
+  }, env.SESSION_SECRET);
+  const origin = env.APP_ORIGIN || new URL(request.url).origin;
+  return json({ url: `${origin}/passport-print?token=${encodeURIComponent(token)}` });
+}
+
+async function readPassportPrintToken(token, env) {
+  const [encoded, signature] = String(token || '').split('.');
+  if (!encoded || !signature) return null;
+  const expected = base64url(await hmac(env.SESSION_SECRET, encoded));
+  if (!constantTimeEqual(expected, signature)) return null;
+  let payload;
+  try {
+    payload = JSON.parse(new TextDecoder().decode(decodeBase64url(encoded)));
+  } catch {
+    return null;
+  }
+  if (payload?.purpose !== 'passport-print' || !payload.uid || !Number.isInteger(payload.year)) return null;
+  if (!(payload.exp >= Math.floor(Date.now() / 1000))) return null;
+  return payload;
+}
+
+async function getPassportPrintData(url, env) {
+  const token = await readPassportPrintToken(url.searchParams.get('token'), env);
+  if (!token) return json({ error: 'This passport link has expired. Open it again from Tankua.' }, 401);
+  return json({ passport: await readPassport(env, token.uid), year: token.year });
+}
+
 function assertSameOrigin(request, env) {
   const origin = request.headers.get('origin');
   if (origin && env.APP_ORIGIN && origin !== env.APP_ORIGIN) {
@@ -840,8 +889,11 @@ async function handleApi(request, env, requestId) {
     await verifyPayment(txRef, env);
     return json({ received: true });
   }
+  if (url.pathname === '/api/passport/print-data' && request.method === 'GET') return getPassportPrintData(url, env);
   const session = await readSession(request, env);
   if (!session) return json({ error: 'Authentication required' }, 401);
+  if (url.pathname === '/api/passport' && request.method === 'GET') return getPassport(session, env);
+  if (url.pathname === '/api/passport/print-link' && request.method === 'POST') return createPassportPrintLink(request, session, env);
   if (url.pathname === '/api/booking-funnel' && request.method === 'POST') {
     if (env.BOOKING_ANALYTICS_ENABLED !== '1') return json({ recorded: false });
     const { event } = (await request.json().catch(() => null)) || {};

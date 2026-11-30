@@ -1,9 +1,10 @@
-import { Platform, StyleSheet } from 'react-native';
+import { TMA } from '../../config/tmaTokens';
+import createTmaStyles from '../tma/createTmaStyles';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS } from '../../config/theme';
 
 export const AUTH_COLORS = {
-  text: '#1B1E28',
-  textMuted: '#7D848D',
+  text: TMA.colors.navy,
+  textMuted: TMA.colors.muted,
   dotInactive: '#CAEAFF',
   inputBackground: '#F7F7F9',
   backButtonBg: '#F7F7F9',
@@ -18,13 +19,10 @@ export const AUTH_LAYOUT = {
   otpSize: 46,
 };
 
-export const SERIF_FONT = Platform.select({
-  ios: 'Georgia',
-  android: 'serif',
-  default: 'serif',
-});
+// Auth headlines use the Mini App heading font.
+export const SERIF_FONT = TMA.fonts.headingHeavy;
 
-export const authStyles = StyleSheet.create({
+export const authStyles = createTmaStyles({
   screen: {
     flex: 1,
     backgroundColor: COLORS.white,

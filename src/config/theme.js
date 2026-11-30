@@ -1,28 +1,32 @@
+import { TMA } from './tmaTokens';
+
+const C = TMA.colors;
+
 export const COLORS = {
   // Primary brand colors - Vibrant Gold/Yellow
-  primary: '#FFB800',
+  primary: C.gold,
   primaryLight: '#FFC933',
-  primaryDark: '#E5A500',
-  primaryGradient: ['#FFB800', '#FFC933'],
+  primaryDark: C.goldDark,
+  primaryGradient: [C.gold, '#FFC933'],
   
   // Icon colors for better contrast
-  iconPrimary: '#D97706', // Deep Amber for icons on white
+  iconPrimary: C.goldDark,
   iconSecondary: '#92400E', // Darker amber
   
   // Secondary colors - Deep Navy Blue
-  secondary: '#1A1A2E',
+  secondary: C.navy,
   secondaryLight: '#2E2E3A',
   secondaryDark: '#0F0F1A',
-  secondaryGradient: ['#1A1A2E', '#2E2E3A'],
+  secondaryGradient: [C.navy, '#2E2E3A'],
   
   // Accent colors
-  accent: '#FF6B6B',
+  accent: C.coral,
   accentLight: '#FF8787',
   
   // Neutral colors
   white: '#FFFFFF',
   black: '#000000',
-  gray: '#6B7280',
+  gray: C.muted,
   grayLight: '#9CA3AF',
   grayDark: '#374151',
   lightGray: '#F9FAFB',
@@ -31,21 +35,21 @@ export const COLORS = {
   charcoal: '#374151',
   
   // Semantic colors
-  success: '#10B981',
+  success: C.green,
   error: '#EF4444',
   warning: '#F59E0B',
-  info: '#3B82F6',
+  info: C.blue,
   
   // Background colors
-  background: '#FFF8E6',
-  backgroundSecondary: '#FFFAF0',
+  background: C.paper,
+  backgroundSecondary: C.paper,
   backgroundTertiary: '#FFF1CC',
-  cardBackground: '#FFFAF0', // Warm cream instead of pure white
+  cardBackground: C.white,
   cardBackgroundGlass: 'rgba(255, 250, 240, 0.9)', // Warm translucent
   
   // Border and shadow - Warm borders to match cream background
-  border: '#FFE6A6', // Warm golden border
-  borderLight: '#FFF1CC', // Light warm border
+  border: C.line,
+  borderLight: C.line,
   borderDark: '#FFD978', // Darker warm border
   shadow: 'rgba(0, 0, 0, 0.08)',
   shadowMedium: 'rgba(0, 0, 0, 0.12)',
@@ -58,9 +62,9 @@ export const COLORS = {
 };
 
 export const FONTS = {
-  regular: 'System',
-  medium: 'System',
-  bold: 'System',
+  regular: TMA.fonts.body,
+  medium: TMA.fonts.bodyMedium,
+  bold: TMA.fonts.headingBold,
   sizes: {
     xs: 11,
     sm: 13,
@@ -144,6 +148,8 @@ export const SHADOWS = {
     shadowRadius: 20,
     elevation: 8,
   },
+  card: TMA.shadow.card,
+  soft: TMA.shadow.soft,
   primary: {
     shadowColor: COLORS.primary,
     shadowOffset: { width: 0, height: 4 },
@@ -171,3 +177,5 @@ export const GLASS = {
   backdrop: 'blur(20px)',
 };
 
+
+export { TMA };

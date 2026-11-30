@@ -1,9 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 
-import SelectTripTypeScreen from '../screens/booking/SelectTripTypeScreen';
-import SelectDateScreen from '../screens/booking/SelectDateScreen';
-import SelectProviderScreen from '../screens/booking/SelectProviderScreen';
 import SelectTripScreen from '../screens/booking/SelectTripScreen';
 import SelectPickupStationScreen from '../screens/booking/SelectPickupStationScreen';
 import SelectSeatsScreen from '../screens/booking/SelectSeatsScreen';
@@ -16,25 +13,11 @@ const Stack = createStackNavigator();
 const BookingFlowNavigator = () => {
   return (
     <Stack.Navigator
+      initialRouteName="SelectTrip"
       screenOptions={{
         headerShown: false,
       }}
     >
-      <Stack.Screen 
-        name="SelectTripType" 
-        component={SelectTripTypeScreen}
-        options={{ title: 'Select Trip Type' }}
-      />
-      <Stack.Screen 
-        name="SelectDate" 
-        component={SelectDateScreen}
-        options={{ title: 'Select Date' }}
-      />
-      <Stack.Screen 
-        name="SelectProvider" 
-        component={SelectProviderScreen}
-        options={{ title: 'Select Provider' }}
-      />
       <Stack.Screen 
         name="SelectTrip" 
         component={SelectTripScreen}

@@ -1,21 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  ActivityIndicator,
-  TouchableOpacity,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../../config/theme';
+import { FlowPage, TText, Button, InfoNote, TMA } from '../../components/tma';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useBooking } from '../../contexts/BookingContext';
 import { useAuth } from '../../contexts/AuthContext';
 import { useFeedback } from '../../contexts/FeedbackContext';
 import { startChapaPayment, verifyChapaPayment } from '../../services/payment';
 import {
+  BOOKING_WITH_TRIP,
   canPayForTrip,
   getBookingForPayment,
   getTimeRemaining,
@@ -23,7 +16,6 @@ import {
   verifyBookingBeforePayment,
 } from '../../services/bookingService';
 import { supabase } from '../../config/supabase';
-import ModernButton from '../../components/ModernButton';
 import PaymentWebView from '../../components/PaymentWebView';
 import { formatTripPrice, getTripCurrency } from '../../utils/tripCurrency';
 
@@ -63,7 +55,7 @@ const PaymentScreen = ({ navigation, route }) => {
   const totalPrice = price.total;
   const currency = getTripCurrency(booking?.currency ?? currentBooking.trip?.currency);
 
-  const viewTrips = () => navigation.getParent()?.navigate('MainTabs', { screen: 'Trips' });
+  const viewTrips = () => navigation.getParent()?.navigateDeprecated('MainTabs', { screen: 'Trips' });
 
   const showBookingError = (error) => {
     if (error.code === 'PROFILE_INCOMPLETE') {
@@ -73,7 +65,7 @@ const PaymentScreen = ({ navigation, route }) => {
         confirmText: 'Update Profile',
         cancelText: 'Cancel',
       }).then((ok) => {
-        if (ok) navigation.navigate('MainTabs', { screen: 'Profile' });
+        if (ok) navigation.navigateDeprecated('MainTabs', { screen: 'Profile' });
       });
     } else {
       showToast({ type: 'error', title: 'Booking unavailable', message: error.message || 'Please try again.' });
@@ -223,7 +215,7 @@ const PaymentScreen = ({ navigation, route }) => {
       if (verificationResult.paid) {
         const { data: updatedBooking, error: fetchError } = await supabase
           .from('bookings')
-          .select('*')
+          .select(BOOKING_WITH_TRIP)
           .eq('id', bookingId)
           .single();
 
@@ -236,7 +228,7 @@ const PaymentScreen = ({ navigation, route }) => {
           title: 'Success',
           message: updatedBooking.status === 'cancelled' ? 'Payment verified and sent for refund review.' : 'Payment verified successfully!',
           variant: 'info',
-        }).then(() => updatedBooking.status === 'cancelled' ? viewTrips() : navigation.navigate('Confirmation', { booking: updatedBooking }));
+        }).then(() => updatedBooking.status === 'cancelled' ? viewTrips() : navigation.navigateDeprecated('Confirmation', { booking: updatedBooking }));
       } else {
         confirm({
           title: 'Payment Pending',
@@ -250,7 +242,7 @@ const PaymentScreen = ({ navigation, route }) => {
           } else {
             setLoading(false);
             setPaymentProcessing(false);
-            navigation.navigate('MainTabs', { screen: 'Trips' });
+            navigation.navigateDeprecated('MainTabs', { screen: 'Trips' });
           }
         });
       }
@@ -266,229 +258,111 @@ const PaymentScreen = ({ navigation, route }) => {
     }
   };
 
-  // Step Progress Header
-  const renderStepHeader = () => {
-    const steps = [
-      { key: 'trips', label: 'Trips' },
-      { key: 'pickup', label: 'Pickup' },
-      { key: 'seats', label: 'Seats' },
-      { key: 'payment', label: canPay ? 'Payment' : 'Review' }
-    ];
-    return (
-      <View style={stepStyles.progressContainer}>
-        {steps.map((step, idx) => {
-          const isActive = step.key === 'payment';
-          const isCompleted = idx < 3;
-          return (
-            <React.Fragment key={step.key}>
-              <View style={stepStyles.stepWrapper}>
-                <View style={[
-                  stepStyles.stepCircle,
-                  isActive && stepStyles.stepCircleActive,
-                  isCompleted && stepStyles.stepCircleCompleted
-                ]}>
-                  {isCompleted ? (
-                    <Ionicons name="checkmark" size={12} color={COLORS.white} />
-                  ) : (
-                    <Text style={[
-                      stepStyles.stepNumber,
-                      isActive && stepStyles.stepNumberActive,
-                    ]}>{idx + 1}</Text>
-                  )}
-                </View>
-                <Text style={[
-                  stepStyles.stepLabel,
-                  isActive && stepStyles.stepLabelActive
-                ]}>{step.label}</Text>
-              </View>
-              {idx < steps.length - 1 && (
-                <View style={[
-                  stepStyles.stepDivider,
-                  isCompleted && stepStyles.stepDividerCompleted
-                ]} />
-              )}
-            </React.Fragment>
-          );
-        })}
-      </View>
-    );
-  };
+  const urgent = timeRemaining != null && timeRemaining.totalSeconds < 600;
+  const clock = timeRemaining && !timeRemaining.isExpired
+    ? [timeRemaining.hours, timeRemaining.minutes, timeRemaining.seconds].map((n) => String(n).padStart(2, '0')).join(':')
+    : null;
+  const destinationName = booking?.destination_name || currentBooking.destination?.name;
+
+  const footer = initializing ? null : (
+    <View style={styles.footerInner}>
+      {canPay || canReserve ? (
+        <View style={styles.footerTotal}>
+          <TText style={styles.small}>{canPay ? 'Total due' : 'Trip total'}</TText>
+          <TText style={styles.footerAmount}>{formatTripPrice(totalPrice, currency)}</TText>
+        </View>
+      ) : null}
+      <Button
+        style={styles.footerButton}
+        label={canPay
+          ? (paymentProcessing ? 'Verifying payment…' : 'Pay with Chapa')
+          : (canReserve ? 'Reserve seats' : 'View My Trips')}
+        icon={canPay ? 'lock-closed-outline' : 'calendar-outline'}
+        onPress={canPay ? handlePayment : canReserve ? handleReservation : viewTrips}
+        disabled={loading || checkoutVisible}
+        loading={loading}
+      />
+    </View>
+  );
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      {/* Custom Back Header */}
-      <View style={styles.customHeader}>
-        <TouchableOpacity
-          style={styles.customBackButton}
-          onPress={() => navigation.goBack()}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="arrow-back" size={20} color={COLORS.secondary} />
-        </TouchableOpacity>
-        <Text style={styles.customHeaderTitle}>
-          {canPay ? t('payment') || 'Payment' : 'Review booking'}
-        </Text>
-        <View style={styles.customHeaderRight} />
-      </View>
+    <View style={styles.flex}>
+      <FlowPage
+        routeName="Payment"
+        onBack={() => navigation.goBack()}
+        title="Review booking"
+        subtitle={canPay ? 'Check the details, then pay securely with Chapa.' : 'Check the details before you continue.'}
+        footer={footer}
+      >
+        {initializing ? <ActivityIndicator color={C.gold} style={styles.spinner} /> : null}
 
-      {!bookingIdToPay && renderStepHeader()}
-
-      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {initializing ? <ActivityIndicator color={COLORS.primary} /> : null}
         {canReserve || awaitingActivation ? (
-          <View style={styles.deadlineCard}>
-            <Text style={styles.deadlineTitle}>{canReserve ? 'Booking is open' : 'Seats reserved'}</Text>
-            <Text style={styles.methodDescription}>
-              Payment opens in My Trips once the provider activates this trip.
-            </Text>
+          <View style={styles.notice}>
+            <TText style={styles.noticeTitle}>{canReserve ? 'Booking is open' : 'Seats reserved'}</TText>
+            <TText style={styles.small}>Payment opens in My Trips once the provider activates this trip.</TText>
           </View>
         ) : null}
+
         {!initializing && !canPay && !canReserve && !awaitingActivation && !bookingExpired ? (
-          <View style={styles.deadlineCard}>
-            <Text style={styles.deadlineTitle}>
-              {booking?.payment_status === 'paid' ? 'Payment complete' : 'Booking unavailable'}
-            </Text>
+          <View style={styles.notice}>
+            <TText style={styles.noticeTitle}>{booking?.payment_status === 'paid' ? 'Payment complete' : 'Booking unavailable'}</TText>
           </View>
         ) : null}
-        {/* Payment Timer Alert */}
+
         {canPay ? (
-          <View style={[
-            styles.deadlineCard,
-            timeRemaining != null && timeRemaining.totalSeconds < 600 ? styles.deadlineCardUrgent : null
-          ]}>
-            <View style={styles.timerHeaderRow}>
-              <View style={styles.timerHeaderLeft}>
-                <Ionicons 
-                  name="time-outline" 
-                  size={16} 
-                  color={timeRemaining?.totalSeconds < 600 ? COLORS.error : COLORS.secondary} 
-                />
-                <Text style={styles.deadlineTitle}>
-                  {timeRemaining?.totalSeconds < 600 ? 'Complete Payment Immediately' : 'Reservation Held For:'}
-                </Text>
-              </View>
-              {timeRemaining && !timeRemaining.isExpired ? (
-                <View style={[styles.timerBadge, timeRemaining.totalSeconds < 600 && styles.timerBadgeUrgent]}>
-                  <Text style={[styles.timerBadgeText, timeRemaining.totalSeconds < 600 && styles.timerBadgeTextUrgent]}>
-                    {String(timeRemaining.hours).padStart(2, '0')}:
-                    {String(timeRemaining.minutes).padStart(2, '0')}:
-                    {String(timeRemaining.seconds).padStart(2, '0')}
-                  </Text>
-                </View>
-              ) : null}
-            </View>
+          <View style={[styles.timer, urgent && styles.timerUrgent]}>
+            <Ionicons name="time-outline" size={16} color={urgent ? C.coral : C.navy} />
+            <TText style={[styles.timerText, urgent && styles.timerTextUrgent]}>
+              {urgent ? 'Complete payment now' : 'Seats held for'}
+            </TText>
+            {clock ? <TText style={[styles.clock, urgent && styles.timerTextUrgent]}>{clock}</TText> : null}
           </View>
         ) : null}
 
         {bookingExpired ? (
-          <View style={styles.expiredCard}>
-            <Ionicons name="close-circle-outline" size={22} color={COLORS.error} />
-            <Text style={styles.expiredText}>
-              Your booking reservation has expired. Please return to Home to choose another trip.
-            </Text>
+          <View style={[styles.notice, styles.noticeError]}>
+            <Ionicons name="close-circle-outline" size={20} color={C.coral} />
+            <TText style={[styles.small, styles.flex]}>Your reservation has expired. Go back to Home to choose another trip.</TText>
           </View>
         ) : null}
 
-        {/* Digital Ticket Receipt Card */}
-        {canPay || canReserve ? <View style={styles.summaryCard}>
-          <View style={styles.receiptTopHeader}>
-            <View style={styles.receiptBadgeIcon}>
-              <Ionicons name="receipt-outline" size={16} color={COLORS.secondary} />
-            </View>
-            <Text style={styles.summaryTitle}>Booking summary</Text>
-          </View>
-          
-          {(booking?.destination_name || currentBooking.destination?.name) ? (
-            <View style={styles.routePillContainer}>
-              <Text style={styles.routeText} numberOfLines={1}>
-                {booking?.destination_name || currentBooking.destination.name}
-              </Text>
-              {pickup?.name ? (
-                <Text style={styles.pickupPillText} numberOfLines={1}>
-                  Pickup: {pickup.pickup_address || pickup.name}
-                </Text>
-              ) : null}
-            </View>
-          ) : null}
-
-          <View style={styles.receiptRowsContainer}>
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Base Ticket Price ({seats} {seats === 1 ? 'seat' : 'seats'})</Text>
-              <Text style={styles.summaryValue}>{formatTripPrice(Number(price.basePrice) - pickupFee, currency)}</Text>
-            </View>
-
-            {pickupFee > 0 ? (
-              <View style={styles.summaryRow}>
-                <Text style={styles.summaryLabel}>Pickup Station Add-on</Text>
-                <Text style={styles.summaryValue}>+ {formatTripPrice(pickupFee, currency)}</Text>
+        {canPay || canReserve ? (
+          <View style={styles.review}>
+            {destinationName ? (
+              <View style={styles.reviewHead}>
+                <TText style={styles.eyebrow}>DESTINATION</TText>
+                <TText style={styles.reviewTitle} numberOfLines={2}>{destinationName}</TText>
+                {pickup?.name ? (
+                  <View style={styles.pickupRow}>
+                    <Ionicons name="location-outline" size={13} color={C.muted} />
+                    <TText style={[styles.small, styles.flex]} numberOfLines={1}>{pickup.pickup_address || pickup.name}</TText>
+                  </View>
+                ) : null}
               </View>
             ) : null}
+            <Row label={`Fare (${seats} ${seats === 1 ? 'seat' : 'seats'})`} value={formatTripPrice(Number(price.basePrice) - pickupFee, currency)} />
+            {pickupFee > 0 ? <Row label="Pickup add-on" value={`+ ${formatTripPrice(pickupFee, currency)}`} /> : null}
+            <Row label="Service fee (5%)" value={`+ ${formatTripPrice(price.serviceFee, currency)}`} />
+            <View style={styles.dashed} />
+            <Row label={canPay ? 'Total due' : 'Trip total'} value={formatTripPrice(totalPrice, currency)} strong />
+          </View>
+        ) : null}
 
-            <View style={styles.summaryRow}>
-              <Text style={styles.summaryLabel}>Service Fee (5%)</Text>
-              <Text style={styles.summaryValue}>+ {formatTripPrice(price.serviceFee, currency)}</Text>
+        {canPay ? (
+          <View style={styles.method}>
+            <View style={styles.methodIcon}><Ionicons name="card-outline" size={20} color={C.navy} /></View>
+            <View style={styles.flex}>
+              <TText style={styles.methodName}>{t('chapa') || 'Chapa Pay'}</TText>
+              <TText style={styles.small}>{currency === 'USD' ? 'US dollar checkout' : 'Telebirr, CBE Birr, card or bank'}</TText>
             </View>
+            <Ionicons name="checkmark-circle" size={22} color={C.gold} />
           </View>
+        ) : null}
 
-          <View style={styles.dashedDivider} />
-
-          <View style={styles.summaryRow}>
-            <Text style={styles.totalLabel}>{canPay ? 'Total Due' : 'Trip Total'}</Text>
-            <Text style={styles.totalValue}>{formatTripPrice(totalPrice, currency)}</Text>
-          </View>
-        </View> : null}
-
-        {/* Chapa Payment Option Card */}
-        {canPay ? <View style={styles.methodsContainer}>
-          <Text style={styles.methodsHeaderTitle}>Payment Method</Text>
-          <View style={styles.methodCard}>
-            <View style={styles.chapaLogoBadge}>
-              <Ionicons name="card-outline" size={20} color={COLORS.secondary} />
-            </View>
-            <View style={styles.methodContent}>
-              <Text style={styles.methodName}>{t('chapa') || 'Chapa Pay'}</Text>
-              <Text style={styles.methodDescription}>
-                {currency === 'USD' ? 'US dollar checkout' : 'Instant online checkout via local providers'}
-              </Text>
-
-              {/* Supported Channel Badges */}
-              {currency === 'ETB' && <View style={styles.channelsRow}>
-                <View style={styles.channelBadge}><Text style={styles.channelBadgeText}>Telebirr</Text></View>
-                <View style={styles.channelBadge}><Text style={styles.channelBadgeText}>CBE Birr</Text></View>
-                <View style={styles.channelBadge}><Text style={styles.channelBadgeText}>Card</Text></View>
-                <View style={styles.channelBadge}><Text style={styles.channelBadgeText}>Bank</Text></View>
-              </View>}
-            </View>
-            <Ionicons name="checkmark-circle" size={22} color={COLORS.secondary} />
-          </View>
-
-          <View style={styles.sslTrustBadge}>
-            <Ionicons name="shield-checkmark-outline" size={14} color={COLORS.success} />
-            <Text style={styles.sslTrustText}>256-Bit SSL Encrypted Payment</Text>
-          </View>
-        </View> : null}
-      </ScrollView>
-
-      {/* Sticky Bottom Actions */}
-      {!initializing ? <View style={styles.footer}>
-        {canPay || canReserve ? <View style={styles.footerSummary}>
-          <Text style={styles.footerTotalLabel}>{canPay ? 'Total Due' : 'Trip Total'}</Text>
-          <Text style={styles.footerTotalValue}>{formatTripPrice(totalPrice, currency)}</Text>
-        </View> : null}
-        <ModernButton
-          title={canPay
-            ? (paymentProcessing ? 'Verifying payment…' : 'Pay with Chapa')
-            : (canReserve ? 'Reserve seats' : 'View My Trips')}
-          onPress={canPay ? handlePayment : canReserve ? handleReservation : viewTrips}
-          disabled={loading || checkoutVisible}
-          loading={loading}
-          variant="primary"
-          size="medium"
-          icon={canPay ? 'lock-closed-outline' : 'calendar-outline'}
-          iconPosition="left"
-          style={styles.button}
-        />
-      </View> : null}
+        {canPay ? (
+          <InfoNote icon="shield-checkmark-outline" title="Secure checkout">Payment is processed by Chapa. Tankua never sees your card or wallet details.</InfoNote>
+        ) : null}
+      </FlowPage>
 
       <PaymentWebView
         visible={checkoutVisible}
@@ -503,370 +377,51 @@ const PaymentScreen = ({ navigation, route }) => {
           showToast({ type: 'error', title: 'Payment Error', message: message || 'Could not complete checkout.' });
         }}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 
-const stepStyles = StyleSheet.create({
-  progressContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: SPACING.md,
-    backgroundColor: COLORS.white,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.borderLight,
-  },
-  stepWrapper: {
-    alignItems: 'center',
-    width: 60,
-  },
-  stepCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: COLORS.backgroundGray,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 4,
-  },
-  stepCircleActive: {
-    backgroundColor: COLORS.primary,
-  },
-  stepCircleCompleted: {
-    backgroundColor: COLORS.secondary,
-  },
-  stepNumber: {
-    fontSize: 11,
-    color: COLORS.gray,
-    fontWeight: '700',
-  },
-  stepNumberActive: {
-    color: COLORS.secondary,
-  },
-  stepLabel: {
-    fontSize: 10,
-    color: COLORS.gray,
-    fontWeight: '500',
-  },
-  stepLabelActive: {
-    color: COLORS.secondary,
-    fontWeight: 'bold',
-  },
-  stepDivider: {
-    flex: 1,
-    height: 2,
-    backgroundColor: COLORS.borderLight,
-    maxWidth: 40,
-    marginTop: -14,
-  },
-  stepDividerCompleted: {
-    backgroundColor: COLORS.secondary,
-  },
-});
+function Row({ label, value, strong }) {
+  return (
+    <View style={styles.row}>
+      <TText style={strong ? styles.rowStrongLabel : styles.rowLabel}>{label}</TText>
+      <TText style={strong ? styles.rowStrongValue : styles.rowValue}>{value}</TText>
+    </View>
+  );
+}
+
+const C = TMA.colors;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
-  },
-  content: {
-    padding: SPACING.lg,
-  },
-  header: {
-    marginBottom: SPACING.lg,
-  },
-  title: {
-    fontSize: FONTS.sizes.xl,
-    fontWeight: '800',
-    color: COLORS.secondary,
-    letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: FONTS.sizes.sm,
-    color: COLORS.gray,
-    fontWeight: '500',
-    marginTop: 2,
-  },
-  summaryCard: {
-    backgroundColor: COLORS.white,
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    borderWidth: 1.5,
-    borderColor: COLORS.borderLight,
-    marginBottom: SPACING.lg,
-    ...SHADOWS.small,
-  },
-  receiptTopHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: SPACING.sm,
-    gap: SPACING.xs,
-  },
-  receiptBadgeIcon: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    backgroundColor: COLORS.backgroundSecondary,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  summaryTitle: {
-    fontSize: FONTS.sizes.sm,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  routePillContainer: {
-    backgroundColor: COLORS.backgroundSecondary,
-    borderRadius: BORDER_RADIUS.md,
-    paddingHorizontal: SPACING.sm,
-    paddingVertical: 8,
-    marginBottom: SPACING.sm,
-  },
-  routeText: {
-    fontSize: FONTS.sizes.xs,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  pickupPillText: {
-    fontSize: 10,
-    color: COLORS.gray,
-    fontWeight: '600',
-    marginTop: 2,
-  },
-  receiptRowsContainer: {
-    gap: 6,
-    marginVertical: 4,
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  summaryLabel: {
-    fontSize: FONTS.sizes.xs,
-    color: COLORS.gray,
-    fontWeight: '600',
-  },
-  summaryValue: {
-    fontSize: FONTS.sizes.xs,
-    color: COLORS.secondary,
-    fontWeight: '700',
-  },
-  dashedDivider: {
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    borderStyle: 'dashed',
-    marginVertical: SPACING.sm,
-    height: 0,
-  },
-  totalLabel: {
-    fontSize: FONTS.sizes.sm,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  totalValue: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  methodsContainer: {
-    marginBottom: SPACING.xl,
-    gap: SPACING.xs,
-  },
-  methodsHeaderTitle: {
-    fontSize: FONTS.sizes.xs,
-    fontWeight: '800',
-    color: COLORS.gray,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-    marginBottom: 4,
-  },
-  methodCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: COLORS.white,
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    borderWidth: 2,
-    borderColor: COLORS.secondary,
-    ...SHADOWS.small,
-  },
-  chapaLogoBadge: {
-    width: 42,
-    height: 42,
-    borderRadius: BORDER_RADIUS.md,
-    backgroundColor: COLORS.primary,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  methodContent: {
-    flex: 1,
-    marginLeft: SPACING.md,
-    marginRight: SPACING.xs,
-  },
-  methodName: {
-    fontSize: FONTS.sizes.sm,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  methodDescription: {
-    fontSize: 10,
-    color: COLORS.gray,
-    fontWeight: '500',
-    marginTop: 2,
-  },
-  channelsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 4,
-    marginTop: 6,
-  },
-  channelBadge: {
-    backgroundColor: COLORS.backgroundSecondary,
-    paddingHorizontal: 6,
-    paddingVertical: 2,
-    borderRadius: 4,
-  },
-  channelBadgeText: {
-    fontSize: 9,
-    fontWeight: '700',
-    color: COLORS.secondary,
-  },
-  sslTrustBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 4,
-    marginTop: SPACING.xs,
-  },
-  sslTrustText: {
-    fontSize: 10,
-    color: COLORS.gray,
-    fontWeight: '600',
-  },
-  footer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    backgroundColor: COLORS.white,
-    borderTopWidth: 1,
-    borderTopColor: COLORS.borderLight,
-    ...SHADOWS.large,
-  },
-  footerSummary: {
-    flex: 1,
-    marginRight: SPACING.md,
-  },
-  footerTotalLabel: {
-    fontSize: 10,
-    color: COLORS.gray,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-  },
-  footerTotalValue: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: '800',
-    color: COLORS.secondary,
-    marginTop: 2,
-  },
-  button: {
-    minWidth: 150,
-  },
-  deadlineCard: {
-    backgroundColor: COLORS.white,
-    borderWidth: 1.5,
-    borderColor: COLORS.borderLight,
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    marginBottom: SPACING.md,
-    ...SHADOWS.small,
-  },
-  deadlineCardUrgent: {
-    backgroundColor: '#FEF2F2',
-    borderColor: COLORS.error,
-  },
-  timerHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  timerHeaderLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: SPACING.xs,
-    flex: 1,
-  },
-  deadlineTitle: {
-    fontSize: FONTS.sizes.xs,
-    fontWeight: '700',
-    color: COLORS.secondary,
-  },
-  timerBadge: {
-    backgroundColor: COLORS.backgroundSecondary,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: BORDER_RADIUS.sm,
-  },
-  timerBadgeUrgent: {
-    backgroundColor: COLORS.error,
-  },
-  timerBadgeText: {
-    fontSize: FONTS.sizes.xs,
-    fontWeight: '800',
-    color: COLORS.secondary,
-  },
-  timerBadgeTextUrgent: {
-    color: COLORS.white,
-  },
-  expiredCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FEF2F2',
-    borderWidth: 1.5,
-    borderColor: COLORS.error,
-    padding: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    marginBottom: SPACING.md,
-    gap: SPACING.sm,
-  },
-  expiredText: {
-    flex: 1,
-    fontSize: FONTS.sizes.xs,
-    color: COLORS.error,
-    fontWeight: '700',
-  },
-  customHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.md,
-    backgroundColor: COLORS.white,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.borderLight,
-  },
-  customBackButton: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: COLORS.backgroundSecondary,
-  },
-  customHeaderTitle: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: '800',
-    color: COLORS.secondary,
-    textAlign: 'center',
-  },
-  customHeaderRight: {
-    width: 36,
-  },
+  flex: { flex: 1, minWidth: 0 },
+  spinner: { marginVertical: 24 },
+  small: { fontSize: 12, color: C.muted },
+  eyebrow: { fontFamily: TMA.fonts.headingHeavy, fontSize: 9, letterSpacing: 1, color: C.muted },
+  notice: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: 14, marginBottom: 12, borderRadius: 14, backgroundColor: C.white, borderWidth: 1, borderColor: '#eee9df' },
+  noticeError: { borderColor: 'rgba(255,107,107,0.4)', backgroundColor: 'rgba(255,107,107,0.06)' },
+  noticeTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: C.navy, width: '100%' },
+  timer: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 12, marginBottom: 12, borderRadius: 14, backgroundColor: 'rgba(255,184,0,0.12)' },
+  timerUrgent: { backgroundColor: 'rgba(255,107,107,0.1)' },
+  timerText: { flex: 1, fontFamily: TMA.fonts.headingBold, fontSize: 13, color: C.navy },
+  timerTextUrgent: { color: C.coral },
+  clock: { fontFamily: TMA.fonts.headingHeavy, fontSize: 15, color: C.navy, fontVariant: ['tabular-nums'] },
+  review: { padding: 16, borderRadius: 18, backgroundColor: C.white, borderWidth: 1.5, borderColor: '#eee9df', ...TMA.shadow.soft },
+  reviewHead: { paddingBottom: 12, marginBottom: 6, borderBottomWidth: 1, borderBottomColor: C.line, gap: 3 },
+  reviewTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 18, color: C.navy },
+  pickupRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12, paddingVertical: 7 },
+  rowLabel: { flex: 1, fontSize: 13, color: C.muted },
+  rowValue: { fontFamily: TMA.fonts.headingBold, fontSize: 13, color: C.navy },
+  rowStrongLabel: { flex: 1, fontFamily: TMA.fonts.headingHeavy, fontSize: 15, color: C.navy },
+  rowStrongValue: { fontFamily: TMA.fonts.headingHeavy, fontSize: 18, color: C.navy },
+  dashed: { borderTopWidth: 1, borderStyle: 'dashed', borderTopColor: 'rgba(15,35,55,0.2)', marginVertical: 6 },
+  method: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, marginTop: 12, borderRadius: 16, borderWidth: 1.5, borderColor: C.gold, backgroundColor: '#fffdf7' },
+  methodIcon: { width: 40, height: 40, borderRadius: 12, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  methodName: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: C.navy },
+  footerInner: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  footerTotal: { gap: 1 },
+  footerAmount: { fontFamily: TMA.fonts.headingHeavy, fontSize: 17, color: C.navy },
+  footerButton: { flex: 1, width: undefined },
 });
 
 export default PaymentScreen;
