@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import FormattedText from './FormattedText';
+import PassportView, { PassportBanner } from './PassportView';
 
 const fallbackDestinations = [
   { id: 1, name: 'Church of St. George (Biete Ghiorgis)', city: 'Lalibela', region: 'Amhara', category: 'religious', rating: 4.9, reviews: 492, price: 3200, duration: '2 days', image: '/destinations/pexels-mussie-belachew-2153963984-33101756.jpg', description: 'The iconic monolith rock-hewn church carved from red volcanic tuff in the shape of a Greek cross. The most famous symbol of Lalibela.', location: { lat: 12.0319, lng: 39.0411 } },
@@ -534,6 +535,7 @@ export default function App() {
     if (screen === 'saved') return <SavedDestinationsView destinations={liveDestinations} favorites={favorites} open={openDetail} back={goBack} />;
     if (screen === 'suggest') return <SuggestTripView back={goBack} notify={notify} api={api} />;
     if (screen === 'friends') return <CloseFriendsView back={goBack} friends={profileData.friends} api={api} notify={notify} onChange={loadProfileData} />;
+    if (screen === 'passport') return <PassportView api={api} back={goBack} notify={notify} />;
     if (screen === 'refer') return <ReferFriendView back={goBack} notify={notify} code={profileData.referral_code} />;
     if (tab === 'home') return <HomeView user={user} destinations={liveDestinations.length ? liveDestinations : fallbackDestinations} trips={catalog.trips} category={category} setCategory={setCategory} open={openDetail} goSearch={() => goTab('search')} openNotifications={() => setScreen('notifications')} />;
     if (tab === 'search') return <SearchView destinations={liveDestinations} query={query} setQuery={setQuery} open={openDetail} />;
@@ -2123,6 +2125,8 @@ function ProfileView({user,open,api,notify}) {
           Edit
         </button>
       </div>
+
+      <PassportBanner onOpen={() => open('passport')} />
 
       <section>
         <small>ACCOUNT</small>

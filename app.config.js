@@ -106,7 +106,7 @@ export default ({ config }) => {
       version: '1.0.0',
       orientation: 'portrait',
       icon: './assets/icon.png',
-      userInterfaceStyle: 'automatic',
+      userInterfaceStyle: 'light',
       assetBundlePatterns: ['**/*'],
       ios: {
         supportsTablet: true,

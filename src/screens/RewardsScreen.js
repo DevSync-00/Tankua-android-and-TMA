@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   RefreshControl,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
@@ -76,13 +77,7 @@ const RewardsScreen = ({ navigation }) => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
-        <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Ionicons name="arrow-back" size={24} color={COLORS.secondary} />
-          </TouchableOpacity>
-          <Text style={styles.title}>Rewards</Text>
-          <View style={styles.placeholder} />
-        </View>
+        <SubHeader title="Rewards" onBack={() => navigation.goBack()} />
         <Loader />
       </SafeAreaView>
     );
@@ -90,13 +85,7 @@ const RewardsScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color={COLORS.secondary} />
-        </TouchableOpacity>
-        <Text style={styles.title}>Rewards</Text>
-        <View style={styles.placeholder} />
-      </View>
+      <SubHeader title="Rewards" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}
@@ -182,7 +171,7 @@ const RewardsScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.backgroundSecondary,

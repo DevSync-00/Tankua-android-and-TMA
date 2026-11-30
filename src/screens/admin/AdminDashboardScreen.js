@@ -6,6 +6,7 @@ import {
   ScrollView,
   TouchableOpacity,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../../config/theme';
@@ -72,7 +73,7 @@ const AdminDashboardScreen = ({ navigation }) => {
           <Text style={styles.title}>{t('admin')} {t('dashboard')}</Text>
           <TouchableOpacity 
             style={styles.addButton}
-            onPress={() => navigation.navigate('AddAdmin')}
+            onPress={() => navigation.navigateDeprecated('AddAdmin')}
           >
             <Ionicons name="person-add" size={24} color={COLORS.white} />
           </TouchableOpacity>
@@ -155,7 +156,7 @@ const AdminDashboardScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

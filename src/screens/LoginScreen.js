@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import Svg, { Path } from 'react-native-svg';
 import AuthScreenLayout from '../components/auth/AuthScreenLayout';
 import TankuaLogo from '../components/auth/TankuaLogo';
@@ -76,7 +77,7 @@ const LoginScreen = ({ navigation }) => {
 
         <TouchableOpacity
           style={styles.telegramButton}
-          onPress={() => navigation.navigate('TelegramLogin')}
+          onPress={() => navigation.navigateDeprecated('TelegramLogin')}
           activeOpacity={0.85}
         >
           <TelegramIcon size={28} color="#FFFFFF" />
@@ -90,7 +91,7 @@ const LoginScreen = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   header: {
     alignItems: 'center',
     marginBottom: 4,

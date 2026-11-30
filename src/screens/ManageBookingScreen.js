@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   ActivityIndicator,
 } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
@@ -198,7 +199,7 @@ const ManageBookingScreen = ({ navigation, route }) => {
           : `${outcome.reason || 'The change is no longer possible.'} Your booking is unchanged and your payment will be refunded.`,
         variant: outcome.applied ? 'info' : 'warning',
       });
-      navigation.navigate('MainTabs', { screen: 'Trips' });
+      navigation.navigateDeprecated('MainTabs', { screen: 'Trips' });
     } catch (error) {
       showToast({ type: 'error', title: 'Could not check payment', message: error?.message || 'Check My Trips shortly.' });
     } finally {
@@ -230,7 +231,7 @@ const ManageBookingScreen = ({ navigation, route }) => {
           : 'Your booking has been updated.',
         variant: 'info',
       });
-      navigation.navigate('MainTabs', { screen: 'Trips' });
+      navigation.navigateDeprecated('MainTabs', { screen: 'Trips' });
     } catch (error) {
       showToast({ type: 'error', title: 'Could not change booking', message: error?.message || 'Please try again.' });
     } finally {
@@ -409,7 +410,7 @@ const ManageBookingScreen = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: { flex: 1, backgroundColor: COLORS.background },
   empty: { padding: SPACING.lg, color: COLORS.secondary },
   topBar: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md, paddingHorizontal: SPACING.md, paddingTop: SPACING.sm },

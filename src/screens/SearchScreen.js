@@ -3,6 +3,7 @@ import {
   FlatList, Image, RefreshControl, StatusBar, StyleSheet,
   Text, TextInput, TouchableOpacity, View, Platform, ScrollView
 } from 'react-native';
+import { createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
@@ -109,7 +110,7 @@ export default function SearchScreen({ navigation }) {
   const renderItem = useCallback(({ item }) => (
     <ResultCard
       destination={item}
-      onPress={() => navigation.navigate('DestinationDetail', { destination: item })}
+      onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: item })}
     />
   ), [navigation]);
 
@@ -217,7 +218,7 @@ export default function SearchScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   screen: { flex: 1, backgroundColor: COLORS.white },
   content: { backgroundColor: COLORS.backgroundSecondary, paddingBottom: 110 },
   headerWrap: { backgroundColor: COLORS.backgroundSecondary },

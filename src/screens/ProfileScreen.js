@@ -1,22 +1,15 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  ScrollView,
-  TouchableOpacity,
-  Alert,
-  Image,
-  Platform,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { View, StyleSheet, Pressable, Image, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
-import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
+import { Page, TText, TMA } from '../components/tma';
 import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
 import GoogleIcon from '../components/auth/GoogleIcon';
+import PassportCover from '../components/passport/PassportCover';
+import usePassport from '../passport/usePassport';
+import { COVER } from '../passport/art';
 
 const TelegramIcon = ({ size = 12, color = '#1a85c0' }) => (
   <Svg width={size} height={size} viewBox="0 0 640 640">
@@ -129,57 +122,47 @@ const MENU_SECTIONS = [
   },
 ];
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
+/// ─── Sub-components (Mini App ProfileView) ────────────────────────────────────
 
 const Avatar = ({ user }) => {
   const photoUrl = user?.profile_photo_url || user?.telegram_photo_url || user?.photo_url;
-  const initials = (user?.name || 'U')
-    .split(' ')
-    .map((w) => w[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase();
-
-  if (photoUrl) {
-    return (
-      <Image
-        source={{ uri: photoUrl }}
-        style={styles.avatarImage}
-        resizeMode="cover"
-      />
-    );
-  }
-
+  const initials = (user?.name || 'T').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  if (photoUrl) return <Image source={{ uri: photoUrl }} style={styles.avatar} resizeMode="cover" />;
   return (
-    <LinearGradient
-      colors={[COLORS.primary, COLORS.primaryDark]}
-      style={styles.avatarImage}
-    >
-      <Text style={styles.avatarInitials}>{initials}</Text>
+    <LinearGradient colors={[C.gold, '#e49b00']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.avatar}>
+      <TText style={styles.avatarInitials}>{initials}</TText>
     </LinearGradient>
   );
 };
 
+const PassportBanner = ({ onPress }) => {
+  const { width } = useWindowDimensions();
+  const { passport } = usePassport();
+  const stamps = passport?.stamps?.length || 0;
+  const cards = passport?.cards?.length || 0;
+  const title = stamps ? `${stamps} ${stamps === 1 ? 'stamp' : 'stamps'} collected` : 'Ready for its first stamp';
+  const subtitle = cards ? `${cards} ${cards === 1 ? 'card' : 'cards'} · your travel yearbook` : 'Collect a card for every trip';
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.passport, pressed && styles.rowPressed]}
+      accessibilityRole="button" accessibilityLabel={`Travel passport. ${title}. ${subtitle}`}>
+      <PassportCover compact width={width - 36} height={92} name={title} subtitle={subtitle}>
+        <Ionicons name="chevron-forward" size={18} color={COVER.gold} />
+      </PassportCover>
+    </Pressable>
+  );
+};
+
 const MenuRow = ({ item, onPress, isLast }) => (
-  <>
-    <TouchableOpacity
-      style={styles.menuItem}
-      onPress={onPress}
-      activeOpacity={0.65}
-    >
-      <View style={styles.menuIconWrap}>
-        <Ionicons name={item.icon} size={20} color={COLORS.iconPrimary} />
-      </View>
-      <View style={styles.menuTextWrap}>
-        <Text style={styles.menuLabel}>{item.label}</Text>
-        {item.sublabel ? (
-          <Text style={styles.menuSublabel}>{item.sublabel}</Text>
-        ) : null}
-      </View>
-      <Ionicons name="chevron-forward" size={18} color={COLORS.grayLight} />
-    </TouchableOpacity>
-    {!isLast && <View style={styles.rowDivider} />}
-  </>
+  <Pressable style={({ pressed }) => [styles.row, !isLast && styles.rowBorder, pressed && styles.rowPressed]} onPress={onPress} accessibilityRole="button">
+    <View style={styles.rowIcon}>
+      <Ionicons name={item.icon} size={19} color={C.goldDark} />
+    </View>
+    <View style={styles.rowText}>
+      <TText style={styles.rowLabel}>{item.label}</TText>
+      {item.sublabel ? <TText style={styles.rowSub}>{item.sublabel}</TText> : null}
+    </View>
+    <Ionicons name="chevron-forward" size={16} color="#adb2b9" />
+  </Pressable>
 );
 
 // ─── Main screen ──────────────────────────────────────────────────────────────
@@ -201,276 +184,85 @@ const ProfileScreen = ({ navigation }) => {
     });
   };
 
-  const navigate = (screen) => navigation.navigate(screen);
+  const navigate = (screen) => navigation.navigateDeprecated(screen);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-      <ScrollView
-        contentContainerStyle={styles.scroll}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* ── Page title ───────────────────────────────────────────────── */}
-        <Text style={styles.pageTitle}>Profile</Text>
+    <Page title="Profile">
 
-        {/* ── Hero card ────────────────────────────────────────────────── */}
-        <TouchableOpacity
-          style={styles.heroCard}
-          activeOpacity={0.85}
-          onPress={() => navigate('MyAccount')}
-        >
-          <View style={styles.heroLeft}>
-            <View style={styles.avatarWrap}>
-              <Avatar user={user} />
-            </View>
-            <View style={styles.heroText}>
-              <Text style={styles.heroName} numberOfLines={1}>
-                {user?.name || 'Traveler'}
-              </Text>
-              <Text style={styles.heroSub} numberOfLines={1}>
-                {user?.telegram_username
-                  ? `@${user.telegram_username}`
-                  : user?.email || 'Tap to complete profile'}
-              </Text>
-              <View style={[styles.providerBadge, isGoogleUser && styles.googleBadge]}>
-                {isGoogleUser ? (
-                  <GoogleIcon size={12} />
-                ) : (
-                  <TelegramIcon size={12} color="#1a85c0" />
-                )}
-                <Text style={[styles.providerBadgeText, isGoogleUser && styles.googleBadgeText]}>
-                  {isGoogleUser ? 'Google' : 'Telegram'}
-                </Text>
-              </View>
+      <View style={styles.hero}>
+        <Pressable style={styles.heroLeft} onPress={() => navigate('MyAccount')} accessibilityRole="button" accessibilityLabel="Edit your profile">
+          <Avatar user={user} />
+          <View style={styles.heroText}>
+            <TText style={styles.heroName} numberOfLines={1}>{user?.name || 'Traveler'}</TText>
+            <TText style={styles.heroSub} numberOfLines={1}>
+              {user?.telegram_username ? `@${user.telegram_username}` : user?.email || 'Tap to complete profile'}
+            </TText>
+            <View style={[styles.badge, isGoogleUser && styles.badgeGoogle]}>
+              {isGoogleUser ? <GoogleIcon size={11} /> : <TelegramIcon size={11} color={C.blue} />}
+              <TText style={[styles.badgeText, isGoogleUser && styles.badgeTextGoogle]}>{isGoogleUser ? 'Google' : 'Telegram'}</TText>
             </View>
           </View>
-          <View style={styles.editChip}>
-            <Ionicons name="pencil" size={14} color={COLORS.primary} />
-            <Text style={styles.editChipText}>Edit</Text>
+        </Pressable>
+        <Pressable style={styles.editChip} onPress={() => navigate('MyAccount')} accessibilityRole="button">
+          <Ionicons name="pencil" size={12} color={C.goldDark} />
+          <TText style={styles.editChipText}>Edit</TText>
+        </Pressable>
+      </View>
+
+      <PassportBanner onPress={() => navigation.navigate('Passport')} />
+
+      {MENU_SECTIONS.map((section) => (
+        <View key={section.title} style={styles.section}>
+          <TText style={styles.sectionTitle}>{section.title.toUpperCase()}</TText>
+          <View style={styles.sectionCard}>
+            {section.items.map((item, idx) => (
+              <MenuRow key={item.id} item={item} onPress={() => navigate(item.screen)} isLast={idx === section.items.length - 1} />
+            ))}
           </View>
-        </TouchableOpacity>
+        </View>
+      ))}
 
-        {/* ── Menu sections ────────────────────────────────────────────── */}
-        {MENU_SECTIONS.map((section) => (
-          <View key={section.title} style={styles.section}>
-            <Text style={styles.sectionTitle}>{section.title}</Text>
-            <View style={styles.sectionCard}>
-              {section.items.map((item, idx) => (
-                <MenuRow
-                  key={item.id}
-                  item={item}
-                  onPress={() => navigate(item.screen)}
-                  isLast={idx === section.items.length - 1}
-                />
-              ))}
-            </View>
-          </View>
-        ))}
+      <Pressable style={({ pressed }) => [styles.signOut, pressed && styles.rowPressed]} onPress={handleLogout} accessibilityRole="button">
+        <Ionicons name="log-out-outline" size={19} color="#ef4444" />
+        <TText style={styles.signOutText}>Sign out</TText>
+      </Pressable>
 
-        {/* ── Sign out ─────────────────────────────────────────────────── */}
-        <TouchableOpacity
-          style={styles.signOutButton}
-          onPress={handleLogout}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="log-out-outline" size={20} color={COLORS.error} />
-          <Text style={styles.signOutText}>Sign Out</Text>
-        </TouchableOpacity>
-
-        <Text style={styles.version}>Tankua · v1.0</Text>
-      </ScrollView>
-    </SafeAreaView>
+      <TText style={styles.version}>Tankua · v1.0</TText>
+    </Page>
   );
 };
 
-// ─── Styles ───────────────────────────────────────────────────────────────────
+const C = TMA.colors;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
-  },
-  scroll: {
-    paddingHorizontal: SPACING.md,
-    paddingBottom: 120, // clear the floating tab bar
-  },
-
-  // Page title
-  pageTitle: {
-    fontSize: FONTS.sizes.xxxl,
-    fontWeight: FONTS.weights.black,
-    color: COLORS.secondary,
-    letterSpacing: -0.5,
-    marginTop: SPACING.md,
-    marginBottom: SPACING.lg,
-  },
-
-  // Hero card
-  heroCard: {
-    backgroundColor: COLORS.white,
-    borderRadius: BORDER_RADIUS.xl,
-    padding: SPACING.lg,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: SPACING.lg,
-    ...SHADOWS.medium,
-  },
-  heroLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  avatarWrap: {
-    marginRight: SPACING.md,
-  },
-  avatarImage: {
-    width: 68,
-    height: 68,
-    borderRadius: BORDER_RADIUS.full,
-    justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-  },
-  avatarInitials: {
-    fontSize: FONTS.sizes.xxl,
-    fontWeight: FONTS.weights.bold,
-    color: COLORS.white,
-  },
-  heroText: {
-    flex: 1,
-    gap: 3,
-  },
-  heroName: {
-    fontSize: FONTS.sizes.lg,
-    fontWeight: FONTS.weights.bold,
-    color: COLORS.secondary,
-  },
-  heroSub: {
-    fontSize: FONTS.sizes.sm,
-    color: COLORS.gray,
-    fontWeight: FONTS.weights.medium,
-  },
-  providerBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    marginTop: 4,
-    backgroundColor: '#229ED915',
-    paddingHorizontal: SPACING.sm,
-    paddingVertical: 2,
-    borderRadius: BORDER_RADIUS.full,
-    gap: 4,
-  },
-  providerBadgeText: {
-    fontSize: FONTS.sizes.xs,
-    color: '#1a85c0',
-    fontWeight: FONTS.weights.semibold,
-  },
-  googleBadge: {
-    backgroundColor: '#4285F415',
-  },
-  googleBadgeText: {
-    color: '#3c4043',
-  },
-  editChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: `${COLORS.primary}18`,
-    paddingHorizontal: SPACING.sm + 2,
-    paddingVertical: SPACING.xs,
-    borderRadius: BORDER_RADIUS.full,
-    marginLeft: SPACING.sm,
-  },
-  editChipText: {
-    fontSize: FONTS.sizes.sm,
-    color: COLORS.primary,
-    fontWeight: FONTS.weights.bold,
-  },
-
-  // Sections
-  section: {
-    marginBottom: SPACING.md,
-  },
-  sectionTitle: {
-    fontSize: FONTS.sizes.xs,
-    fontWeight: FONTS.weights.bold,
-    color: COLORS.grayLight,
-    letterSpacing: 0.8,
-    textTransform: 'uppercase',
-    marginBottom: SPACING.xs + 2,
-    marginLeft: SPACING.xs,
-  },
-  sectionCard: {
-    backgroundColor: COLORS.white,
-    borderRadius: BORDER_RADIUS.xl,
-    overflow: 'hidden',
-    ...SHADOWS.small,
-  },
-
-  // Menu rows
-  menuItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: SPACING.md,
-    paddingHorizontal: SPACING.md,
-  },
-  menuIconWrap: {
-    width: 38,
-    height: 38,
-    borderRadius: BORDER_RADIUS.md,
-    backgroundColor: `${COLORS.iconPrimary}12`,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: SPACING.md,
-  },
-  menuTextWrap: {
-    flex: 1,
-  },
-  menuLabel: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: FONTS.weights.semibold,
-    color: COLORS.secondary,
-    marginBottom: 1,
-  },
-  menuSublabel: {
-    fontSize: FONTS.sizes.xs,
-    color: COLORS.grayLight,
-    fontWeight: FONTS.weights.regular,
-  },
-  rowDivider: {
-    height: 1,
-    backgroundColor: COLORS.borderLight,
-    marginLeft: 38 + SPACING.md + SPACING.md, // align under text
-  },
-
-  // Sign out
-  signOutButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: SPACING.sm,
-    backgroundColor: `${COLORS.error}10`,
-    borderRadius: BORDER_RADIUS.xl,
-    paddingVertical: SPACING.md + 2,
-    marginTop: SPACING.sm,
-    marginBottom: SPACING.md,
-    borderWidth: 1,
-    borderColor: `${COLORS.error}20`,
-  },
-  signOutText: {
-    fontSize: FONTS.sizes.md,
-    fontWeight: FONTS.weights.bold,
-    color: COLORS.error,
-  },
-
-  // Footer
-  version: {
-    textAlign: 'center',
-    fontSize: FONTS.sizes.xs,
-    color: COLORS.grayLight,
-    marginBottom: SPACING.md,
-  },
+  pageTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 28, color: C.navy, marginBottom: 16 },
+  hero: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: 16, marginBottom: 20, borderRadius: 22, backgroundColor: C.white, ...TMA.shadow.card },
+  heroLeft: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 14 },
+  avatar: { width: 58, height: 58, borderRadius: 29, alignItems: 'center', justifyContent: 'center', overflow: 'hidden', backgroundColor: C.gold },
+  avatarInitials: { fontFamily: TMA.fonts.headingHeavy, fontSize: 20, color: C.white },
+  heroText: { flex: 1, minWidth: 0 },
+  heroName: { fontFamily: TMA.fonts.headingHeavy, fontSize: 16, color: C.navy, marginBottom: 2 },
+  heroSub: { fontSize: 11, color: C.muted, marginBottom: 6 },
+  badge: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 4, paddingHorizontal: 9, borderRadius: 99, backgroundColor: 'rgba(34,158,217,0.1)' },
+  badgeGoogle: { backgroundColor: 'rgba(66,133,244,0.1)' },
+  badgeText: { fontFamily: TMA.fonts.headingBold, fontSize: 9, color: C.blue },
+  badgeTextGoogle: { color: '#3b6fd8' },
+  editChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 12, borderRadius: 99, backgroundColor: 'rgba(255,184,0,0.12)' },
+  editChipText: { fontFamily: TMA.fonts.headingHeavy, fontSize: 11, color: C.goldDark },
+  passport: { borderRadius: 20, ...TMA.shadow.card },
+  section: { marginTop: 18 },
+  sectionTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 9, letterSpacing: 1, color: '#9ba1aa', marginLeft: 4 },
+  sectionCard: { marginTop: 8, borderRadius: 18, overflow: 'hidden', backgroundColor: C.white, ...TMA.shadow.soft },
+  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, paddingHorizontal: 16, backgroundColor: C.white },
+  rowBorder: { borderBottomWidth: 1, borderBottomColor: C.line },
+  rowPressed: { opacity: 0.7 },
+  rowIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,184,0,0.12)' },
+  rowText: { flex: 1, minWidth: 0, gap: 2 },
+  rowLabel: { fontFamily: TMA.fonts.headingBold, fontSize: 13, color: C.navy },
+  rowSub: { fontFamily: TMA.fonts.bodyMedium, fontSize: 11, color: C.muted },
+  signOut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 24, padding: 14, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(239,68,68,0.2)', backgroundColor: 'rgba(239,68,68,0.05)' },
+  signOutText: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: '#ef4444' },
+  version: { textAlign: 'center', color: '#aaa', fontSize: 10, marginTop: 28 },
 });
 
 export default ProfileScreen;

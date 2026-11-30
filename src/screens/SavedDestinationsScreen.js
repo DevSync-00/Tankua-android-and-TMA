@@ -1,5 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { View, Text, StyleSheet, FlatList, TouchableOpacity, RefreshControl } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
@@ -43,13 +44,7 @@ export default function SavedDestinationsScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.goBack()}>
-          <Ionicons name="arrow-back" size={24} color={COLORS.secondary} />
-        </TouchableOpacity>
-        <Text style={styles.title}>Saved Destinations</Text>
-        <View style={{ width: 24 }} />
-      </View>
+      <SubHeader title="Saved Destinations" onBack={() => navigation.goBack()} />
 
       {loading ? (
         <Loader />
@@ -71,7 +66,7 @@ export default function SavedDestinationsScreen({ navigation }) {
             <View style={styles.card}>
               <EnhancedDestinationCard
                 destination={item}
-                onPress={() => navigation.navigate('DestinationDetail', { destination: item })}
+                onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: item })}
               />
             </View>
           )}
@@ -88,7 +83,7 @@ export default function SavedDestinationsScreen({ navigation }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: { flex: 1, backgroundColor: COLORS.backgroundSecondary },
   header: { height: 64, paddingHorizontal: SPACING.lg, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: COLORS.white },
   title: { fontSize: FONTS.sizes.lg, fontWeight: '800', color: COLORS.secondary },

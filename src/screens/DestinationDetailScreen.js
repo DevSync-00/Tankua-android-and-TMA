@@ -14,6 +14,8 @@ import {
   Linking,
   StatusBar,
 } from 'react-native';
+import { Button as TmaButton, createTmaStyles } from '../components/tma';
+import { useIsFocused } from '@react-navigation/native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
@@ -33,7 +35,6 @@ import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
 import { validateProfile, getProfileIncompleteMessage } from '../utils/profileValidation';
 import { isFavorited, toggleFavorite } from '../services/favorites';
-import ModernButton from '../components/ModernButton';
 import FormattedText from '../components/FormattedText';
 import { parseRichText, richTextToPlain } from '../utils/richText';
 
@@ -41,6 +42,7 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const HERO_HEIGHT = 380;
 
 const DestinationDetailScreen = ({ route, navigation }) => {
+  const isFocused = useIsFocused();
   const { destination } = route.params || {};
   const { t } = useLanguage();
   const { updateBooking } = useBooking();
@@ -112,13 +114,13 @@ const DestinationDetailScreen = ({ route, navigation }) => {
         confirmText: 'Update Profile',
         cancelText: 'Cancel',
       }).then((ok) => {
-        if (ok) navigation.navigate('MainTabs', { screen: 'Profile' });
+        if (ok) navigation.navigateDeprecated('MainTabs', { screen: 'Profile' });
       });
       return;
     }
 
     updateBooking({ destination });
-    navigation.navigate('BookingFlow', { screen: 'SelectTrip' });
+    navigation.navigateDeprecated('BookingFlow', { screen: 'SelectTrip' });
   };
 
   const handleToggleFavorite = async () => {
@@ -145,7 +147,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
     const lat = destination?.location?.lat || destination?.location?.coordinates?.[1] || destination?.lat || 9.0320;
     const lng = destination?.location?.lng || destination?.location?.coordinates?.[0] || destination?.lng || 38.7469;
 
-    navigation.navigate('MainTabs', {
+    navigation.navigateDeprecated('MainTabs', {
       screen: 'Map',
       params: {
         targetDestination: {
@@ -236,7 +238,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
+      {isFocused ? <StatusBar barStyle="light-content" translucent backgroundColor="transparent" /> : null}
 
       {/* Floating Animated Header */}
       <View style={[styles.floatingHeader, { paddingTop: insets.top }]}>
@@ -392,7 +394,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             </View>
             <TouchableOpacity
               style={styles.writeReviewLink}
-              onPress={() => navigation.navigate('Review', { destination })}
+              onPress={() => navigation.navigateDeprecated('Review', { destination })}
               activeOpacity={0.7}
             >
               <Text style={styles.writeReviewText}>Write Review</Text>
@@ -558,21 +560,18 @@ const DestinationDetailScreen = ({ route, navigation }) => {
           </View>
         </View>
 
-        <ModernButton
-          title={t('bookTrip') || 'Book Trip Now'}
+        <TmaButton
+          label={t('bookTrip') || 'Book trip'}
           onPress={handleBookTrip}
-          variant="primary"
-          size="large"
-          style={styles.bookCTAButton}
-          icon="arrow-forward"
-          iconPosition="right"
+          iconRight="chevron-forward"
+          style={[styles.bookCTAButton, { width: undefined }]}
         />
       </View>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,

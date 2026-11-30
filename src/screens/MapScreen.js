@@ -14,6 +14,7 @@ import {
   Linking,
   Platform,
 } from 'react-native';
+import { createTmaStyles } from '../components/tma';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import OsmMapView from '../components/OsmMapView';
@@ -328,7 +329,7 @@ const MapScreen = ({ navigation, route }) => {
 
   const handleViewDetails = () => {
     if (selectedDestination && selectedDestination.fullData) {
-      navigation.navigate('DestinationDetail', { destination: selectedDestination.fullData });
+      navigation.navigateDeprecated('DestinationDetail', { destination: selectedDestination.fullData });
     }
   };
 
@@ -702,7 +703,7 @@ const MapScreen = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   container: {
     flex: 1,
     backgroundColor: COLORS.backgroundSecondary,

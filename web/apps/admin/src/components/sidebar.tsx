@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  BarChart3, Bell, Building2, Bus, CalendarCheck, CalendarDays, CreditCard, FileText,
+  BarChart3, Bell, BookOpen, Building2, Bus, CalendarCheck, CalendarDays, CreditCard, FileText,
   Gift, HelpCircle, LayoutDashboard, LogOut, MapPin, Menu, Settings, Shield, Ticket, Users, X,
 } from "lucide-react";
 
@@ -20,6 +20,7 @@ const groups = [
       { label: "Providers", href: "/dashboard/providers", icon: Building2 },
       { label: "Destinations", href: "/dashboard/destinations", icon: MapPin },
       { label: "Weekend events", href: "/dashboard/weekend-events", icon: CalendarDays },
+      { label: "Travel passport", href: "/dashboard/passport", icon: BookOpen },
     ],
   },
   {

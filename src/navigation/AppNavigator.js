@@ -37,6 +37,9 @@ import NotificationPreferencesScreen from '../screens/NotificationPreferencesScr
 
 // Admin Screens
 import AddAdminScreen from '../screens/admin/AddAdminScreen';
+import PassportScreen from '../screens/passport/PassportScreen';
+import PassportCardScreen from '../screens/passport/PassportCardScreen';
+import AnnualPassportScreen from '../screens/passport/AnnualPassportScreen';
 
 const Stack = createStackNavigator();
 
@@ -49,7 +52,7 @@ const AuthenticatedStack = () => {
 
   const handleCompleteProfile = (targetField) => {
     setModalDismissed(true);
-    navigation.navigate('MyAccount', { focusField: targetField || 'name' });
+    navigation.navigateDeprecated('MyAccount', { focusField: targetField || 'name' });
   };
 
   return (
@@ -132,6 +135,9 @@ const AuthenticatedStack = () => {
         />
         <Stack.Screen name="SavedDestinations" component={SavedDestinationsScreen} />
         <Stack.Screen name="NotificationPreferences" component={NotificationPreferencesScreen} />
+        <Stack.Screen name="Passport" component={PassportScreen} />
+        <Stack.Screen name="PassportCard" component={PassportCardScreen} options={{ presentation: 'modal' }} />
+        <Stack.Screen name="AnnualPassport" component={AnnualPassportScreen} />
         <Stack.Screen 
           name="AddAdmin" 
           component={AddAdminScreen}

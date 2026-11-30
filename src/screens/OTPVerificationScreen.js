@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Alert, Pressable } from 'react-native';
+import { SubHeader, createTmaStyles } from '../components/tma';
 import AuthScreenLayout from '../components/auth/AuthScreenLayout';
 import TankuaLogo from '../components/auth/TankuaLogo';
 import AuthPrimaryButton from '../components/auth/AuthPrimaryButton';
@@ -113,7 +114,7 @@ const OTPVerificationScreen = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = createTmaStyles({
   header: {
     alignItems: 'center',
     marginBottom: 8,
