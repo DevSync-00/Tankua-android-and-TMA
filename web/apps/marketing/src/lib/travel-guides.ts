@@ -29,6 +29,198 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "ethiopian-fasting-food-before-genna",
+    title: "Fasting Food in Addis Ababa: What to Eat Before Genna",
+    description: "Ethiopia's Advent fast runs until January 6, 2027. What people give up, what to order, why butter and fish cause confusion, and how to be a good guest.",
+    category: "Food & drink",
+    location: "Addis Ababa",
+    image: "/images/ethiopian-fasting-platter.jpg",
+    imageAlt: "Yellow pea stew, greens, beetroot, potatoes, and carrots on injera, served on a metal tray",
+    imageCredit: {
+      label: "Photo by Rod Waddington, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Injera,_Fasting_Food,_Ethiopia_(11286899826).jpg",
+      license: { label: "CC BY-SA 2.0", url: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
+    publishedAt: "2026-12-02",
+    updatedAt: "2026-12-02",
+    readingMinutes: 4,
+    intro: "Until January 6, ask for yetsom beyaynetu: a fasting platter of lentils, peas, greens, and vegetables on injera. The dishes are meant to contain no meat, eggs, or dairy. Ask about butter, and say so if you don't eat fish.",
+    sections: [
+      {
+        heading: "When does the fast before Genna end?",
+        paragraphs: [
+          "It ends on Wednesday, January 6, 2027. Genna is the next day. The fast began on November 24, which is Hidar 15 in the Ethiopian calendar. Its name, Tsome Nebiyat, means the Fast of the Prophets.",
+          "You'll see it called a 40-day, 43-day, or 44-day fast. Counting every day from Hidar 15 through Tahsas 28 gives 44. Many people say 40.",
+          "Some people also eat and drink nothing until 3 p.m. Others drop animal products and keep normal mealtimes. Ask before you arrange to eat together.",
+        ],
+        links: [{ label: "Genna and Timkat dates for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "What should I order?",
+        paragraphs: [
+          "Start with the platter. Beyaynetu means a bit of every type, and yetsom marks the fasting version. What lands on it depends on the kitchen. If you want one dish, order shiro, which is chickpea flour cooked with onion, garlic, ginger, and spice.",
+        ],
+        bullets: [
+          "Misir wot: red lentils with berbere, the hot one",
+          "Kik alicha: yellow split peas, mild",
+          "Gomen: collard greens with garlic",
+          "Timatim salata: tomato, onion, and green chili with lime",
+          "Timatim fitfit: torn injera soaked with tomato, lemon, and berbere",
+        ],
+        links: [{ label: "Full guide to Ethiopian dishes", url: "/guides/ethiopian-food-guide" }],
+      },
+      {
+        heading: "Is fasting food vegan?",
+        paragraphs: [
+          "Usually, with three things to check: butter, fish, and honey.",
+          "Butter is the common one. Outside the fast, cooks may enrich shiro with niter kibbeh, a spiced clarified butter. Ask for yetsom shiro, then ask whether there is kibbeh in it.",
+          "Fish is where people disagree. One Catholic missionary account says Patriarch Paulos ruled in 1993 that fish breaks the fast. Some travelers have been told it's allowed, and NPR found traditions that differ. Honey may be treated as fasting food too. If you have an allergy, name the ingredient. The word fasting won't cover a shared pan.",
+        ],
+      },
+      {
+        heading: "Where can I eat it in Addis Ababa?",
+        paragraphs: [
+          "Start with the Ethiopian restaurant nearest your hotel and ask for the fasting menu. Crossing town for it is rarely worth the traffic.",
+          "Two places have a record of it. The Itegue Taitu Hotel in Piassa has run a vegan lunch buffet, but the listing we found was last updated in 2020. Azmera Shiro 22 has a fasting section on its menu, according to a 2023 review. We haven't confirmed either one this season. Call first.",
+        ],
+        links: [{ label: "Piassa coffee and a Merkato shop", url: "/weekend/outings/piassa-coffee-and-merkato" }],
+      },
+      {
+        heading: "What if my host is fasting?",
+        paragraphs: [
+          "A host who is fasting may still put meat in front of you and take none. You can say you'd be happy with the fasting food. Then leave it there.",
+          "Don't bring butter cookies, cheese, or milk chocolate. Coffee beans work. If your host waits until 3 p.m., a lunch invitation puts them in an awkward spot, so suggest something later.",
+          "On Genna the menu changes. The holiday dish is doro wot, a chicken stew with boiled eggs. Tradition has the bird cut into exactly 12 pieces. It comes after six weeks of lentils.",
+        ],
+      },
+    ],
+    relatedTourQuery: "food",
+    sources: [
+      { label: "Mahibere Kidusan: The Fast of the Prophets", url: "https://eotcmk.org/e/the-fast-of-the-prophets-tsome-nebiyat/" },
+      { label: "Comboni Missionaries: Christmas in Ethiopia, including the fish ruling", url: "https://www.comboni.org/contenuti/110154" },
+      { label: "NPR via GBH: A 40-day vegan fast, then a January feast", url: "https://www.wgbh.org/news/2015-01-06/a-40-day-vegan-fast-then-at-last-a-january-christmas-feast" },
+      { label: "Migrationology: Ethiopian vegetarian food", url: "https://migrationology.com/ethiopian-vegetarian-vegan-food" },
+      { label: "Mind of a Hitchhiker: 30 days as a vegetarian in Ethiopia", url: "https://mindofahitchhiker.com/ethiopian-food-and-drink-i-scarfed-down-as-a-vegetarian/" },
+      { label: "HappyCow: Itegue Taitu Hotel", url: "https://www.happycow.net/reviews/itegue-taitu-hotel-addis-ababa-67103" },
+      { label: "HappyCow: Azmera Shiro 22", url: "https://www.happycow.net/reviews/azmera-shiro-22-addis-ababa-349964" },
+    ],
+  },
+  {
+    slug: "day-trips-from-addis-ababa",
+    title: "Day Trips from Addis Ababa: Where You Can Go Right Now",
+    description: "Crater lakes at Bishoftu, a rock-hewn church and the Tiya stelae, and Wenchi crater lake, with drive times, routes, and the trips current travel advice rules out.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/tiya-stelae-carved-swords.jpg",
+    imageAlt: "A standing stone at Tiya carved with a sword and symbols, with more stelae in the grass behind it",
+    imageCredit: {
+      label: "Photo by Richard Mortel, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Tiya_Stelae_Field,_ca._1300_(6)_(28507379574).jpg",
+      license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    publishedAt: "2026-12-01",
+    updatedAt: "2026-12-01",
+    readingMinutes: 8,
+    intro: "With Lalibela and Gondar off the map this season, more visitors are spending their whole trip in Addis Ababa. You can still get out of the city. Within a few hours' drive there are crater lakes, a church cut into the rock, a field of carved standing stones, and a crater lake with a monastery on an island. This guide covers the day trips that current travel advice allows, how long each one takes, and which popular trips to skip for now.",
+    advisory: {
+      checkedAt: "2026-12-01",
+      text: "The UK advises against all travel to parts of North Shewa and West Shewa zones in Oromia, including the A3 road through North Shewa that leads to Debre Libanos. It advises against all but essential travel to most of East Shewa away from the expressway, and to the Addis Ababa to Ambo road. The trips in this guide avoid those areas. Advice can change quickly, so check it again the day before you go.",
+      links: [
+        { label: "UK travel advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+        { label: "Holiday travel update for 2026-27", url: "/guides/genna-timkat-2027-holiday-travel" },
+      ],
+    },
+    sections: [
+      {
+        heading: "Which day trips from Addis Ababa are possible right now?",
+        paragraphs: [
+          "Four trips work well this season. Each one either stays in the city or uses roads that current UK advice doesn't warn against. They're listed from the shortest to the longest.",
+          "Distances below are approximate. Travel times depend heavily on traffic leaving Addis, which can add an hour on a weekday morning. Plan to be back before dark, because the UK advises against driving outside Addis at night.",
+        ],
+        bullets: [
+          "Entoto, on the city's northern edge: half a day",
+          "Bishoftu crater lakes, about 45 km south-east: half a day to a full day",
+          "Melka Kunture, Adadi Mariam, and Tiya, about 90 km south-west: a full day",
+          "Wenchi crater lake, about 155 km west: a long full day, or an overnight",
+        ],
+      },
+      {
+        heading: "Entoto: views and history without leaving the city",
+        paragraphs: [
+          "The Entoto hills rise above the north of Addis to more than 3,000 meters. Menelik II held court at Entoto before he founded Addis Ababa below it, and in 1889 he was crowned emperor at the church of Entoto Maryam. The church and its small museum are still there, along with Entoto Park's walking trails, cafes, and views back over the city.",
+          "Go in the morning, when the air is clearest. It's colder up there than in the city, so bring a layer. On the way back down, stop in Shiro Meda, where weavers and shops sell handwoven scarves and traditional cotton clothing.",
+        ],
+        links: [{ label: "Tankua's Entoto and Shiro Meda outing", url: "/weekend/outings/entoto-and-shiro-meda" }],
+      },
+      {
+        heading: "Bishoftu: crater lakes on the expressway",
+        paragraphs: [
+          "Bishoftu, also called Debre Zeyit, is the easiest trip out of Addis. It takes about an hour on the Addis Ababa to Adama expressway, and the town is ringed by volcanic crater lakes, including Hora, Bishoftu, Kuriftu, and Babogaya. Lakeside resorts and restaurants serve lunch with a view, and you can walk parts of the crater rims.",
+          "UK advice covers most of East Shewa zone, but it makes an exception for the expressway and the area within 10 km of it between Addis and Bishoftu. The lakes are inside that exception. Stay in the Bishoftu area rather than continuing to places off the expressway such as Sodere.",
+          "Bishoftu also works as an overnight trip if you'd like a slower pace and a lakeside breakfast.",
+        ],
+        links: [{ label: "Tankua's Bishoftu lakes overnight", url: "/weekend/outings/bishoftu-lakes-overnight" }],
+      },
+      {
+        heading: "Melka Kunture, Adadi Mariam, and Tiya: one day, three eras",
+        paragraphs: [
+          "This loop south-west of Addis is the best single day trip for history. Most drivers do it as one route and return by late afternoon.",
+          "Melka Kunture, about an hour from Addis on the Awash River, is a prehistoric site where archaeologists have found stone tools and fossils going back more than a million years. A small open-air museum shows finds where they were excavated.",
+          "Adadi Mariam sits about 12 km off the main road. It's a church carved down into the rock, like the churches of Lalibela but much smaller. Local tradition links it to King Lalibela's time, and it's often dated to the 12th or 13th century. If you planned to see Lalibela this year, this is the closest you can get. It's an active church, so cover your shoulders and knees, take your shoes off when asked, and ask before photographing people.",
+          "Tiya, about 30 km further south, is a UNESCO World Heritage Site. Its standing stones mark an old burial ground, and 32 of them are carved with symbols, most noticeably swords. They were probably raised between the 10th and 15th centuries, and researchers still debate who raised them. A local guide at the site will show you the most detailed carvings.",
+        ],
+        bullets: [
+          "Leave Addis by 8 a.m. to finish in daylight.",
+          "Visit Adadi Mariam and Tiya first, then stop at Melka Kunture on the way back.",
+          "Carry cash for entrance fees and site guides.",
+          "Bring water and snacks. Places to eat along the route are simple.",
+        ],
+      },
+      {
+        heading: "Wenchi crater lake: a long day in the highlands",
+        paragraphs: [
+          "Wenchi is a crater lake high in the hills west of Addis, about 155 km away. You walk or ride a horse down the crater wall, then take a boat across the lake to a small island monastery. It's the longest trip in this guide.",
+          "Wenchi lies between Ambo and Woliso. Take the Woliso route. UK advice currently warns against all but essential travel on the Addis Ababa to Ambo road, so avoid going via Ambo.",
+          "Expect about three and a half hours each way. Leave very early, or stay overnight near Woliso and visit Wenchi the next morning. It's cold and damp at the rim, so bring a warm layer and shoes with grip.",
+        ],
+      },
+      {
+        heading: "Which popular day trips should I skip for now?",
+        paragraphs: [
+          "Some trips that guidebooks recommend from Addis go into areas the UK currently advises against.",
+        ],
+        bullets: [
+          "Debre Libanos monastery and the Portuguese Bridge: reached by the A3 road, and the UK advises against all travel on it in North Shewa",
+          "Ambo and the Addis Ababa to Ambo road: all but essential travel only",
+          "Sodere hot springs and East Shewa away from the expressway: all but essential travel only",
+          "Lakes Ziway and Langano: the main road south is excepted, but the lakesides fall in zones covered by the advice, and they're too far for a comfortable day trip",
+        ],
+      },
+      {
+        heading: "How do I get there?",
+        paragraphs: [
+          "Hiring a car with a driver is the most practical choice. Public minibuses run to Bishoftu, but the other sites need your own transport, and a driver who knows the roads can plan around checkpoints and fuel queues. Agree the full route, timings, and price before you set off.",
+          "Fuel is in short supply this season. Ask your driver or provider how they're handling it, and expect queues at petrol stations. Leave time in your plan for delays.",
+          "Check the travel advice again the day before you go. Your driver will often know about local problems before the official advice does. If they suggest changing the plan, listen.",
+        ],
+        links: [
+          { label: "Tankua's Addis Ababa city guide", url: "/guides/best-things-to-do-addis-ababa" },
+          { label: "Weekend plans around Addis", url: "/weekend" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    showRelatedDepartures: true,
+    sources: [
+      { label: "UK FCDO - Ethiopia warnings and insurance (updated November 30, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      { label: "Lonely Planet - Adadi Mariam", url: "https://www.lonelyplanet.com/pois/1423609" },
+      { label: "Lonely Planet - Tiya Stelae Field", url: "https://www.lonelyplanet.com/pois/1423613" },
+      { label: "Wikipedia - Wonchi (volcano)", url: "https://en.wikipedia.org/wiki/Wonchi_(volcano)" },
+      { label: "Wikipedia - Tiya (archaeological site)", url: "https://en.wikipedia.org/wiki/Tiya_(archaeological_site)" },
+      { label: "Wikipedia - Menelik II", url: "https://en.wikipedia.org/wiki/Menelik_II" },
+    ],
+  },
+  {
     slug: "genna-timkat-2027-holiday-travel",
     title: "Genna and Timkat 2027: Planning Holiday Travel While the North Is Off Limits",
     description: "Dates for the fast, Genna, and Timkat in 2026-27, what current travel advice means for Lalibela and Gondar, and how to spend the holidays in Addis Ababa instead.",
