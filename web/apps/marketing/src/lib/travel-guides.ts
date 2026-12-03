@@ -29,6 +29,101 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "december-25-christmas-addis-ababa",
+    title: "December 25 in Addis Ababa: Christmas Before Genna",
+    description: "December 25 isn't a public holiday in Ethiopia. Where to find an English service in Addis Ababa, what to ask about hotel dinners, and how New Year's Eve works.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/nativity-catholic-cathedral-addis.jpg",
+    imageAlt: "Brick and stone front of the Nativity Catholic Cathedral in Addis Ababa, with a statue of Mary above the door",
+    imageCredit: {
+      label: "Photo by A.Savin, Wikipedia, resized",
+      url: "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img33_Nativity_Catholic_Cathedral.jpg",
+      license: { label: "Free Art License", url: "https://artlibre.org/licence/lal/en/" },
+    },
+    publishedAt: "2026-12-03",
+    updatedAt: "2026-12-03",
+    readingMinutes: 4,
+    intro: "December 25 isn't a public holiday in Ethiopia. It falls on a Friday this year, 13 days before Genna, the Ethiopian Christmas on January 7. If you want a church service or a Christmas dinner that day, arrange it now.",
+    sections: [
+      {
+        heading: "Is December 25 a holiday in Ethiopia?",
+        paragraphs: [
+          "No. The public holiday is Genna, on Thursday, January 7, 2027. On the Ethiopian calendar, December 25 is Tahsas 16, 2019.",
+          "Expect a working Friday, with exceptions. Some embassies close: Norway's lists both December 25 and January 1, plus Genna and Timkat. If you need a consulate that week, check its own calendar before you go.",
+        ],
+        links: [{ label: "How the Ethiopian calendar works", url: "/guides/ethiopian-calendar-and-time-guide" }],
+      },
+      {
+        heading: "Where can I go to church in English?",
+        paragraphs: [
+          "Three places to ask are below. The times are for ordinary Sundays. None of the pages we read had a Christmas schedule, so call before you plan around one.",
+        ],
+        bullets: [
+          "International Evangelical Church: Roosevelt Street in Sarbet, opposite King's Hotel. English at 9:00 and 11:30 a.m.",
+          "Cathedral of the Nativity, Catholic, pictured above: a Mass directory lists English at 11:00 a.m. and Holy Savior at 10:00 a.m.",
+          "St Matthew's, Anglican: in Addis since 1924 and at its present site since 1955. We couldn't confirm its service times.",
+        ],
+      },
+      {
+        heading: "Do Ethiopian Catholics celebrate on December 25?",
+        paragraphs: [
+          "Don't assume so. The archbishop of Addis Ababa, Cardinal Berhaneyesus, was reported marking Christmas on January 7 in 2022. A parish may still hold an English Mass on December 24 or 25. Ask for the date as well as the time.",
+        ],
+      },
+      {
+        heading: "Where do I find Christmas dinner?",
+        paragraphs: [
+          "Try the international hotels first. Ramada Addis on Africa Avenue advertises a Christmas Eve Brazilian barbecue at Fogo no Chão, though its page gives no year. The number listed is +251 116 393 939. We found no other 2026 menu we could confirm.",
+          "Before you pay a deposit, ask whether tax and service are in the price. Ask whether the dinner is on the 24th or the 25th too. If you're booking a room, ask whether a gala dinner is a compulsory extra.",
+          "The Orthodox fast runs until January 6, so a colleague you invite may not eat the roast. Check that the kitchen has a fasting plate.",
+        ],
+        links: [{ label: "What to order during the fast", url: "/guides/ethiopian-fasting-food-before-genna" }],
+      },
+      {
+        heading: "What should I do with the day?",
+        paragraphs: [
+          "Be outside. December is the driest month at Bole, with about 5 mm of rain. Afternoons average 22°C and nights drop to 9°C, so bring a jacket for a late service.",
+          "Walk in Gullele Botanic Garden, or go to the Adwa museum and have coffee in Piassa. Neither place's December 25 hours were published where we looked. Ring ahead.",
+        ],
+        links: [
+          { label: "A morning in Gullele Botanic Garden", url: "/weekend/outings/gullele-botanic-garden" },
+          { label: "Adwa history and old Piassa", url: "/weekend/outings/adwa-and-old-piassa" },
+        ],
+      },
+      {
+        heading: "Is New Year's Eve a big night in Addis?",
+        paragraphs: [
+          "Ethiopia had its New Year in September. December 31 is Tahsas 22, and January 1 isn't on the 2027 public holiday list we checked. Hotels and promoters sell parties anyway.",
+          "If someone says the party starts at 2 in the evening, they may mean 8 p.m. Local time counts from 6, so ask which clock they're using. Confirm the venue with the organizer before you send money.",
+          "Book your ride home before dinner. UK advice on December 3 describes fuel shortages across Ethiopia and rising crime in Addis. It names Bole Medhanealem, Bole Atlas, and Meskel Square among the areas where you shouldn't go alone if you can avoid it. It also tells travelers to stay away from large gatherings.",
+        ],
+        links: [{ label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "Should I stay for Genna?",
+        paragraphs: [
+          "Yes, if your dates can move. The main services are on the night of January 6. The weeks before have their own shopping. At last season's bazaar in the Addis Ababa Exhibition Center, a small table tree cost about 2,000 birr and a large imported one up to 110,000.",
+        ],
+        links: [{ label: "Genna and Timkat plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "timeanddate.com: Ethiopian holidays in 2026", url: "https://www.timeanddate.com/holidays/ethiopia/2026" },
+      { label: "Office Holidays: Ethiopian holidays in 2027", url: "https://www.officeholidays.com/countries/ethiopia/2027" },
+      { label: "Norwegian Embassy: closing days", url: "https://www.norway.no/en/ethiopia/norway-ethiopia/about-embassy/2027/" },
+      { label: "International Evangelical Church: locations and services", url: "https://iecinaddis.org/locations/" },
+      { label: "Sunday Masses in Ethiopia", url: "https://weekdaymasses.org.uk/en/day/U/area/ethiopia" },
+      { label: "Intercontinental Church Society: St Matthew's", url: "https://www.ics-uk.org/ethiopia/addis-ababa" },
+      { label: "Catholic Sun: Ethiopia marks Christmas, January 2022", url: "https://www.catholicsun.org/?p=365591" },
+      { label: "Ramada by Wyndham Addis", url: "https://www.ramadaaddis.com/" },
+      { label: "WeatherSpark: Bole International Airport", url: "https://weatherspark.com/y/148744/Average-Weather-at-Addis-Ababa-Bole-International-Airport-Ethiopia-Year-Round" },
+      { label: "UK FCDO: Ethiopia safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "Abyssinian Times: Addis prepares for Genna 2026", url: "https://abyssiniantimes.com/en/article/this-year-feels-different-addis-ababa-s-christmas-bazaar-glows-with-festive-cheer-and-rising-prices-1767267339539" },
+    ],
+  },
+  {
     slug: "ethiopian-fasting-food-before-genna",
     title: "Fasting Food in Addis Ababa: What to Eat Before Genna",
     description: "Ethiopia's Advent fast runs until January 6, 2027. What people give up, what to order, why butter and fish cause confusion, and how to be a good guest.",
