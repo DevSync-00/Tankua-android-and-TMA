@@ -19,7 +19,7 @@ export default function CloseFriendsScreen({navigation}){
  const add=async()=>{if(phone.trim().length<7)return notify('Enter a valid phone number');setAdding(true);const {error}=await supabase.rpc('add_close_friend_by_phone',{requested_phone:phone.trim()});if(error)notify(error.message);else{await load();notify('Friend added');setPhone('');setShowForm(false);}setAdding(false);};
  const remove=async id=>{const {error}=await supabase.from('close_friends').delete().eq('id',id).eq('user_id',user.id);if(error)notify(error.message);else{await load();notify('Friend removed');}};
  return <SafeAreaView style={s.page} edges={['top','bottom']}><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}>
-  <SubHeader title="Close Friends" onBack={() => navigation.goBack()} />
+  <SubHeader title="Close friends" onBack={() => navigation.goBack()} />
   <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
    {showForm&&<View style={s.form}>
     <View style={s.formHead}><Text style={s.formTitle}>Add a close friend</Text><TouchableOpacity style={s.close} onPress={()=>{setShowForm(false);setPhone('');}}><Ionicons name="close" size={18} color={COLORS.secondary}/></TouchableOpacity></View>
@@ -34,7 +34,7 @@ export default function CloseFriendsScreen({navigation}){
     <TouchableOpacity style={s.remove} onPress={()=>remove(friend.id)}><Ionicons name="close" size={18} color={COLORS.error}/></TouchableOpacity>
    </View>)}
   </ScrollView>
-  <View style={s.sticky}><TouchableOpacity style={s.continue} onPress={()=>setShowForm(true)}><Text style={s.continueText}>Add Friend</Text></TouchableOpacity></View>
+  <View style={s.sticky}><TouchableOpacity style={s.continue} onPress={()=>setShowForm(true)}><Text style={s.continueText}>Add friend</Text></TouchableOpacity></View>
   {toast?<View style={s.toast}><Text style={s.toastText}>{toast}</Text></View>:null}
  </KeyboardAvoidingView></SafeAreaView>;
 }

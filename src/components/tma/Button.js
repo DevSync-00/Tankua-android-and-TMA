@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   },
   danger: { minHeight: 46, paddingVertical: 12, borderRadius: TMA.radius.buttonSmall, backgroundColor: '#ef4444' },
   disabled: { opacity: 0.4 },
-  pressed: { opacity: 0.85 },
+  pressed: { opacity: 0.9, transform: [{ scale: 0.97 }] },
   content: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   label: { fontFamily: TMA.fonts.headingHeavy, fontSize: 15, letterSpacing: -0.2 },
 });

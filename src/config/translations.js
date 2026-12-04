@@ -70,11 +70,11 @@ export const translations = {
     destinationDetails: 'Destination Details',
     about: 'About',
     location: 'Location',
-    bookTrip: 'Book Trip',
+    bookTrip: 'Book trip',
     saveDestination: 'Save Destination',
     
     // Booking
-    selectTripType: 'Select Trip Type',
+    selectTripType: 'Choose a trip type',
     groupTrip: 'Group Trip',
     privateTrip: 'Private Trip',
     holidayTrip: 'Holiday Trip',

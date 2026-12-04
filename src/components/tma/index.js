@@ -7,6 +7,8 @@ export { default as Button } from './Button';
 export { default as Choice } from './Choice';
 export { default as HeroCard } from './HeroCard';
 export { default as DestinationCard } from './DestinationCard';
+export { default as PlaceFallback } from './PlaceFallback';
+export { default as DepartureRow } from './DepartureRow';
 export { default as TicketCard } from './TicketCard';
 export { FLOW_STEPS, flowStepFor } from './flowSteps';
 export { imageSource } from './imageSource';

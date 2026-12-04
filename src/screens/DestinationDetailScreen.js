@@ -35,6 +35,10 @@ import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
 import { validateProfile, getProfileIncompleteMessage } from '../utils/profileValidation';
 import { isFavorited, toggleFavorite } from '../services/favorites';
+import { getTrips, getUserBookings, PLACEHOLDER_URLS } from '../services/database';
+import { PlaceFallback } from '../components/tma';
+import { reviewableBooking } from '../utils/reviewableBooking';
+import { startingPrice, formatStartingPrice } from '../utils/startingPrice';
 import FormattedText from '../components/FormattedText';
 import { parseRichText, richTextToPlain } from '../utils/richText';
 
@@ -56,6 +60,18 @@ const DestinationDetailScreen = ({ route, navigation }) => {
   const [modalImageIndex, setModalImageIndex] = useState(0);
   const [isSaved, setIsSaved] = useState(false);
   const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
+  // Destinations have no price of their own: the starting price is the cheapest trip the
+  // booking flow would offer (same query as SelectTrip). undefined while loading, null if none.
+  const [fromPrice, setFromPrice] = useState(undefined);
+
+  useEffect(() => {
+    if (!destination?.id) { setFromPrice(null); return undefined; }
+    let alive = true;
+    getTrips({ destinationId: destination.id, includeInterest: true })
+      .then((trips) => { if (alive) setFromPrice(formatStartingPrice(startingPrice(trips))); })
+      .catch(() => { if (alive) setFromPrice(null); });
+    return () => { alive = false; };
+  }, [destination?.id]);
 
   useEffect(() => {
     if (destination?.id) isFavorited(destination.id).then(setIsSaved).catch(console.error);
@@ -74,36 +90,26 @@ const DestinationDetailScreen = ({ route, navigation }) => {
     distance = 0,
     rating = 0,
     review_count = 0,
-    price = null,
     estimated_duration = null,
-    price_range = null,
     is_verified = false,
     category = 'General',
     tags = [],
   } = destination || {};
 
   // Image list fallback
-  const displayImages = images && images.length > 0
-    ? images
-    : ['https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80'];
+  const stockImages = new Set(PLACEHOLDER_URLS);
+  const displayImages = (images || []).filter((img) => typeof img === 'string' && img.trim() && !stockImages.has(img));
+  const hasPhotos = displayImages.length > 0;
 
   // Formatting helpers
   const formatDuration = () => {
-    if (!estimated_duration) return '1-2 Days';
+    if (!estimated_duration) return null;
     if (typeof estimated_duration === 'string') return estimated_duration;
     if (estimated_duration < 1) return `${Math.round(estimated_duration * 60)} mins`;
     if (estimated_duration < 24) return `${Math.round(estimated_duration)} hrs`;
     return `${Math.round(estimated_duration / 24)} Days`;
   };
 
-  const formatPriceRange = () => {
-    if (price_range) {
-      if (typeof price_range === 'string') return price_range;
-      if (price_range.min && price_range.max) return `ETB ${price_range.min}-${price_range.max}`;
-    }
-    if (price) return `ETB ${price}`;
-    return 'ETB 500+';
-  };
 
   const handleBookTrip = () => {
     const validation = validateProfile(user);
@@ -123,12 +129,42 @@ const DestinationDetailScreen = ({ route, navigation }) => {
     navigation.navigateDeprecated('BookingFlow', { screen: 'SelectTrip' });
   };
 
-  const handleToggleFavorite = async () => {
+  // Reviews are tied to a finished, paid booking, so find one before opening the form.
+  const handleWriteReview = async () => {
+    if (!user?.id) {
+      showToast({ type: 'info', title: 'Sign in to review', message: 'Reviews come from travelers who completed a trip here.' });
+      return;
+    }
     try {
-      const next = await toggleFavorite(destination.id);
-      setIsSaved(next);
+      const booking = reviewableBooking(await getUserBookings(user.id), destination?.id);
+      if (booking) {
+        navigation.navigateDeprecated('Review', { booking });
+      } else {
+        showToast({ type: 'info', title: 'Nothing to review yet', message: 'You can review this place after you complete a trip here.' });
+      }
     } catch (error) {
-      showToast({ type: 'error', title: 'Could not update favorites', message: error.message || 'Please try again.' });
+      showToast({ type: 'error', title: 'Could not open reviews', message: error.message });
+    }
+  };
+
+  // Flip the heart on tap, then confirm with the server; put it back if the save fails.
+  const favoriteBusy = useRef(false);
+  const handleToggleFavorite = async () => {
+    if (favoriteBusy.current || !destination?.id) return;
+    if (!user?.id) {
+      showToast({ type: 'info', title: 'Sign in to save places', message: 'Saved places follow your account.' });
+      return;
+    }
+    favoriteBusy.current = true;
+    const previous = isSaved;
+    setIsSaved(!previous);
+    try {
+      setIsSaved(await toggleFavorite(destination.id));
+    } catch (error) {
+      setIsSaved(previous);
+      showToast({ type: 'error', title: 'Could not update saved places', message: error.message || 'Please try again.' });
+    } finally {
+      favoriteBusy.current = false;
     }
   };
 
@@ -238,7 +274,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {isFocused ? <StatusBar barStyle="light-content" translucent backgroundColor="transparent" /> : null}
+      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} translucent backgroundColor="transparent" /> : null}
 
       {/* Floating Animated Header */}
       <View style={[styles.floatingHeader, { paddingTop: insets.top }]}>
@@ -247,8 +283,10 @@ const DestinationDetailScreen = ({ route, navigation }) => {
           <TouchableOpacity
             style={styles.circleIconButton}
             onPress={() => navigation.goBack()}
-            activeOpacity={0.8}
-            accessibilityLabel="Go Back"
+            activeOpacity={0.7}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Go back"
           >
             <Ionicons name="arrow-back" size={20} color={COLORS.secondary} />
           </TouchableOpacity>
@@ -264,16 +302,21 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             <TouchableOpacity
               style={styles.circleIconButton}
               onPress={handleShare}
-              activeOpacity={0.8}
-              accessibilityLabel="Share Destination"
+              activeOpacity={0.7}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Share this place"
             >
               <Ionicons name="share-outline" size={20} color={COLORS.secondary} />
             </TouchableOpacity>
             <TouchableOpacity
               style={[styles.circleIconButton, { marginLeft: SPACING.sm }]}
               onPress={handleToggleFavorite}
-              activeOpacity={0.8}
-              accessibilityLabel="Favorite Destination"
+              activeOpacity={0.7}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={isSaved ? 'Remove from saved places' : 'Save this place'}
+              accessibilityState={{ selected: isSaved }}
             >
               <Ionicons
                 name={isSaved ? 'heart' : 'heart-outline'}
@@ -295,6 +338,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
       >
         {/* Hero Image Carousel */}
         <Animated.View style={[styles.heroContainer, animatedHeroScale]}>
+          {hasPhotos ? null : <PlaceFallback category={category} iconSize={40} />}
           <FlatList
             data={displayImages}
             horizontal
@@ -316,16 +360,18 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             )}
           />
 
-          <LinearGradient
-            colors={['rgba(0,0,0,0.4)', 'transparent', 'rgba(0,0,0,0.7)']}
-            locations={[0, 0.4, 1]}
-            style={styles.heroGradientOverlay}
-          />
+          {hasPhotos ? (
+            <LinearGradient
+              colors={['rgba(0,0,0,0.4)', 'transparent', 'rgba(0,0,0,0.7)']}
+              locations={[0, 0.4, 1]}
+              style={styles.heroGradientOverlay}
+            />
+          ) : null}
 
           {/* Carousel Pagination & Image Counter */}
           <View style={styles.carouselInfoRow}>
             <View style={styles.paginationDots}>
-              {displayImages.map((_, idx) => (
+              {displayImages.length > 1 && displayImages.map((_, idx) => (
                 <View
                   key={`dot-${idx}`}
                   style={[
@@ -336,12 +382,12 @@ const DestinationDetailScreen = ({ route, navigation }) => {
               ))}
             </View>
 
-            <View style={styles.imageCounterBadge}>
+            {displayImages.length > 1 ? <View style={styles.imageCounterBadge}>
               <Ionicons name="images-outline" size={13} color={COLORS.white} />
               <Text style={styles.imageCounterText}>
                 {activeImageIndex + 1} / {displayImages.length}
               </Text>
-            </View>
+            </View> : null}
           </View>
         </Animated.View>
 
@@ -352,7 +398,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             {is_verified && (
               <View style={styles.verifiedBadge}>
                 <Ionicons name="checkmark-circle" size={14} color={COLORS.secondary} />
-                <Text style={styles.verifiedBadgeText}>Verified Destination</Text>
+                <Text style={styles.verifiedBadgeText}>Verified place</Text>
               </View>
             )}
             <View style={styles.categoryBadge}>
@@ -386,38 +432,50 @@ const DestinationDetailScreen = ({ route, navigation }) => {
           <View style={styles.ratingBarCard}>
             <View style={styles.ratingBarLeft}>
               <Ionicons name="star" size={22} color={COLORS.primary} />
-              <Text style={styles.ratingNumberText}>{rating > 0 ? rating.toFixed(1) : '4.8'}</Text>
-              <Text style={styles.ratingMaxText}>/5.0</Text>
-              <Text style={styles.reviewCountText}>
-                ({review_count > 0 ? review_count : 124} reviews)
-              </Text>
+              {review_count > 0 && rating > 0 ? (
+                <>
+                  <Text style={styles.ratingNumberText}>{rating.toFixed(1)}</Text>
+                  <Text style={styles.ratingMaxText}>/5.0</Text>
+                  <Text style={styles.reviewCountText}>
+                    ({review_count} {review_count === 1 ? 'review' : 'reviews'})
+                  </Text>
+                </>
+              ) : (
+                <Text style={styles.reviewCountText}>No reviews yet</Text>
+              )}
             </View>
             <TouchableOpacity
               style={styles.writeReviewLink}
-              onPress={() => navigation.navigateDeprecated('Review', { destination })}
+              onPress={handleWriteReview}
               activeOpacity={0.7}
+              hitSlop={12}
+              accessibilityRole="button"
             >
-              <Text style={styles.writeReviewText}>Write Review</Text>
+              <Text style={styles.writeReviewText}>Write a review</Text>
               <Ionicons name="chevron-forward" size={14} color={COLORS.primaryDark} />
             </TouchableOpacity>
           </View>
 
           {/* Quick Key Stats Grid */}
           <View style={styles.statsGrid}>
-            <View style={styles.statCard}>
-              <View style={styles.statIconContainer}>
-                <Ionicons name="time-outline" size={20} color={COLORS.iconPrimary} />
+            {formatDuration() ? (
+              <View style={styles.statCard}>
+                <View style={styles.statIconContainer}>
+                  <Ionicons name="time-outline" size={20} color={COLORS.iconPrimary} />
+                </View>
+                <Text style={styles.statLabel}>Duration</Text>
+                <Text style={styles.statValue}>{formatDuration()}</Text>
               </View>
-              <Text style={styles.statLabel}>Duration</Text>
-              <Text style={styles.statValue}>{formatDuration()}</Text>
-            </View>
+            ) : null}
 
             <View style={styles.statCard}>
               <View style={styles.statIconContainer}>
                 <Ionicons name="cash-outline" size={20} color={COLORS.iconPrimary} />
               </View>
-              <Text style={styles.statLabel}>Price Level</Text>
-              <Text style={styles.statValue} numberOfLines={1}>{formatPriceRange()}</Text>
+              <Text style={styles.statLabel}>From</Text>
+              <Text style={styles.statValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>
+                {fromPrice === undefined ? '…' : fromPrice || 'No trips yet'}
+              </Text>
             </View>
 
             <View style={styles.statCard}>
@@ -425,21 +483,23 @@ const DestinationDetailScreen = ({ route, navigation }) => {
                 <Ionicons name="compass-outline" size={20} color={COLORS.iconPrimary} />
               </View>
               <Text style={styles.statLabel}>Category</Text>
-              <Text style={styles.statValue} numberOfLines={1}>{category}</Text>
+              <Text style={[styles.statValue, styles.capitalize]} numberOfLines={1}>{category}</Text>
             </View>
 
-            <View style={styles.statCard}>
-              <View style={styles.statIconContainer}>
-                <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.iconPrimary} />
+            {is_verified ? (
+              <View style={styles.statCard}>
+                <View style={styles.statIconContainer}>
+                  <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.iconPrimary} />
+                </View>
+                <Text style={styles.statLabel}>Status</Text>
+                <Text style={styles.statValue}>Verified</Text>
               </View>
-              <Text style={styles.statLabel}>Status</Text>
-              <Text style={styles.statValue}>{is_verified ? 'Verified' : 'Featured'}</Text>
-            </View>
+            ) : null}
           </View>
 
           {/* About Section */}
           <View style={styles.sectionContainer}>
-            <Text style={styles.sectionHeading}>About Destination</Text>
+            <Text style={styles.sectionHeading}>About this place</Text>
             <View style={isDescriptionExpanded ? undefined : styles.descriptionCollapsed}>
               <FormattedText
                 style={styles.descriptionText}
@@ -500,7 +560,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
               <View style={styles.directionsButton}>
                 <Ionicons name="navigate" size={18} color={COLORS.white} />
-                <Text style={styles.directionsButtonText}>Get Direction</Text>
+                <Text style={styles.directionsButtonText}>Directions</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -551,13 +611,17 @@ const DestinationDetailScreen = ({ route, navigation }) => {
       {/* Sticky Bottom Glass CTA Bar */}
       <View style={[styles.bottomGlassFooter, { paddingBottom: Math.max(insets.bottom, SPACING.md) }]}>
         <View style={styles.footerPriceContainer}>
-          <Text style={styles.footerPriceLabel}>Total Starting Price</Text>
-          <View style={styles.footerPriceRow}>
-            <Text style={styles.footerPriceValue}>
-              {price ? `ETB ${price}` : formatPriceRange()}
-            </Text>
-            <Text style={styles.footerPriceUnit}> / person</Text>
-          </View>
+          {fromPrice ? (
+            <>
+              <Text style={styles.footerPriceLabel} numberOfLines={1}>From</Text>
+              <Text style={styles.footerPriceValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                {fromPrice}
+                <Text style={styles.footerPriceUnit}> / person</Text>
+              </Text>
+            </>
+          ) : fromPrice === null ? (
+            <Text style={styles.footerPriceLabel} numberOfLines={2}>No departures scheduled yet</Text>
+          ) : null}
         </View>
 
         <TmaButton
@@ -604,10 +668,10 @@ const styles = createTmaStyles({
     paddingHorizontal: SPACING.md,
   },
   circleIconButton: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: BORDER_RADIUS.full,
-    backgroundColor: COLORS.cardBackgroundGlass,
+    backgroundColor: COLORS.cardBackground,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1,
@@ -827,6 +891,7 @@ const styles = createTmaStyles({
   },
 
   /* Stats Grid */
+  capitalize: { textTransform: 'capitalize' },
   statsGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1013,7 +1078,7 @@ const styles = createTmaStyles({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: COLORS.cardBackgroundGlass,
+    backgroundColor: COLORS.cardBackground, // opaque: content must not show through
     borderTopWidth: 1,
     borderTopColor: COLORS.border,
     flexDirection: 'row',
@@ -1024,6 +1089,7 @@ const styles = createTmaStyles({
   },
   footerPriceContainer: {
     flex: 1,
+    minWidth: 0,
     marginRight: SPACING.md,
   },
   footerPriceLabel: {
@@ -1031,13 +1097,10 @@ const styles = createTmaStyles({
     color: COLORS.gray,
     fontWeight: FONTS.weights.medium,
   },
-  footerPriceRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginTop: 2,
-  },
   footerPriceValue: {
+    marginTop: 2,
     fontSize: FONTS.sizes.xl,
+    lineHeight: Math.round(FONTS.sizes.xl * 1.25),
     fontWeight: FONTS.weights.black,
     color: COLORS.secondary,
   },
@@ -1046,8 +1109,10 @@ const styles = createTmaStyles({
     color: COLORS.gray,
     fontWeight: FONTS.weights.medium,
   },
+  // Sized to its label and never squeezed; the price column takes the rest.
   bookCTAButton: {
-    flex: 1.3,
+    flexShrink: 0,
+    paddingHorizontal: SPACING.lg,
   },
 });
 

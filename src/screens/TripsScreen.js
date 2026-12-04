@@ -2,16 +2,17 @@ import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Pressable, Image, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import { Page, TText, Button, EmptyState, TMA, imageSource } from '../components/tma';
+import { Page, TText, Button, EmptyState, SectionHead, DepartureRow, TMA, imageSource } from '../components/tma';
 import { getInstantCachedDestinations } from '../services/destinationCache';
 import { useBooking } from '../contexts/BookingContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
-import { releaseUnpaidBooking } from '../services/database';
+import { releaseUnpaidBooking, getTrips } from '../services/database';
 import { verifyPendingChangePayments } from '../services/payment';
 import { isBookingValid } from '../services/bookingService';
 import Loader from '../components/Loader';
 import { formatTripPrice } from '../utils/tripCurrency';
+import { bookingTab } from '../utils/bookingStatus';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -20,23 +21,6 @@ const TABS = [
   { key: 'completed', label: 'Past', icon: 'checkmark-circle-outline' },
   { key: 'cancelled', label: 'Cancelled', icon: 'close-circle-outline' },
 ];
-
-function bookingEndTime(booking) {
-  const trip = booking.trip;
-  const departure = Date.parse(trip?.departure_date);
-  const revised = Date.parse(trip?.revised_end_at);
-  const returning = Date.parse(trip?.return_date);
-  if (Number.isFinite(revised)) return revised;
-  if (returning > departure) return returning;
-  if (Number.isFinite(departure)) return departure + (trip?.duration_minutes || 0) * 60000;
-  return Date.parse(booking.date ? booking.date + 'T23:59:59+03:00' : '');
-}
-
-function bookingTab(booking) {
-  if (booking.status === 'cancelled' || booking.trip?.status === 'cancelled') return 'cancelled';
-  if (booking.status === 'completed' || bookingEndTime(booking) <= Date.now()) return 'completed';
-  return 'upcoming';
-}
 
 const statusFor = (item, tab, payable, awaitingActivation) => {
   const paid = item.payment_status === 'paid';
@@ -151,7 +135,18 @@ const TripsScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [releasingId, setReleasingId] = useState(null);
+  const [departures, setDepartures] = useState([]);
   const { showToast, confirm } = useFeedback();
+
+  // Best effort: an empty Upcoming tab offers the next few departures instead of a blank page.
+  const loadDepartures = useCallback(() => {
+    getTrips({})
+      .then((trips) => {
+        const now = Date.now();
+        setDepartures((trips || []).filter((t) => t.destinations && t.departure_date && new Date(t.departure_date).getTime() > now).slice(0, 3));
+      })
+      .catch(() => setDepartures([]));
+  }, []);
 
   const load = useCallback(async () => {
     if (!userId) { setLoading(false); return; }
@@ -169,13 +164,14 @@ const TripsScreen = ({ navigation }) => {
 
   useFocusEffect(useCallback(() => {
     load();
+    loadDepartures();
     // A top-up paid in a checkout the traveler left early is completed here.
     if (userId) {
       verifyPendingChangePayments()
         .then((result) => { if (result?.completed > 0) load(); })
         .catch(() => {});
     }
-  }, [load, userId]));
+  }, [load, loadDepartures, userId]));
 
   const onRefresh = () => { setRefreshing(true); load(); };
 
@@ -236,9 +232,21 @@ const TripsScreen = ({ navigation }) => {
       </View>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={empty.icon} title={empty.title} message={empty.sub}>
-          <Button label="Explore destinations" icon="compass-outline" variant="gold" onPress={() => navigation.navigateDeprecated('Search')} style={styles.explore} />
-        </EmptyState>
+        <>
+          <EmptyState icon={empty.icon} title={empty.title} message={empty.sub}>
+            <Button label="Find a place" icon="compass-outline" variant="gold" onPress={() => navigation.navigateDeprecated('Search')} style={styles.explore} />
+          </EmptyState>
+          {activeTab === 'upcoming' && departures.length > 0 ? (
+            <>
+              <SectionHead title="Leaving soon" />
+              <View style={styles.departures}>
+                {departures.map((trip) => (
+                  <DepartureRow key={String(trip.id)} trip={trip} onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: trip.destinations })} />
+                ))}
+              </View>
+            </>
+          ) : null}
+        </>
       ) : (
         filtered.map((item) => (
           <BookingCard
@@ -278,6 +286,7 @@ const styles = StyleSheet.create({
   segmentText: { fontFamily: TMA.fonts.headingBold, fontSize: 11, color: C.muted },
   segmentTextActive: { color: C.navy },
   explore: { marginTop: 14 },
+  departures: { gap: 10 },
   card: { marginBottom: 14, padding: 12, borderWidth: 1, borderColor: '#EAEAEA', borderRadius: 19, backgroundColor: C.white, ...TMA.shadow.soft },
   cardMain: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cardImage: { width: 95, height: 95, borderRadius: 14, backgroundColor: C.paper },

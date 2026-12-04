@@ -39,7 +39,7 @@ const ProfileCompletionModal = ({
             <View style={styles.iconCircle}>
               <Ionicons name="person-add" size={28} color={COLORS.primary} />
             </View>
-            <Text style={styles.title}>Complete Your Profile</Text>
+            <Text style={styles.title}>Complete your profile</Text>
             <Text style={styles.subtitle}>
               Finish setting up your details to unlock seamless booking and emergency support on Tankua.
             </Text>
@@ -48,7 +48,7 @@ const ProfileCompletionModal = ({
           {/* Progress Bar Container */}
           <View style={styles.progressContainer}>
             <View style={styles.progressHeader}>
-              <Text style={styles.progressLabel}>Profile Completeness</Text>
+              <Text style={styles.progressLabel}>Profile progress</Text>
               <Text style={styles.progressValue}>{completionPercentage}%</Text>
             </View>
             <View style={styles.progressBarBackground}>
@@ -79,7 +79,7 @@ const ProfileCompletionModal = ({
           {/* CTA Buttons */}
           <View style={styles.actionsContainer}>
             <ModernButton
-              title="Complete Profile Now"
+              title="Complete my profile"
               onPress={() => onCompleteProfile(firstMissingField)}
               variant="primary"
               size="large"
@@ -88,7 +88,7 @@ const ProfileCompletionModal = ({
               fullWidth
             />
             <TouchableOpacity onPress={onDismiss} style={styles.dismissButton}>
-              <Text style={styles.dismissText}>Remind Me Later</Text>
+              <Text style={styles.dismissText}>Remind me later</Text>
             </TouchableOpacity>
           </View>
         </View>

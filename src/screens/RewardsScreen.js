@@ -77,7 +77,7 @@ const RewardsScreen = ({ navigation }) => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container} edges={['top']}>
-        <SubHeader title="Rewards" onBack={() => navigation.goBack()} />
+        <SubHeader title="Points" onBack={() => navigation.goBack()} />
         <Loader />
       </SafeAreaView>
     );
@@ -85,7 +85,7 @@ const RewardsScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <SubHeader title="Rewards" onBack={() => navigation.goBack()} />
+      <SubHeader title="Points" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}
@@ -105,7 +105,7 @@ const RewardsScreen = ({ navigation }) => {
         <View style={styles.pointsCard}>
           <View style={styles.pointsHeader}>
             <Ionicons name="trophy" size={32} color={COLORS.primary} />
-            <Text style={styles.pointsLabel}>Your Points</Text>
+            <Text style={styles.pointsLabel}>Your points</Text>
           </View>
           <Text style={styles.pointsValue}>{points}</Text>
           <Text style={styles.pointsSubtext}>
@@ -115,7 +115,7 @@ const RewardsScreen = ({ navigation }) => {
 
         {/* How It Works */}
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>How Rewards Work</Text>
+          <Text style={styles.infoTitle}>How points work</Text>
           <View style={styles.infoItem}>
             <Ionicons name="checkmark-circle" size={20} color={COLORS.success} />
             <Text style={styles.infoText}>Earn 10 points for every trip booking</Text>
@@ -130,9 +130,9 @@ const RewardsScreen = ({ navigation }) => {
           </View>
         </View>
 
-        {/* Rewards History */}
+        {/* Points history */}
         <View style={styles.historySection}>
-          <Text style={styles.sectionTitle}>Rewards History</Text>
+          <Text style={styles.sectionTitle}>Points history</Text>
           {rewardsHistory.length === 0 ? (
             <View style={styles.emptyHistory}>
               <Text style={styles.emptyHistoryText}>No rewards history yet</Text>

@@ -50,7 +50,7 @@ const ReferFriendScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <SubHeader title="Refer a Friend" onBack={() => navigation.goBack()} />
+      <SubHeader title="Invite a friend" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}
@@ -69,7 +69,7 @@ const ReferFriendScreen = ({ navigation }) => {
 
         {/* Referral Code */}
         <View style={styles.codeCard}>
-          <Text style={styles.codeLabel}>Your Referral Code</Text>
+          <Text style={styles.codeLabel}>Your invite code</Text>
           <View style={styles.codeContainer}>
             <Text style={styles.codeText}>{referralCode}</Text>
             <TouchableOpacity style={styles.copyCodeButton} onPress={handleCopyCode}>
@@ -83,18 +83,18 @@ const ReferFriendScreen = ({ navigation }) => {
           <View style={styles.statCard}>
             <Ionicons name="people" size={32} color={COLORS.primary} />
             <Text style={styles.statValue}>{referralCount}</Text>
-            <Text style={styles.statLabel}>Friends Referred</Text>
+            <Text style={styles.statLabel}>Friends invited</Text>
           </View>
           <View style={styles.statCard}>
             <Ionicons name="trophy" size={32} color={COLORS.accent} />
             <Text style={styles.statValue}>{earnings}</Text>
-            <Text style={styles.statLabel}>Points Earned</Text>
+            <Text style={styles.statLabel}>Points earned</Text>
           </View>
         </View>
 
-        {/* How It Works */}
+        {/* How it works */}
         <View style={styles.infoCard}>
-          <Text style={styles.infoTitle}>How It Works</Text>
+          <Text style={styles.infoTitle}>How it works</Text>
           <View style={styles.step}>
             <View style={styles.stepNumber}>
               <Text style={styles.stepNumberText}>1</Text>
@@ -118,7 +118,7 @@ const ReferFriendScreen = ({ navigation }) => {
 
       <View style={styles.footer}>
         <ModernButton
-          title="Share Referral Code"
+          title="Share my code"
           onPress={handleShare}
           variant="primary"
           size="large"

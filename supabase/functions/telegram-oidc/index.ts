@@ -173,13 +173,17 @@ Deno.serve(async (req) => {
       { headers: { ...cors, 'content-type': 'application/json' } },
     );
   } catch (error) {
+    // Supabase RPC errors are plain objects with a message, not Error instances.
+    const reason = error instanceof Error
+      ? error.message
+      : (typeof (error as { message?: unknown })?.message === 'string' ? (error as { message: string }).message : null);
     console.error(JSON.stringify({
       event: 'telegram_oidc_auth_failed',
-      reason: error instanceof Error ? error.message : 'Unknown authentication failure',
+      reason: reason || 'Unknown authentication failure',
     }));
 
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : 'Telegram authentication failed' }),
+      JSON.stringify({ error: reason || 'Telegram authentication failed' }),
       {
         status: 400,
         headers: { ...cors, 'content-type': 'application/json' },

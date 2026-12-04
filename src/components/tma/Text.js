@@ -17,9 +17,9 @@ const variants = StyleSheet.create({
   price: { fontFamily: F.headingHeavy, fontSize: 15, color: C.navy },
 });
 
-export default function TText({ variant = 'body', style, children, ...rest }) {
+export default function TText({ variant = 'body', style, children, maxFontSizeMultiplier = 1.25, ...rest }) {
   return (
-    <Text style={[variants[variant] || variants.body, style]} {...rest}>
+    <Text style={[variants[variant] || variants.body, style]} maxFontSizeMultiplier={maxFontSizeMultiplier} {...rest}>
       {children}
     </Text>
   );

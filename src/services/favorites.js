@@ -35,7 +35,8 @@ export const addFavorite = async (destinationId) => {
   if (!userId) return false;
   const { error } = await supabase.from('user_favorites').upsert(
     { user_id: userId, destination_id: destinationId },
-    { onConflict: 'user_id,destination_id' },
+    // DO NOTHING on conflict: travelers are granted INSERT but not UPDATE on this table.
+    { onConflict: 'user_id,destination_id', ignoreDuplicates: true },
   );
   if (error) throw error;
   await cache([...new Set([...(await getFavorites()), destinationId])]);
@@ -55,5 +56,5 @@ export const removeFavorite = async (destinationId) => {
 export const toggleFavorite = async (destinationId) => {
   const saved = await isFavorited(destinationId);
   if (saved) { await removeFavorite(destinationId); return false; }
-  await addFavorite(destinationId); return true;
+  return addFavorite(destinationId);
 };

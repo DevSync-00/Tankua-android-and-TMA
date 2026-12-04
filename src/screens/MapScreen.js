@@ -32,7 +32,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS, ANIMATIONS } from '../config/theme';
 import { useLanguage } from '../contexts/LanguageContext';
-import { getPlaceholderImage } from '../services/database';
+import { PLACEHOLDER_URLS } from '../services/database';
+import { categoriesFromDestinations, hasOwnPhoto } from '../utils/destinationDisplay';
+import { PlaceFallback } from '../components/tma';
 import {
   getDestinationsSWR,
   subscribeDestinationUpdates,
@@ -43,6 +45,16 @@ import AnimatedCard from '../components/AnimatedCard';
 import ModernButton from '../components/ModernButton';
 
 const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
+
+const CHIP_ICONS = {
+  nature: 'leaf-outline', park: 'leaf-outline', wildlife: 'paw-outline', ecotourism: 'leaf-outline',
+  adventure: 'trail-sign-outline', religious: 'flame-outline', sacred: 'flame-outline',
+  historical: 'library-outline', monument: 'library-outline', museum: 'library-outline',
+  cultural: 'musical-notes-outline', city: 'business-outline', urban: 'business-outline',
+  culinary: 'restaurant-outline', sports: 'bicycle-outline', medical: 'medkit-outline',
+};
+// Height of the Nearby panel plus its gap, so the round buttons sit above it.
+const NEARBY_PANEL_SPACE = 180 + 12;
 
 const transformMapItems = (rawList) =>
   (rawList || [])
@@ -57,7 +69,7 @@ const transformMapItems = (rawList) =>
       lng: destination.location?.lng || destination.location?.coordinates?.[0] || 0,
       images: destination.images || [],
       description: destination.description || '',
-      rating: destination.rating || 4.5,
+      rating: destination.rating || 0,
       review_count: destination.review_count || 0,
       price: destination.price || null,
       tags: destination.tags || [],
@@ -106,19 +118,13 @@ const MapScreen = ({ navigation, route }) => {
   const searchBarOpacity = useSharedValue(1);
   const scrollY = useSharedValue(0);
 
-  // Categories
-  const categories = [
+  // Chips for the categories that actually have places, shared with Home and Search.
+  const categories = useMemo(() => [
     { id: null, label: 'All', icon: 'apps-outline' },
-    { id: 'sacred', label: 'Sacred Sites', icon: 'star-outline' },
-    { id: 'religious', label: 'Religious Heritage', icon: 'book-outline' },
-    { id: 'historical', label: 'Historical', icon: 'library-outline' },
-    { id: 'nature', label: 'Nature', icon: 'leaf-outline' },
-    { id: 'adventure', label: 'Adventure', icon: 'bicycle-outline' },
-    { id: 'cultural', label: 'Cultural', icon: 'people-outline' },
-    { id: 'monument', label: 'Monuments', icon: 'location-outline' },
-    { id: 'park', label: 'Parks', icon: 'tree-outline' },
-    { id: 'museum', label: 'Museums', icon: 'library-outline' },
-  ];
+    ...categoriesFromDestinations(destinations).slice(1).map(({ value, label }) => ({
+      id: value, label, icon: CHIP_ICONS[value] || 'location-outline',
+    })),
+  ], [destinations]);
 
   // Memoize filtered destinations to avoid circular dependencies
   const filteredDestinations = useMemo(() => {
@@ -126,7 +132,7 @@ const MapScreen = ({ navigation, route }) => {
 
     // Filter by category
     if (selectedCategory) {
-      filtered = filtered.filter(d => d.category === selectedCategory);
+      filtered = filtered.filter(d => String(d.category || '').toLowerCase() === selectedCategory);
     }
 
     // Filter by search query
@@ -570,7 +576,7 @@ const MapScreen = ({ navigation, route }) => {
       {/* Nearby Destinations Panel */}
       {nearbyDestinations.length > 0 && !selectedDestination && (
         <View style={styles.nearbyPanel}>
-          <Text style={styles.nearbyPanelTitle}>Nearby Destinations</Text>
+          <Text style={styles.nearbyPanelTitle}>Nearby places</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             {nearbyDestinations.map((dest) => (
               <TouchableOpacity
@@ -578,14 +584,11 @@ const MapScreen = ({ navigation, route }) => {
                 style={styles.nearbyCard}
                 onPress={() => handleMarkerPress(dest)}
               >
-                <Image
-                  source={{
-                    uri: (dest.images && dest.images.length > 0)
-                      ? dest.images[0]
-                      : getPlaceholderImage(dest.id, dest.name, dest.category)
-                  }}
-                  style={styles.nearbyCardImage}
-                />
+                {hasOwnPhoto(dest, PLACEHOLDER_URLS) ? (
+                  <Image source={{ uri: dest.images[0] }} style={styles.nearbyCardImage} />
+                ) : (
+                  <View style={styles.nearbyCardImage}><PlaceFallback category={dest.category} iconSize={18} /></View>
+                )}
                 <View style={styles.nearbyCardContent}>
                   <Text style={styles.nearbyCardTitle} numberOfLines={1}>
                     {dest.name}
@@ -608,14 +611,11 @@ const MapScreen = ({ navigation, route }) => {
               {/* Header Row */}
               <View style={styles.compactHeaderRow}>
                 {/* Thumbnail Image */}
-                <Image
-                  source={{
-                    uri: (selectedDestination.images && selectedDestination.images.length > 0)
-                      ? selectedDestination.images[0]
-                      : getPlaceholderImage(selectedDestination.id, selectedDestination.name, selectedDestination.category)
-                  }}
-                  style={styles.compactCardImage}
-                />
+                {hasOwnPhoto(selectedDestination, PLACEHOLDER_URLS) ? (
+                  <Image source={{ uri: selectedDestination.images[0] }} style={styles.compactCardImage} />
+                ) : (
+                  <View style={[styles.compactCardImage, styles.fallbackClip]}><PlaceFallback category={selectedDestination.category} iconSize={18} /></View>
+                )}
 
                 {/* Details Col */}
                 <View style={styles.compactDetailsCol}>
@@ -661,7 +661,7 @@ const MapScreen = ({ navigation, route }) => {
               {/* Action Buttons Row */}
               <View style={styles.compactActionsRow}>
                 <ModernButton
-                  title="View Details"
+                  title="View place"
                   onPress={handleViewDetails}
                   variant="primary"
                   size="small"
@@ -686,7 +686,7 @@ const MapScreen = ({ navigation, route }) => {
       )}
 
       {/* Action Buttons */}
-      <View style={styles.actionButtons}>
+      <View style={[styles.actionButtons, nearbyDestinations.length > 0 && !selectedDestination && { bottom: 110 + NEARBY_PANEL_SPACE }]}>
         {userLocation && (
           <TouchableOpacity style={styles.actionButton} onPress={handleRecenter}>
             <Ionicons name="locate" size={24} color={COLORS.white} />
@@ -724,13 +724,16 @@ const styles = createTmaStyles({
     width: '100%',
     height: '100%',
   },
+  // Solid behind the status bar so map labels don't run under the clock.
   safeArea: {
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     zIndex: 10,
+    backgroundColor: COLORS.white,
   },
+  fallbackClip: { overflow: 'hidden' },
   routeBannerCard: {
     position: 'absolute',
     top: Platform.OS === 'ios' ? 195 : 185,
@@ -1001,7 +1004,8 @@ const styles = createTmaStyles({
   nearbyCardImage: {
     width: '100%',
     height: 80,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: '#f7e9c8',
+    overflow: 'hidden',
   },
   nearbyCardImagePlaceholder: {
     justifyContent: 'center',
@@ -1215,9 +1219,9 @@ const styles = createTmaStyles({
     zIndex: 15,
   },
   actionButton: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: COLORS.primary,
     justifyContent: 'center',
     alignItems: 'center',

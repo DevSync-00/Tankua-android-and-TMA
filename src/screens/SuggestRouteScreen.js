@@ -68,7 +68,7 @@ const SuggestRouteScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-      <SubHeader title="Suggest a Trip" onBack={() => navigation.goBack()} />
+      <SubHeader title="Suggest a trip" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}
@@ -105,7 +105,7 @@ const SuggestRouteScreen = ({ navigation }) => {
           </View>
 
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Preferred Frequency</Text>
+            <Text style={styles.label}>How often</Text>
             <View style={styles.frequencyContainer}>
               {['daily', 'weekly', 'monthly'].map((freq) => (
                 <TouchableOpacity
@@ -147,7 +147,7 @@ const SuggestRouteScreen = ({ navigation }) => {
 
       <View style={styles.footer}>
         <ModernButton
-          title="Submit Suggestion"
+          title="Send suggestion"
           onPress={handleSubmit}
           variant="primary"
           size="large"
