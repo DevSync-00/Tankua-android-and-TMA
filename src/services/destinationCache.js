@@ -1,4 +1,5 @@
-import { getDestinations } from './database';
+import { getDestinations, PLACEHOLDER_URLS } from './database';
+import { sharedImageUrls, ownImages } from '../utils/destinationDisplay';
 import { deduplicateDestinations } from '../utils/destinationUtils';
 
 let cachedDestinations = null;
@@ -41,12 +42,15 @@ function notifySubscribers(freshData) {
 }
 
 function normalizeAndIndexDestinations(rawRows) {
+  // Keep only a place's own photos: drop stock placeholders and any photo that several
+  // places share (for example one stock monastery picture used for thirteen monasteries).
+  const notOwn = new Set([...PLACEHOLDER_URLS, ...sharedImageUrls(rawRows)]);
   const normalized = rawRows.map((dest) => ({
     ...dest,
     description: dest.description || '',
     region: dest.region || '',
     city: dest.city || '',
-    images: Array.isArray(dest.images) ? dest.images : [],
+    images: ownImages(dest, notOwn),
     tags: Array.isArray(dest.tags) ? dest.tags : [],
     category: dest.category || 'other',
     rating: Number(dest.rating || 0),

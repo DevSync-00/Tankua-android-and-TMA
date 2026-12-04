@@ -2,17 +2,17 @@ import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Pressable, Image, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import { Page, TText, Button, EmptyState, SectionHead, PlaceFallback, TMA, imageSource } from '../components/tma';
+import { Page, TText, Button, EmptyState, SectionHead, DepartureRow, TMA, imageSource } from '../components/tma';
 import { getInstantCachedDestinations } from '../services/destinationCache';
 import { useBooking } from '../contexts/BookingContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
-import { releaseUnpaidBooking, getTrips, PLACEHOLDER_URLS } from '../services/database';
-import { hasOwnPhoto } from '../utils/destinationDisplay';
+import { releaseUnpaidBooking, getTrips } from '../services/database';
 import { verifyPendingChangePayments } from '../services/payment';
 import { isBookingValid } from '../services/bookingService';
 import Loader from '../components/Loader';
 import { formatTripPrice } from '../utils/tripCurrency';
+import { bookingTab } from '../utils/bookingStatus';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
@@ -21,23 +21,6 @@ const TABS = [
   { key: 'completed', label: 'Past', icon: 'checkmark-circle-outline' },
   { key: 'cancelled', label: 'Cancelled', icon: 'close-circle-outline' },
 ];
-
-function bookingEndTime(booking) {
-  const trip = booking.trip;
-  const departure = Date.parse(trip?.departure_date);
-  const revised = Date.parse(trip?.revised_end_at);
-  const returning = Date.parse(trip?.return_date);
-  if (Number.isFinite(revised)) return revised;
-  if (returning > departure) return returning;
-  if (Number.isFinite(departure)) return departure + (trip?.duration_minutes || 0) * 60000;
-  return Date.parse(booking.date ? booking.date + 'T23:59:59+03:00' : '');
-}
-
-function bookingTab(booking) {
-  if (booking.status === 'cancelled' || booking.trip?.status === 'cancelled') return 'cancelled';
-  if (booking.status === 'completed' || bookingEndTime(booking) <= Date.now()) return 'completed';
-  return 'upcoming';
-}
 
 const statusFor = (item, tab, payable, awaitingActivation) => {
   const paid = item.payment_status === 'paid';
@@ -140,26 +123,6 @@ const EMPTY = {
   upcoming: { icon: 'calendar-outline', title: 'No upcoming trips', sub: 'Book a trip and your ticket will show up here.' },
   completed: { icon: 'checkmark-done-circle-outline', title: 'No past trips', sub: 'Trips you have finished will appear here.' },
   cancelled: { icon: 'close-circle-outline', title: 'No cancelled trips', sub: "You don't have any cancelled bookings." },
-};
-
-// A departure someone could book now, shown when they have no trips of their own.
-const DepartureRow = ({ trip, onPress }) => {
-  const dest = trip.destinations || {};
-  const photo = hasOwnPhoto(dest, PLACEHOLDER_URLS);
-  const when = trip.departure_date ? new Date(trip.departure_date) : null;
-  const date = when ? when.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : null;
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.departure, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={[dest.name, date].filter(Boolean).join(', ')}>
-      <View style={styles.departureThumb}>
-        {photo ? <Image source={{ uri: dest.images[0] }} style={StyleSheet.absoluteFill} /> : <PlaceFallback category={dest.category} iconSize={16} />}
-      </View>
-      <View style={styles.departureBody}>
-        <TText style={styles.departureName} numberOfLines={1}>{dest.name || trip.title || 'Trip'}</TText>
-        {date ? <TText style={styles.departureDate} numberOfLines={1}>{date}</TText> : null}
-      </View>
-      {trip.price > 0 ? <TText style={styles.departurePrice}>{formatTripPrice(trip.price, trip.currency)}</TText> : null}
-    </Pressable>
-  );
 };
 
 const TripsScreen = ({ navigation }) => {
@@ -324,13 +287,6 @@ const styles = StyleSheet.create({
   segmentTextActive: { color: C.navy },
   explore: { marginTop: 14 },
   departures: { gap: 10 },
-  departure: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingRight: 14, backgroundColor: C.white, borderRadius: TMA.radius.card, borderCurve: 'continuous', ...TMA.shadow.soft },
-  pressed: { opacity: 0.9, transform: [{ scale: 0.99 }] },
-  departureThumb: { width: 52, height: 52, borderRadius: 12, overflow: 'hidden', backgroundColor: C.navy },
-  departureBody: { flex: 1, minWidth: 0, gap: 2 },
-  departureName: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
-  departureDate: { fontSize: 13, lineHeight: 17, color: C.muted },
-  departurePrice: { fontFamily: TMA.fonts.headingHeavy, fontSize: 13, lineHeight: 17, color: C.goldDark },
   card: { marginBottom: 14, padding: 12, borderWidth: 1, borderColor: '#EAEAEA', borderRadius: 19, backgroundColor: C.white, ...TMA.shadow.soft },
   cardMain: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cardImage: { width: 95, height: 95, borderRadius: 14, backgroundColor: C.paper },

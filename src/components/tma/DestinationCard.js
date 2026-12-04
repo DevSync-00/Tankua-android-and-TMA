@@ -23,28 +23,28 @@ export default function DestinationCard({ destination, onPress, favorite, onTogg
       accessibilityLabel={[destination?.name, place].filter(Boolean).join(', ')}
     >
       <ImageBackground source={source || undefined} style={styles.image}>
-        {source ? null : <PlaceFallback category={destination?.category} iconSize={26} />}
-        <LinearGradient colors={['rgba(10,26,47,0)', 'rgba(10,26,47,0.82)']} locations={[0.35, 1]} style={StyleSheet.absoluteFill} />
+        {source ? null : <PlaceFallback category={destination?.category} showIcon={false} />}
+        {source ? <LinearGradient colors={['rgba(10,26,47,0)', 'rgba(10,26,47,0.82)']} locations={[0.35, 1]} style={StyleSheet.absoluteFill} /> : null}
         <View style={styles.top}>
-          {destination?.category ? <TText style={styles.tag} numberOfLines={1}>{destination.category}</TText> : <View />}
+          {destination?.category ? <TText style={[styles.tag, !source && styles.tagLight]} numberOfLines={1}>{destination.category}</TText> : <View />}
           {onToggleFavorite ? (
             <Pressable onPress={onToggleFavorite} hitSlop={10} accessibilityRole="button" accessibilityLabel={favorite ? 'Remove from saved places' : 'Save this place'}>
-              <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={18} color={favorite ? C.gold : C.white} />
+              <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={18} color={favorite ? C.gold : source ? C.white : C.navy} />
             </Pressable>
           ) : null}
         </View>
         <View style={styles.copy}>
-          <TText style={styles.name} numberOfLines={2}>{destination?.name}</TText>
-          {place ? <TText style={styles.place} numberOfLines={1}>{place}</TText> : null}
+          <TText style={[styles.name, !source && styles.nameDark]} numberOfLines={2}>{destination?.name}</TText>
+          {place ? <TText style={[styles.place, !source && styles.placeDark]} numberOfLines={1}>{place}</TText> : null}
           {rating || price ? (
             <View style={styles.foot}>
               {rating ? (
                 <View style={styles.rating}>
                   <Ionicons name="star" size={11} color={C.gold} />
-                  <TText style={styles.ratingText}>{rating}</TText>
+                  <TText style={[styles.ratingText, !source && styles.nameDark]}>{rating}</TText>
                 </View>
               ) : null}
-              {price ? <TText style={styles.price} numberOfLines={1}>{price}</TText> : null}
+              {price ? <TText style={[styles.price, !source && styles.priceDark]} numberOfLines={1}>{price}</TText> : null}
             </View>
           ) : null}
         </View>
@@ -54,7 +54,7 @@ export default function DestinationCard({ destination, onPress, favorite, onTogg
 }
 
 const styles = StyleSheet.create({
-  card: { aspectRatio: 0.8, borderRadius: TMA.radius.card, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: C.navy, ...TMA.shadow.soft },
+  card: { aspectRatio: 0.8, borderRadius: TMA.radius.card, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#f7e9c8', ...TMA.shadow.soft },
   pressed: { transform: [{ scale: 0.98 }], opacity: 0.95 },
   image: { flex: 1, justifyContent: 'space-between', padding: 10 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
@@ -71,6 +71,10 @@ const styles = StyleSheet.create({
     color: C.white,
     textTransform: 'capitalize',
   },
+  tagLight: { backgroundColor: 'rgba(255,255,255,0.75)', color: C.navy },
+  nameDark: { color: C.navy },
+  placeDark: { color: C.muted },
+  priceDark: { color: C.goldDark },
   copy: { gap: 2 },
   name: { fontFamily: TMA.fonts.headingHeavy, fontSize: 15, lineHeight: 19, letterSpacing: -0.2, color: C.white },
   place: { fontFamily: TMA.fonts.bodyMedium, fontSize: 11, lineHeight: 15, color: 'rgba(255,255,255,0.82)' },

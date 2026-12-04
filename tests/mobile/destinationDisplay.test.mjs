@@ -4,8 +4,8 @@ import { categoriesFromDestinations, placeLine, hasOwnPhoto, photoFirst } from '
 
 const PH = ['https://images.unsplash.com/stock-1', 'https://images.unsplash.com/stock-2'];
 
-test('categories come from the data, most common first, with All in front', () => {
-  const list = [{ category: 'nature' }, { category: 'Nature' }, { category: 'religious' }, { category: 'other' }, { category: '' }];
+test('categories come from the data in the fixed browse order, with All in front', () => {
+  const list = [{ category: 'religious' }, { category: 'nature' }, { category: 'Nature' }, { category: 'other' }, { category: '' }];
   assert.deepEqual(categoriesFromDestinations(list), [
     { value: 'all', label: 'All' },
     { value: 'nature', label: 'Nature' },
@@ -14,7 +14,7 @@ test('categories come from the data, most common first, with All in front', () =
 });
 
 test('categories are capped', () => {
-  const list = ['a', 'b', 'c', 'd'].map((category) => ({ category }));
+  const list = ['nature', 'religious', 'historical', 'cultural'].map((category) => ({ category }));
   assert.equal(categoriesFromDestinations(list, 2).length, 3);
 });
 

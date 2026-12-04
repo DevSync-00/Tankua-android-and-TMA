@@ -1004,7 +1004,7 @@ const styles = createTmaStyles({
   nearbyCardImage: {
     width: '100%',
     height: 80,
-    backgroundColor: COLORS.secondary,
+    backgroundColor: '#f7e9c8',
     overflow: 'hidden',
   },
   nearbyCardImagePlaceholder: {

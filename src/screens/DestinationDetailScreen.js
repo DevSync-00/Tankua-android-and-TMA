@@ -274,7 +274,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {isFocused ? <StatusBar barStyle="light-content" translucent backgroundColor="transparent" /> : null}
+      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} translucent backgroundColor="transparent" /> : null}
 
       {/* Floating Animated Header */}
       <View style={[styles.floatingHeader, { paddingTop: insets.top }]}>
@@ -360,11 +360,13 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             )}
           />
 
-          <LinearGradient
-            colors={['rgba(0,0,0,0.4)', 'transparent', 'rgba(0,0,0,0.7)']}
-            locations={[0, 0.4, 1]}
-            style={styles.heroGradientOverlay}
-          />
+          {hasPhotos ? (
+            <LinearGradient
+              colors={['rgba(0,0,0,0.4)', 'transparent', 'rgba(0,0,0,0.7)']}
+              locations={[0, 0.4, 1]}
+              style={styles.heroGradientOverlay}
+            />
+          ) : null}
 
           {/* Carousel Pagination & Image Counter */}
           <View style={styles.carouselInfoRow}>

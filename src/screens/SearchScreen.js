@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   count: { fontFamily: TMA.fonts.bodySemi, fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 20, marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10, paddingRight: 14, backgroundColor: C.white, borderRadius: TMA.radius.card, borderCurve: 'continuous', ...TMA.shadow.soft },
   pressed: { opacity: 0.9, transform: [{ scale: 0.99 }] },
-  thumb: { width: 72, height: 72, borderRadius: 12, overflow: 'hidden', backgroundColor: C.navy },
+  thumb: { width: 72, height: 72, borderRadius: 12, overflow: 'hidden', backgroundColor: '#f7e9c8' },
   thumbFallback: { borderRadius: 12 },
   rowBody: { flex: 1, minWidth: 0, gap: 3 },
   rowTitle: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
