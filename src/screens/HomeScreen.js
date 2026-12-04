@@ -65,7 +65,7 @@ const HomeScreen = ({ navigation }) => {
     tags: destination.tags || [],
     category: destination.category || 'other',
     location: destination.location || { lat: 0, lng: 0 },
-    rating: destination.rating || 4.5,
+    rating: destination.rating || 0,
     review_count: destination.review_count || 0,
     price: destination.price || null,
     estimated_duration: destination.estimated_duration || null,

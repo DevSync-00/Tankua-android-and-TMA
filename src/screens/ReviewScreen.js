@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
@@ -33,13 +33,22 @@ const ReviewScreen = ({ navigation, route }) => {
   const [comment, setComment] = useState('');
   const [loading, setLoading] = useState(false);
   const [showDetailedRatings, setShowDetailedRatings] = useState(false);
+  const canReview = Boolean(booking?.id && booking.status === 'completed' && booking.payment_status === 'paid');
+
+  // Say so before anyone fills in the form, not after they press Submit.
+  useEffect(() => {
+    if (canReview) return;
+    showToast({ type: 'info', title: 'Nothing to review yet', message: 'You can review a trip after it is completed and paid.' });
+    navigation.goBack();
+  }, [canReview]);
+
   const handleSubmit = async () => {
     if (rating === 0) {
       showToast({ type: 'warning', title: 'Rating Required', message: 'Please select an overall rating' });
       return;
     }
 
-    if (!booking?.id || booking.status !== 'completed' || booking.payment_status !== 'paid') {
+    if (!canReview) {
       showToast({ type: 'error', title: 'Error', message: 'Invalid booking information' });
       return;
     }
