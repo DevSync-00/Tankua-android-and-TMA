@@ -24,7 +24,6 @@ export const BookingProvider = ({ children }) => {
     pickupStation: null,
     seats: 1,
     passengers: [], // Array of { name, age } for each passenger
-    vehicleType: null,
     paymentMethod: null,
   });
 
@@ -42,7 +41,6 @@ export const BookingProvider = ({ children }) => {
       pickupStation: null,
       seats: 1,
       passengers: [],
-      vehicleType: null,
       paymentMethod: null,
     });
   };
@@ -65,7 +63,10 @@ export const BookingProvider = ({ children }) => {
       }
 
       const price = calculateTotalPrice();
-      
+      if (!price) {
+        throw new Error("This departure doesn't have a price yet, so it can't be booked. Choose another departure.");
+      }
+
       const destination = currentBooking.destination;
       
       // Validate destination_id - only use if it's a valid UUID
@@ -100,7 +101,6 @@ export const BookingProvider = ({ children }) => {
         passenger_details: currentBooking.passengers && currentBooking.passengers.length > 0 
           ? currentBooking.passengers 
           : null, // Store passenger details as JSONB
-        vehicle_type: currentBooking.vehicleType,
         payment_method: currentBooking.paymentMethod,
         base_price: price.basePrice,
         service_fee: price.serviceFee,
@@ -127,31 +127,17 @@ export const BookingProvider = ({ children }) => {
     }
   };
 
+  // The operator's price per seat times seats, plus any pickup add-on and fees.
+  // Returns null when the trip has no price: the app never fills one in.
   const calculateTotalPrice = () => {
-    // Get price from trip if available, otherwise use default
     const currency = getTripCurrency(currentBooking.trip?.currency);
-    let basePricePerSeat = Number(currentBooking.trip?.price || 500);
-    
-    // Apply trip type multipliers if needed (only if not already in trip price)
-    if (currentBooking.tripType === 'private' && !currentBooking.trip?.price) {
-      basePricePerSeat *= 3;
-    } else if (currentBooking.tripType === 'holiday' && !currentBooking.trip?.price) {
-      basePricePerSeat *= 1.5;
-    }
+    const basePricePerSeat = Number(currentBooking.trip?.price);
+    if (!Number.isFinite(basePricePerSeat) || basePricePerSeat <= 0) return null;
 
-    // Calculate total base price: price per seat * number of seats
     let basePrice = basePricePerSeat * (currentBooking.seats || 1);
-
-    // Add pickup station extra price if applicable
     if (currentBooking.pickupStation?.extraPrice) {
       basePrice += Number(currentBooking.pickupStation.extraPrice);
     }
-
-    // Add vehicle extra price for private trips
-    if (currency === 'ETB' && currentBooking.vehicleType?.price) {
-      basePrice += Number(currentBooking.vehicleType.price);
-    }
-
     return calculatePriceWithFees(basePrice, currency);
   };
 

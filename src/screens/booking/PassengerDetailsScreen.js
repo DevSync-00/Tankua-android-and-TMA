@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, StyleSheet, TextInput } from 'react-native';
 import { FlowPage, TText, Button, InfoNote, TMA } from '../../components/tma';
+import TripStrip from '../../components/booking/TripStrip';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useBooking } from '../../contexts/BookingContext';
 import { useFeedback } from '../../contexts/FeedbackContext';
@@ -62,7 +63,8 @@ const PassengerDetailsScreen = ({ navigation }) => {
       routeName="PassengerDetails"
       onBack={() => navigation.goBack()}
       title="Who's traveling?"
-      subtitle="Enter the full name and age for each seat."
+      subtitle="A full name and age for each seat. They go on your ticket."
+      summary={<TripStrip />}
       footer={<Button label={t('continue') || 'Continue'} iconRight="chevron-forward" onPress={handleContinue} />}
     >
       {passengers.map((passenger, index) => (
@@ -124,7 +126,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 10 },
   nameField: { flex: 1, minWidth: 0 },
   ageField: { width: 80 },
-  label: { fontFamily: TMA.fonts.headingBold, fontSize: 11, color: C.muted, marginBottom: 6 },
+  label: { fontFamily: TMA.fonts.bodySemi, fontSize: 13, lineHeight: 17, color: C.muted, marginBottom: 6 },
   input: { borderWidth: 1.5, borderColor: '#eee9df', borderRadius: 12, backgroundColor: C.paper, paddingHorizontal: 12, paddingVertical: 11, fontFamily: TMA.fonts.body, fontSize: 14, color: C.navy },
   inputFocused: { borderColor: C.gold, backgroundColor: C.white },
 });

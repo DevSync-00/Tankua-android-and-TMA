@@ -10,7 +10,7 @@ const C = TMA.colors;
 export function InfoNote({ title, children, icon = 'information-circle-outline', style }) {
   return (
     <View style={[styles.info, style]}>
-      <Ionicons name={icon} size={16} color={C.muted} />
+      <Ionicons name={icon} size={18} color={C.goldDark} />
       <TText style={styles.infoText}>
         {title ? <TText style={styles.infoTitle}>{`${title} `}</TText> : null}
         {children}
@@ -72,18 +72,18 @@ export function ProgressBar({ value }) {
 }
 
 const styles = StyleSheet.create({
-  info: { flexDirection: 'row', alignItems: 'flex-start', gap: 9, marginTop: 16, padding: 12, borderWidth: 1, borderColor: '#eee9df', borderRadius: 14, backgroundColor: C.white },
-  infoText: { flex: 1, fontSize: 11, lineHeight: 16, color: C.muted },
-  infoTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 11, color: C.navy },
+  info: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: 16, padding: 14, borderRadius: 14, borderCurve: 'continuous', backgroundColor: 'rgba(255,184,0,0.08)' },
+  infoText: { flex: 1, fontSize: 13, lineHeight: 19, color: C.muted },
+  infoTitle: { fontFamily: TMA.fonts.headingBold, fontSize: 13, color: C.navy },
   empty: { alignItems: 'center', gap: 6, paddingVertical: 34, paddingHorizontal: 20, borderWidth: 1, borderStyle: 'dashed', borderColor: '#d8d3c8', borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.65)' },
   emptyTitle: { marginTop: 6, textAlign: 'center' },
   emptyText: { color: C.muted, textAlign: 'center', fontSize: 13 },
-  counter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10, paddingHorizontal: 12, borderWidth: 1.5, borderColor: '#eee9df', borderRadius: 18, backgroundColor: C.white },
-  counterBtn: { width: 44, height: 44, borderRadius: 14, backgroundColor: C.paper, borderWidth: 1, borderColor: C.line, alignItems: 'center', justifyContent: 'center' },
+  counter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 12, borderRadius: 18, borderCurve: 'continuous', backgroundColor: C.white, ...TMA.shadow.soft },
+  counterBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: 'rgba(255,184,0,0.14)', alignItems: 'center', justifyContent: 'center' },
   counterOff: { opacity: 0.35 },
   counterValue: { alignItems: 'center' },
   counterNumber: { fontFamily: TMA.fonts.headingHeavy, fontSize: 30, color: C.navy },
-  counterUnit: { fontSize: 12, color: C.muted },
+  counterUnit: { fontSize: 13, lineHeight: 17, color: C.muted },
   summary: { marginHorizontal: 18, marginTop: 14, padding: 12, borderRadius: 14, backgroundColor: C.white, borderWidth: 1, borderColor: '#eee9df', gap: 2 },
   summaryTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: C.navy },
   summaryLine: { fontSize: 12, color: C.muted },

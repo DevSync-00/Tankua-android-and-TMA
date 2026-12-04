@@ -15,6 +15,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { FlowPage, TText, Button, EmptyState, TMA } from '../../components/tma';
+import TripStrip from '../../components/booking/TripStrip';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useBooking } from '../../contexts/BookingContext';
 import { useFeedback } from '../../contexts/FeedbackContext';
@@ -172,7 +173,8 @@ const SelectPickupStationScreen = ({ navigation }) => {
         routeName="SelectPickupStation"
         onBack={() => navigation.goBack()}
         title="Choose a pickup point"
-        subtitle="Pickup times are shown in EAT."
+        subtitle="Where should the vehicle collect you? Times are in Addis Ababa time."
+        summary={<TripStrip />}
         scroll={viewMode === 'list'}
         footer={<Button label={t('continue') || 'Continue'} iconRight="chevron-forward" onPress={handleContinue} disabled={!canContinue} />}
       >
@@ -244,7 +246,7 @@ const C = TMA.colors;
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   loading: { alignItems: 'center', justifyContent: 'center', gap: 12, paddingVertical: 48 },
-  small: { fontSize: 12, color: C.muted },
+  small: { fontSize: 13, lineHeight: 18, color: C.muted },
   toggle: { flexDirection: 'row', gap: 6, padding: 4, marginBottom: 14, borderRadius: 14, backgroundColor: C.white, borderWidth: 1, borderColor: '#eee9df', alignSelf: 'flex-start' },
   toggleBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10 },
   toggleBtnActive: { backgroundColor: C.navy },
@@ -255,8 +257,8 @@ const styles = StyleSheet.create({
   pin: { width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,184,0,0.12)', alignItems: 'center', justifyContent: 'center' },
   pinSelected: { backgroundColor: C.gold },
   pickupText: { flex: 1, minWidth: 0, gap: 2 },
-  pickupName: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: C.navy },
-  pickupMeta: { fontFamily: TMA.fonts.bodySemi, fontSize: 11, color: C.goldDark, marginTop: 2 },
+  pickupName: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
+  pickupMeta: { fontFamily: TMA.fonts.bodySemi, fontSize: 13, lineHeight: 17, color: C.goldDark, marginTop: 2 },
   mapContainer: { flex: 1, borderRadius: 18, overflow: 'hidden', borderWidth: 1, borderColor: '#eee9df' },
   map: { flex: 1 },
   mapCard: { position: 'absolute', left: 10, right: 10, bottom: 10 },

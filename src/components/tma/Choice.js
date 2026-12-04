@@ -13,7 +13,7 @@ export default function Choice({ selected, onPress, children, disabled, style })
       disabled={disabled}
       accessibilityRole="radio"
       accessibilityState={{ selected: Boolean(selected), disabled: Boolean(disabled) }}
-      style={[styles.choice, selected && styles.selected, disabled && styles.disabled, style]}
+      style={({ pressed }) => [styles.choice, selected && styles.selected, disabled && styles.disabled, pressed && !disabled && styles.pressed, style]}
     >
       <View style={styles.content}>{children}</View>
       <View style={[styles.radio, selected && styles.radioOn]}>
@@ -31,13 +31,16 @@ const styles = StyleSheet.create({
     paddingLeft: 13,
     paddingRight: 44,
     borderWidth: 1.5,
-    borderColor: '#eee9df',
+    borderColor: 'transparent',
     borderRadius: TMA.radius.choice,
+    borderCurve: 'continuous',
+    ...TMA.shadow.soft,
     backgroundColor: C.white,
     justifyContent: 'center',
     marginBottom: 10,
   },
   selected: { borderColor: C.gold, backgroundColor: '#fffdf7' },
+  pressed: { transform: [{ scale: 0.99 }] },
   disabled: { opacity: 0.5 },
   content: { minWidth: 0 },
   radio: {
@@ -45,9 +48,9 @@ const styles = StyleSheet.create({
     right: 14,
     top: '50%',
     marginTop: -10,
-    width: 20,
-    height: 20,
-    borderRadius: 10,
+    width: 22,
+    height: 22,
+    borderRadius: 11,
     borderWidth: 1.5,
     borderColor: '#c9c5bd',
     alignItems: 'center',
