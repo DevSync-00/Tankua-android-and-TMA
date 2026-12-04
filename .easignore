@@ -21,8 +21,11 @@ web-build/
 dist/
 build/
 
-# Web workspace is not needed for the mobile EAS build archive
+# Web workspace and the Telegram Mini App are not needed for the mobile EAS build archive
+# (the Mini App's .next cache alone is over 100 MB)
 web/
+telegram-mini-app/
+.superpowers/
 
 # Local environment and credentials
 .env
