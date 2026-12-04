@@ -12,9 +12,9 @@ export default function NotificationPreferencesScreen({navigation}){
  const {user}=useAuth(); const {showToast}=useFeedback(); const [prefs,setPrefs]=useState({push_enabled:true,sms_enabled:false}); const [saving,setSaving]=useState(false);
  useEffect(()=>{(async()=>{if(!user?.id)return;const {data}=await supabase.from('user_notification_preferences').select('push_enabled,sms_enabled').eq('user_id',user.id).maybeSingle();if(data)setPrefs(data);})();},[user?.id]);
  const update=async(key,value)=>{const next={...prefs,[key]:value};setPrefs(next);setSaving(true);const {error}=await supabase.from('user_notification_preferences').upsert({user_id:user.id,...next,updated_at:new Date().toISOString()},{onConflict:'user_id'});setSaving(false);if(error){setPrefs(prefs);showToast({type:'error',title:'Could not save',message:error.message});}};
- return <SafeAreaView style={s.container}><SubHeader title="Notification Settings" onBack={() => navigation.goBack()} /><View style={s.content}>
-  <Row icon="notifications-outline" title="Push Notifications" subtitle="Booking, payment, and trip updates" value={prefs.push_enabled} onChange={v=>update('push_enabled',v)}/>
-  <Row icon="chatbubble-outline" title="SMS Notifications" subtitle="Important updates by text message" value={prefs.sms_enabled} onChange={v=>update('sms_enabled',v)}/>
+ return <SafeAreaView style={s.container}><SubHeader title="Notification settings" onBack={() => navigation.goBack()} /><View style={s.content}>
+  <Row icon="notifications-outline" title="Push notifications" subtitle="Booking, payment, and trip updates" value={prefs.push_enabled} onChange={v=>update('push_enabled',v)}/>
+  <Row icon="chatbubble-outline" title="Text messages" subtitle="Important updates by text message" value={prefs.sms_enabled} onChange={v=>update('sms_enabled',v)}/>
   {saving&&<Text style={s.saving}>Saving…</Text>}
  </View></SafeAreaView>;
 }

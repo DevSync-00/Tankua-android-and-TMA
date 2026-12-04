@@ -91,7 +91,7 @@ const HelpCenterScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <SubHeader title="Help Center" onBack={() => navigation.goBack()} />
+      <SubHeader title="Help center" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}

@@ -129,7 +129,7 @@ const ReviewScreen = ({ navigation, route }) => {
         <ScrollView contentContainerStyle={styles.content}>
           {/* Header */}
           <View style={styles.header}>
-            <Text style={styles.title}>Rate Your Trip</Text>
+            <Text style={styles.title}>Rate your trip</Text>
             <Text style={styles.subtitle}>
               Help other travelers by sharing your experience
             </Text>
@@ -155,9 +155,9 @@ const ReviewScreen = ({ navigation, route }) => {
             </View>
           )}
 
-          {/* Overall Rating */}
+          {/* Overall rating */}
           <View style={styles.section}>
-            <Text style={styles.sectionTitle}>Overall Rating</Text>
+            <Text style={styles.sectionTitle}>Overall rating</Text>
             <StarRating value={rating} onChange={setRating} size={40} />
           </View>
 
@@ -183,13 +183,13 @@ const ReviewScreen = ({ navigation, route }) => {
                 value={vehicleRating}
                 onChange={setVehicleRating}
                 size={28}
-                label="Vehicle Condition"
+                label="Vehicle"
               />
               <StarRating
                 value={driverRating}
                 onChange={setDriverRating}
                 size={28}
-                label="Driver Service"
+                label="Driver"
               />
               <StarRating
                 value={punctualityRating}

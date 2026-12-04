@@ -45,7 +45,7 @@ class ErrorBoundary extends React.Component {
               </ScrollView>
             )}
             <TouchableOpacity style={styles.button} onPress={this.handleReset}>
-              <Text style={styles.buttonText}>Try Again</Text>
+              <Text style={styles.buttonText}>Try again</Text>
             </TouchableOpacity>
           </View>
         </View>

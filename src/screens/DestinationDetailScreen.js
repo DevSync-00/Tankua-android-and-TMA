@@ -35,7 +35,8 @@ import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
 import { validateProfile, getProfileIncompleteMessage } from '../utils/profileValidation';
 import { isFavorited, toggleFavorite } from '../services/favorites';
-import { getTrips, getUserBookings } from '../services/database';
+import { getTrips, getUserBookings, PLACEHOLDER_URLS } from '../services/database';
+import { PlaceFallback } from '../components/tma';
 import { reviewableBooking } from '../utils/reviewableBooking';
 import { startingPrice, formatStartingPrice } from '../utils/startingPrice';
 import FormattedText from '../components/FormattedText';
@@ -96,13 +97,13 @@ const DestinationDetailScreen = ({ route, navigation }) => {
   } = destination || {};
 
   // Image list fallback
-  const displayImages = images && images.length > 0
-    ? images
-    : ['https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80'];
+  const stockImages = new Set(PLACEHOLDER_URLS);
+  const displayImages = (images || []).filter((img) => typeof img === 'string' && img.trim() && !stockImages.has(img));
+  const hasPhotos = displayImages.length > 0;
 
   // Formatting helpers
   const formatDuration = () => {
-    if (!estimated_duration) return '1-2 Days';
+    if (!estimated_duration) return null;
     if (typeof estimated_duration === 'string') return estimated_duration;
     if (estimated_duration < 1) return `${Math.round(estimated_duration * 60)} mins`;
     if (estimated_duration < 24) return `${Math.round(estimated_duration)} hrs`;
@@ -337,6 +338,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
       >
         {/* Hero Image Carousel */}
         <Animated.View style={[styles.heroContainer, animatedHeroScale]}>
+          {hasPhotos ? null : <PlaceFallback category={category} iconSize={40} />}
           <FlatList
             data={displayImages}
             horizontal
@@ -367,7 +369,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
           {/* Carousel Pagination & Image Counter */}
           <View style={styles.carouselInfoRow}>
             <View style={styles.paginationDots}>
-              {displayImages.map((_, idx) => (
+              {displayImages.length > 1 && displayImages.map((_, idx) => (
                 <View
                   key={`dot-${idx}`}
                   style={[
@@ -378,12 +380,12 @@ const DestinationDetailScreen = ({ route, navigation }) => {
               ))}
             </View>
 
-            <View style={styles.imageCounterBadge}>
+            {displayImages.length > 1 ? <View style={styles.imageCounterBadge}>
               <Ionicons name="images-outline" size={13} color={COLORS.white} />
               <Text style={styles.imageCounterText}>
                 {activeImageIndex + 1} / {displayImages.length}
               </Text>
-            </View>
+            </View> : null}
           </View>
         </Animated.View>
 
@@ -394,7 +396,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             {is_verified && (
               <View style={styles.verifiedBadge}>
                 <Ionicons name="checkmark-circle" size={14} color={COLORS.secondary} />
-                <Text style={styles.verifiedBadgeText}>Verified Destination</Text>
+                <Text style={styles.verifiedBadgeText}>Verified place</Text>
               </View>
             )}
             <View style={styles.categoryBadge}>
@@ -447,20 +449,22 @@ const DestinationDetailScreen = ({ route, navigation }) => {
               hitSlop={12}
               accessibilityRole="button"
             >
-              <Text style={styles.writeReviewText}>Write Review</Text>
+              <Text style={styles.writeReviewText}>Write a review</Text>
               <Ionicons name="chevron-forward" size={14} color={COLORS.primaryDark} />
             </TouchableOpacity>
           </View>
 
           {/* Quick Key Stats Grid */}
           <View style={styles.statsGrid}>
-            <View style={styles.statCard}>
-              <View style={styles.statIconContainer}>
-                <Ionicons name="time-outline" size={20} color={COLORS.iconPrimary} />
+            {formatDuration() ? (
+              <View style={styles.statCard}>
+                <View style={styles.statIconContainer}>
+                  <Ionicons name="time-outline" size={20} color={COLORS.iconPrimary} />
+                </View>
+                <Text style={styles.statLabel}>Duration</Text>
+                <Text style={styles.statValue}>{formatDuration()}</Text>
               </View>
-              <Text style={styles.statLabel}>Duration</Text>
-              <Text style={styles.statValue}>{formatDuration()}</Text>
-            </View>
+            ) : null}
 
             <View style={styles.statCard}>
               <View style={styles.statIconContainer}>
@@ -477,21 +481,23 @@ const DestinationDetailScreen = ({ route, navigation }) => {
                 <Ionicons name="compass-outline" size={20} color={COLORS.iconPrimary} />
               </View>
               <Text style={styles.statLabel}>Category</Text>
-              <Text style={styles.statValue} numberOfLines={1}>{category}</Text>
+              <Text style={[styles.statValue, styles.capitalize]} numberOfLines={1}>{category}</Text>
             </View>
 
-            <View style={styles.statCard}>
-              <View style={styles.statIconContainer}>
-                <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.iconPrimary} />
+            {is_verified ? (
+              <View style={styles.statCard}>
+                <View style={styles.statIconContainer}>
+                  <Ionicons name="shield-checkmark-outline" size={20} color={COLORS.iconPrimary} />
+                </View>
+                <Text style={styles.statLabel}>Status</Text>
+                <Text style={styles.statValue}>Verified</Text>
               </View>
-              <Text style={styles.statLabel}>Status</Text>
-              <Text style={styles.statValue}>{is_verified ? 'Verified' : 'Featured'}</Text>
-            </View>
+            ) : null}
           </View>
 
           {/* About Section */}
           <View style={styles.sectionContainer}>
-            <Text style={styles.sectionHeading}>About Destination</Text>
+            <Text style={styles.sectionHeading}>About this place</Text>
             <View style={isDescriptionExpanded ? undefined : styles.descriptionCollapsed}>
               <FormattedText
                 style={styles.descriptionText}
@@ -552,7 +558,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
               <View style={styles.directionsButton}>
                 <Ionicons name="navigate" size={18} color={COLORS.white} />
-                <Text style={styles.directionsButtonText}>Get Direction</Text>
+                <Text style={styles.directionsButtonText}>Directions</Text>
               </View>
             </TouchableOpacity>
           </View>
@@ -883,6 +889,7 @@ const styles = createTmaStyles({
   },
 
   /* Stats Grid */
+  capitalize: { textTransform: 'capitalize' },
   statsGrid: {
     flexDirection: 'row',
     justifyContent: 'space-between',

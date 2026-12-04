@@ -79,6 +79,9 @@ export const PLACEHOLDER_IMAGES = {
   ]
 };
 
+// Every stock URL above, so screens can tell a stand-in from a real photo.
+export const PLACEHOLDER_URLS = Object.values(PLACEHOLDER_IMAGES).flat();
+
 export const getPlaceholderImage = (id, name, category) => {
   let list = PLACEHOLDER_IMAGES.other;
   if (category) {

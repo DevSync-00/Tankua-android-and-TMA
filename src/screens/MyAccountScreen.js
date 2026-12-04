@@ -207,7 +207,7 @@ const MyAccountScreen = ({ navigation, route }) => {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <SubHeader title="My Account" onBack={() => navigation.goBack()} />
+      <SubHeader title="Personal details" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         ref={scrollRef}
@@ -228,11 +228,11 @@ const MyAccountScreen = ({ navigation, route }) => {
           <Text style={styles.profileEmail}>{formData.email || 'your.email@example.com'}</Text>
         </View>
 
-        {/* Personal Information Section */}
+        {/* Personal information Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="person-outline" size={20} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>Personal Information</Text>
+            <Text style={styles.sectionTitle}>Personal information</Text>
           </View>
           <View style={styles.sectionCard}>
             {renderInputField(
@@ -251,11 +251,11 @@ const MyAccountScreen = ({ navigation, route }) => {
           </View>
         </View>
 
-        {/* Contact Information Section */}
+        {/* Contact information Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Ionicons name="call-outline" size={20} color={COLORS.primary} />
-            <Text style={styles.sectionTitle}>Contact Information</Text>
+            <Text style={styles.sectionTitle}>Contact information</Text>
           </View>
           <View style={styles.sectionCard}>
             {renderInputField(
@@ -358,15 +358,15 @@ const MyAccountScreen = ({ navigation, route }) => {
         <View style={styles.dangerSection}>
           <View style={styles.sectionHeader}>
             <Ionicons name="warning-outline" size={20} color={COLORS.error} />
-            <Text style={[styles.sectionTitle, styles.dangerTitle]}>Danger Zone</Text>
+            <Text style={[styles.sectionTitle, styles.dangerTitle]}>Delete your account</Text>
           </View>
           <View style={styles.dangerCard}>
-            <Text style={styles.dangerHeading}>Delete Account</Text>
+            <Text style={styles.dangerHeading}>Delete account</Text>
             <Text style={styles.dangerText}>
               Permanently remove your account and related data from Tankua. You will lose access to your trips, tickets, saved payment methods, rewards, and profile.
             </Text>
             <ModernButton
-              title="Delete Account"
+              title="Delete account"
               onPress={handleDeleteAccount}
               variant="danger"
               size="medium"
@@ -383,7 +383,7 @@ const MyAccountScreen = ({ navigation, route }) => {
       {/* Footer with Save Button */}
       <SafeAreaView edges={['bottom']} style={styles.footer}>
         <ModernButton
-          title="Save Changes"
+          title="Save changes"
           onPress={handleSave}
           variant="primary"
           size="large"

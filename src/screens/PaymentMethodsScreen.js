@@ -175,7 +175,7 @@ const PaymentMethodsScreen = ({ navigation }) => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
-        <SubHeader title="Payment Methods" onBack={() => navigation.goBack()} />
+        <SubHeader title="Payment methods" onBack={() => navigation.goBack()} />
         <Loader />
       </SafeAreaView>
     );
@@ -183,7 +183,7 @@ const PaymentMethodsScreen = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
-      <SubHeader title="Payment Methods" onBack={() => navigation.goBack()} />
+      <SubHeader title="Payment methods" onBack={() => navigation.goBack()} />
 
       <ScrollView 
         contentContainerStyle={styles.content}
@@ -243,7 +243,7 @@ const PaymentMethodsScreen = ({ navigation }) => {
 
       <SafeAreaView edges={['bottom']} style={styles.footer}>
         <ModernButton
-          title="Add Payment Method"
+          title="Add payment method"
           onPress={handleAddMethod}
           variant="primary"
           size="large"
@@ -263,7 +263,7 @@ const PaymentMethodsScreen = ({ navigation }) => {
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Add Payment Method</Text>
+              <Text style={styles.modalTitle}>Add payment method</Text>
               <TouchableOpacity onPress={() => setShowAddModal(false)}>
                 <Ionicons name="close" size={24} color={COLORS.secondary} />
               </TouchableOpacity>

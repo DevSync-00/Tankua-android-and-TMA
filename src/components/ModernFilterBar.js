@@ -240,7 +240,7 @@ const ModernFilterBar = ({
         </Animated.View>
       )}
 
-      {/* Advanced Filters Modal */}
+      {/* More filters Modal */}
       <Modal
         visible={showAdvancedFilters}
         transparent
@@ -250,7 +250,7 @@ const ModernFilterBar = ({
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
             <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>Advanced Filters</Text>
+              <Text style={styles.modalTitle}>More filters</Text>
               <TouchableOpacity onPress={() => setShowAdvancedFilters(false)}>
                 <Ionicons name="close" size={24} color={COLORS.secondary} />
               </TouchableOpacity>
@@ -283,7 +283,7 @@ const ModernFilterBar = ({
 
               {/* Rating Filter */}
               <View style={styles.filterSection}>
-                <Text style={styles.filterSectionTitle}>Minimum Rating</Text>
+                <Text style={styles.filterSectionTitle}>Minimum rating</Text>
                 <View style={styles.filterOptions}>
                   {RATING_OPTIONS.map((option) => (
                     <TouchableOpacity
@@ -343,7 +343,7 @@ const ModernFilterBar = ({
                 <Text style={styles.resetButtonText}>Reset</Text>
               </TouchableOpacity>
               <ModernButton
-                title="Apply Filters"
+                title="Apply filters"
                 onPress={handleApplyFilters}
                 variant="primary"
                 style={styles.applyButton}

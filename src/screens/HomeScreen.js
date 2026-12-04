@@ -13,7 +13,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Page, TText, Chips, SectionHead, HeroCard, DestinationCard, EmptyState, TMA } from '../components/tma';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
-import { getPlaceholderImage } from '../services/database';
+import { PLACEHOLDER_URLS } from '../services/database';
+import { categoriesFromDestinations, placeLine, hasOwnPhoto, photoFirst } from '../utils/destinationDisplay';
 import {
   getDestinationsSWR,
   subscribeDestinationUpdates,
@@ -27,6 +28,7 @@ const HomeScreen = ({ navigation }) => {
   const windowDimensions = useWindowDimensions();
   const { t, language } = useLanguage();
   const { user } = useAuth();
+  const firstName = String(user?.name || user?.first_name || '').trim().split(/\s+/)[0] || '';
 
   // Safely get width with multiple fallbacks - ensure we always have a valid number
   const width = useMemo(() => {
@@ -69,7 +71,6 @@ const HomeScreen = ({ navigation }) => {
     review_count: destination.review_count || 0,
     price: destination.price || null,
     estimated_duration: destination.estimated_duration || null,
-    price_range: destination.price_range || (destination.price ? `$${Math.floor(destination.price / 100)}` : null),
     is_verified: Boolean(destination.is_verified),
   })));
 
@@ -115,12 +116,15 @@ const HomeScreen = ({ navigation }) => {
     ? destinations
     : destinations.filter(d => String(d.category || '').toLowerCase() === selectedCategory);
 
-  const featuredDestinations = filteredDestinations.slice(0, 6);
-  const popularDestinations = filteredDestinations.slice(0, 6).filter(Boolean);
+  // Featured shows real photos only; places without one still appear in the grid.
+  const categoryChips = useMemo(() => categoriesFromDestinations(destinations), [destinations]);
+  const featuredDestinations = filteredDestinations.filter((d) => hasOwnPhoto(d, PLACEHOLDER_URLS)).slice(0, 6);
+  const popularDestinations = photoFirst(filteredDestinations, PLACEHOLDER_URLS).slice(0, 8);
   const showPopularSkeletons = loading && popularDestinations.length === 0;
 
   const safeWidth = typeof width === 'number' && width > 0 ? width : 375;
-  const heroWidth = Math.min(270, Math.max(230, safeWidth * 0.66));
+  // Wide enough to lead the screen, narrow enough that the next card peeks in.
+  const heroWidth = Math.min(340, safeWidth - 18 * 2 - 44);
   const gridWidth = (safeWidth - 18 * 2 - 12) / 2;
   const priceLabel = (item) => (item.price > 0 ? `From ETB ${Number(item.price).toLocaleString()}` : null);
   const ratingLabel = (item) => (item.rating > 0 ? Number(item.rating).toFixed(1) : null);
@@ -130,58 +134,54 @@ const HomeScreen = ({ navigation }) => {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={C.gold} />}
       compactTitle="Explore Ethiopia"
       header={(
-        <TText style={styles.title} numberOfLines={1}>
-          Explore <TText style={styles.titleAccent}>Ethiopia</TText>
-        </TText>
+        <View style={styles.titleBlock}>
+          {firstName ? <TText style={styles.greeting} numberOfLines={1}>Selam, {firstName}</TText> : null}
+          <TText style={styles.title} numberOfLines={1} accessibilityRole="header">Explore <TText style={styles.titleAccent}>Ethiopia</TText></TText>
+        </View>
       )}
       headerRight={(
         <Pressable style={styles.iconButton} onPress={() => navigation.navigateDeprecated('Notifications')} accessibilityRole="button" accessibilityLabel="Notifications">
           <Ionicons name="notifications-outline" size={20} color={C.navy} />
-          <View style={styles.iconDot} />
         </Pressable>
       )}
     >
       <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
 
-      <Pressable style={styles.searchBar} onPress={() => navigation.navigateDeprecated('Search')} accessibilityRole="search" accessibilityLabel="Find a destination">
-        <View style={styles.searchIcon}><Ionicons name="search" size={18} color={C.goldDark} /></View>
-        <View style={styles.searchText}>
-          <TText style={styles.searchTitle}>Find a destination</TText>
-          <TText style={styles.searchSub} numberOfLines={1}>Search places, cities and experiences</TText>
-        </View>
-        <View style={styles.searchGo}><Ionicons name="chevron-forward" size={16} color={C.white} /></View>
+      <Pressable style={({ pressed }) => [styles.searchBar, pressed && styles.pressed]} onPress={() => navigation.navigateDeprecated('Search')} accessibilityRole="search" accessibilityLabel="Search places and cities">
+        <Ionicons name="search" size={18} color={C.muted} />
+        <TText style={styles.searchPlaceholder} numberOfLines={1}>Search places and cities</TText>
       </Pressable>
 
-      <WeekendPlannerLink style={styles.weekendPlanner} />
-
-      <Chips items={CATEGORY_CHIPS} value={selectedCategory} onChange={handleCategoryPress} style={styles.bleed} contentContainerStyle={styles.bleedContent} />
+      {categoryChips.length > 2 ? (
+        <Chips items={categoryChips} value={selectedCategory} onChange={handleCategoryPress} style={styles.bleed} contentContainerStyle={styles.bleedContent} />
+      ) : null}
 
       {featuredDestinations.length > 0 ? (
-        <>
-          <SectionHead title="Featured" />
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.bleedContent, styles.featuredRow]} snapToInterval={heroWidth + 14} snapToAlignment="start" decelerationRate="fast">
-            {featuredDestinations.map((item, index) => (
-              <HeroCard
-                key={`featured-${item.id}-${index}`}
-                width={heroWidth}
-                image={item.images?.length ? item : getPlaceholderImage(item.id, item.name, item.category)}
-                title={item.name}
-                location={item.city || item.region}
-                rating={ratingLabel(item)}
-                price={priceLabel(item)}
-                onPress={() => handleDestinationPress(item)}
-              />
-            ))}
-          </ScrollView>
-        </>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[styles.bleed, styles.featuredScroll]} contentContainerStyle={[styles.bleedContent, styles.featuredRow]} snapToInterval={heroWidth + 12} snapToAlignment="start" decelerationRate="fast">
+          {featuredDestinations.map((item, index) => (
+            <HeroCard
+              key={'featured-' + item.id + '-' + index}
+              width={heroWidth}
+              image={item}
+              category={item.category}
+              title={item.name}
+              location={placeLine(item)}
+              rating={ratingLabel(item)}
+              price={priceLabel(item)}
+              onPress={() => handleDestinationPress(item)}
+            />
+          ))}
+        </ScrollView>
       ) : null}
+
+      <WeekendPlannerLink style={styles.weekendPlanner} />
 
       <SectionHead title="Popular destinations" actionLabel="See all" onAction={() => navigation.navigateDeprecated('Search')} />
       <View style={styles.grid}>
         {showPopularSkeletons ? (
           Array.from({ length: 4 }).map((_, index) => (
             <View key={`skeleton-${index}`} style={{ width: gridWidth }}>
-              <SkeletonCard width={gridWidth} height={210} />
+              <SkeletonCard width={gridWidth} height={Math.round(gridWidth / 0.8)} />
             </View>
           ))
         ) : popularDestinations.length > 0 ? (
@@ -189,7 +189,8 @@ const HomeScreen = ({ navigation }) => {
             <DestinationCard
               key={`popular-${item.id}-${index}`}
               style={{ width: gridWidth }}
-              destination={item.images?.length ? item : { ...item, images: [getPlaceholderImage(item.id, item.name, item.category)] }}
+              destination={item}
+              hasPhoto={hasOwnPhoto(item, PLACEHOLDER_URLS)}
               rating={ratingLabel(item)}
               price={item.price > 0 ? `ETB ${Number(item.price).toLocaleString()}` : null}
               onPress={() => handleDestinationPress(item)}
@@ -205,27 +206,21 @@ const HomeScreen = ({ navigation }) => {
 
 const C = TMA.colors;
 
-const CATEGORY_CHIPS = [
-  'All', 'Adventure', 'Cultural', 'Religious', 'Historical', 'Nature', 'Wildlife', 'Ecotourism',
-  'Sacred', 'Monument', 'Park', 'Museum', 'City', 'Culinary', 'Photography', 'Rural',
-].map((label) => ({ label, value: label.toLowerCase() }));
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, marginBottom: 10 },
-  title: { flex: 1, fontFamily: TMA.fonts.headingHeavy, fontSize: 30, lineHeight: 36, letterSpacing: -0.8, color: C.navy },
+  titleBlock: { flex: 1 },
+  greeting: { fontFamily: TMA.fonts.bodyMedium, fontSize: 14, lineHeight: 19, color: C.muted },
+  title: { fontFamily: TMA.fonts.headingHeavy, fontSize: 30, lineHeight: 36, letterSpacing: -0.8, color: C.navy },
   titleAccent: { fontFamily: TMA.fonts.headingHeavy, fontSize: 30, color: C.coral },
-  iconButton: { width: 42, height: 42, borderRadius: 12, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', ...TMA.shadow.soft },
-  iconDot: { position: 'absolute', right: 9, top: 9, width: 9, height: 9, borderRadius: 5, backgroundColor: C.coral, borderWidth: 2, borderColor: C.white },
-  searchBar: { height: 48, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, marginBottom: 16, borderWidth: 1, borderColor: '#EAEAEA', borderRadius: 12, backgroundColor: C.white, ...TMA.shadow.soft },
-  searchIcon: { width: 32, height: 32, borderRadius: 8, backgroundColor: 'rgba(255,184,0,0.12)', alignItems: 'center', justifyContent: 'center' },
-  searchText: { flex: 1, minWidth: 0 },
-  searchTitle: { fontFamily: TMA.fonts.bodySemi, fontSize: 13, color: C.navy },
-  searchSub: { fontSize: 10, color: C.muted },
-  searchGo: { width: 28, height: 28, borderRadius: 8, backgroundColor: C.navy, alignItems: 'center', justifyContent: 'center' },
-  weekendPlanner: { marginBottom: 14 },
+  iconButton: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', ...TMA.shadow.soft },
+  searchBar: { height: 50, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, marginBottom: 14, borderRadius: 16, borderCurve: 'continuous', backgroundColor: C.white, ...TMA.shadow.soft },
+  searchPlaceholder: { flex: 1, fontFamily: TMA.fonts.body, fontSize: 15, lineHeight: 20, color: C.muted },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
+  weekendPlanner: { marginBottom: 4 },
   bleed: { marginHorizontal: -18 },
   bleedContent: { paddingHorizontal: 18 },
-  featuredRow: { gap: 14, paddingTop: 2, paddingBottom: 26 },
+  featuredScroll: { marginTop: 16 },
+  featuredRow: { gap: 12, paddingTop: 2, paddingBottom: 22 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   fullWidth: { width: '100%' },
 });

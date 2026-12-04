@@ -2,12 +2,13 @@ import React, { useState, useCallback } from 'react';
 import { View, StyleSheet, Pressable, Image, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from '@react-navigation/native';
-import { Page, TText, Button, EmptyState, TMA, imageSource } from '../components/tma';
+import { Page, TText, Button, EmptyState, SectionHead, PlaceFallback, TMA, imageSource } from '../components/tma';
 import { getInstantCachedDestinations } from '../services/destinationCache';
 import { useBooking } from '../contexts/BookingContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
-import { releaseUnpaidBooking } from '../services/database';
+import { releaseUnpaidBooking, getTrips, PLACEHOLDER_URLS } from '../services/database';
+import { hasOwnPhoto } from '../utils/destinationDisplay';
 import { verifyPendingChangePayments } from '../services/payment';
 import { isBookingValid } from '../services/bookingService';
 import Loader from '../components/Loader';
@@ -141,6 +142,26 @@ const EMPTY = {
   cancelled: { icon: 'close-circle-outline', title: 'No cancelled trips', sub: "You don't have any cancelled bookings." },
 };
 
+// A departure someone could book now, shown when they have no trips of their own.
+const DepartureRow = ({ trip, onPress }) => {
+  const dest = trip.destinations || {};
+  const photo = hasOwnPhoto(dest, PLACEHOLDER_URLS);
+  const when = trip.departure_date ? new Date(trip.departure_date) : null;
+  const date = when ? when.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) : null;
+  return (
+    <Pressable onPress={onPress} style={({ pressed }) => [styles.departure, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel={[dest.name, date].filter(Boolean).join(', ')}>
+      <View style={styles.departureThumb}>
+        {photo ? <Image source={{ uri: dest.images[0] }} style={StyleSheet.absoluteFill} /> : <PlaceFallback category={dest.category} iconSize={16} />}
+      </View>
+      <View style={styles.departureBody}>
+        <TText style={styles.departureName} numberOfLines={1}>{dest.name || trip.title || 'Trip'}</TText>
+        {date ? <TText style={styles.departureDate} numberOfLines={1}>{date}</TText> : null}
+      </View>
+      {trip.price > 0 ? <TText style={styles.departurePrice}>{formatTripPrice(trip.price, trip.currency)}</TText> : null}
+    </Pressable>
+  );
+};
+
 const TripsScreen = ({ navigation }) => {
   const { getUserBookings } = useBooking();
   const { user } = useAuth();
@@ -151,7 +172,18 @@ const TripsScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [releasingId, setReleasingId] = useState(null);
+  const [departures, setDepartures] = useState([]);
   const { showToast, confirm } = useFeedback();
+
+  // Best effort: an empty Upcoming tab offers the next few departures instead of a blank page.
+  const loadDepartures = useCallback(() => {
+    getTrips({})
+      .then((trips) => {
+        const now = Date.now();
+        setDepartures((trips || []).filter((t) => t.destinations && t.departure_date && new Date(t.departure_date).getTime() > now).slice(0, 3));
+      })
+      .catch(() => setDepartures([]));
+  }, []);
 
   const load = useCallback(async () => {
     if (!userId) { setLoading(false); return; }
@@ -169,13 +201,14 @@ const TripsScreen = ({ navigation }) => {
 
   useFocusEffect(useCallback(() => {
     load();
+    loadDepartures();
     // A top-up paid in a checkout the traveler left early is completed here.
     if (userId) {
       verifyPendingChangePayments()
         .then((result) => { if (result?.completed > 0) load(); })
         .catch(() => {});
     }
-  }, [load, userId]));
+  }, [load, loadDepartures, userId]));
 
   const onRefresh = () => { setRefreshing(true); load(); };
 
@@ -236,9 +269,21 @@ const TripsScreen = ({ navigation }) => {
       </View>
 
       {filtered.length === 0 ? (
-        <EmptyState icon={empty.icon} title={empty.title} message={empty.sub}>
-          <Button label="Explore destinations" icon="compass-outline" variant="gold" onPress={() => navigation.navigateDeprecated('Search')} style={styles.explore} />
-        </EmptyState>
+        <>
+          <EmptyState icon={empty.icon} title={empty.title} message={empty.sub}>
+            <Button label="Find a place" icon="compass-outline" variant="gold" onPress={() => navigation.navigateDeprecated('Search')} style={styles.explore} />
+          </EmptyState>
+          {activeTab === 'upcoming' && departures.length > 0 ? (
+            <>
+              <SectionHead title="Leaving soon" />
+              <View style={styles.departures}>
+                {departures.map((trip) => (
+                  <DepartureRow key={String(trip.id)} trip={trip} onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: trip.destinations })} />
+                ))}
+              </View>
+            </>
+          ) : null}
+        </>
       ) : (
         filtered.map((item) => (
           <BookingCard
@@ -278,6 +323,14 @@ const styles = StyleSheet.create({
   segmentText: { fontFamily: TMA.fonts.headingBold, fontSize: 11, color: C.muted },
   segmentTextActive: { color: C.navy },
   explore: { marginTop: 14 },
+  departures: { gap: 10 },
+  departure: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 10, paddingRight: 14, backgroundColor: C.white, borderRadius: TMA.radius.card, borderCurve: 'continuous', ...TMA.shadow.soft },
+  pressed: { opacity: 0.9, transform: [{ scale: 0.99 }] },
+  departureThumb: { width: 52, height: 52, borderRadius: 12, overflow: 'hidden', backgroundColor: C.navy },
+  departureBody: { flex: 1, minWidth: 0, gap: 2 },
+  departureName: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
+  departureDate: { fontSize: 13, lineHeight: 17, color: C.muted },
+  departurePrice: { fontFamily: TMA.fonts.headingHeavy, fontSize: 13, lineHeight: 17, color: C.goldDark },
   card: { marginBottom: 14, padding: 12, borderWidth: 1, borderColor: '#EAEAEA', borderRadius: 19, backgroundColor: C.white, ...TMA.shadow.soft },
   cardMain: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   cardImage: { width: 95, height: 95, borderRadius: 14, backgroundColor: C.paper },

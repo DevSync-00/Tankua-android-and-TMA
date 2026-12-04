@@ -3,6 +3,7 @@ import { View, StyleSheet, Pressable, Image, useWindowDimensions } from 'react-n
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Path } from 'react-native-svg';
+import Constants from 'expo-constants';
 import { Page, TText, TMA } from '../components/tma';
 import { useAuth } from '../contexts/AuthContext';
 import { useFeedback } from '../contexts/FeedbackContext';
@@ -22,102 +23,39 @@ const TelegramIcon = ({ size = 12, color = '#1a85c0' }) => (
 
 // ─── Menu section definition ─────────────────────────────────────────────────
 
+const APP_VERSION = Constants.expoConfig?.version || '';
+
+// Sentence case throughout, grouped by what people come here to do.
 const MENU_SECTIONS = [
   {
     title: 'Account',
     items: [
-      {
-        id: 'account',
-        icon: 'person-outline',
-        label: 'My Account',
-        sublabel: 'Edit your personal details',
-        screen: 'MyAccount',
-      },
-      {
-        id: 'saved',
-        icon: 'heart-outline',
-        label: 'Saved Destinations',
-        sublabel: 'Your bookmarked places',
-        screen: 'SavedDestinations',
-      },
+      { id: 'account', icon: 'person-outline', label: 'Personal details', sublabel: 'Name, phone and emergency contact', screen: 'MyAccount' },
+      { id: 'saved', icon: 'heart-outline', label: 'Saved places', sublabel: 'Places you want to visit', screen: 'SavedDestinations' },
+      { id: 'payment', icon: 'card-outline', label: 'Payment methods', sublabel: 'Cards and mobile money', screen: 'PaymentMethods' },
     ],
   },
   {
     title: 'Travel',
     items: [
-      {
-        id: 'suggest',
-        icon: 'map-outline',
-        label: 'Suggest a Trip',
-        sublabel: 'Recommend a new route',
-        screen: 'SuggestRoute',
-      },
-      {
-        id: 'friends',
-        icon: 'people-outline',
-        label: 'Close Friends',
-        sublabel: 'Travel with your circle',
-        screen: 'CloseFriends',
-      },
-      {
-        id: 'refer',
-        icon: 'share-social-outline',
-        label: 'Refer a Friend',
-        sublabel: 'Invite friends and earn rewards',
-        screen: 'ReferFriend',
-      },
+      { id: 'friends', icon: 'people-outline', label: 'Close friends', sublabel: 'People you travel with', screen: 'CloseFriends' },
+      { id: 'suggest', icon: 'map-outline', label: 'Suggest a trip', sublabel: 'Tell us where to go next', screen: 'SuggestRoute' },
     ],
   },
   {
-    title: 'Perks',
+    title: 'Rewards',
     items: [
-      {
-        id: 'rewards',
-        icon: 'gift-outline',
-        label: 'Rewards',
-        sublabel: 'Your points and benefits',
-        screen: 'Rewards',
-      },
-      {
-        id: 'coupons',
-        icon: 'pricetag-outline',
-        label: 'Coupons',
-        sublabel: 'Discounts and promo codes',
-        screen: 'Coupons',
-      },
-      {
-        id: 'payment',
-        icon: 'card-outline',
-        label: 'Payment Methods',
-        sublabel: 'Manage your payment options',
-        screen: 'PaymentMethods',
-      },
+      { id: 'rewards', icon: 'gift-outline', label: 'Points', sublabel: 'What you have earned', screen: 'Rewards' },
+      { id: 'coupons', icon: 'pricetag-outline', label: 'Coupons', sublabel: 'Discounts and promo codes', screen: 'Coupons' },
+      { id: 'refer', icon: 'share-social-outline', label: 'Invite a friend', sublabel: 'You both earn points', screen: 'ReferFriend' },
     ],
   },
   {
-    title: 'Support',
+    title: 'Settings and help',
     items: [
-      {
-        id: 'notifications',
-        icon: 'notifications-outline',
-        label: 'Notifications',
-        sublabel: 'See your activity',
-        screen: 'Notifications',
-      },
-      {
-        id: 'notificationSettings',
-        icon: 'settings-outline',
-        label: 'Notification Settings',
-        sublabel: 'Manage push preferences',
-        screen: 'NotificationPreferences',
-      },
-      {
-        id: 'help',
-        icon: 'help-circle-outline',
-        label: 'Help Center',
-        sublabel: 'FAQs and support',
-        screen: 'HelpCenter',
-      },
+      { id: 'notifications', icon: 'notifications-outline', label: 'Notifications', sublabel: 'Your recent activity', screen: 'Notifications' },
+      { id: 'notificationSettings', icon: 'options-outline', label: 'Notification settings', sublabel: 'Choose what we send you', screen: 'NotificationPreferences' },
+      { id: 'help', icon: 'help-circle-outline', label: 'Help center', sublabel: 'Questions and support', screen: 'HelpCenter' },
     ],
   },
 ];
@@ -227,7 +165,7 @@ const ProfileScreen = ({ navigation }) => {
         <TText style={styles.signOutText}>Sign out</TText>
       </Pressable>
 
-      <TText style={styles.version}>Tankua · v1.0</TText>
+      <TText style={styles.version}>Tankua {APP_VERSION}</TText>
     </Page>
   );
 };
@@ -262,7 +200,7 @@ const styles = StyleSheet.create({
   rowSub: { fontFamily: TMA.fonts.bodyMedium, fontSize: 11, color: C.muted },
   signOut: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 24, padding: 14, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(239,68,68,0.2)', backgroundColor: 'rgba(239,68,68,0.05)' },
   signOutText: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: '#ef4444' },
-  version: { textAlign: 'center', color: '#aaa', fontSize: 10, marginTop: 28 },
+  version: { textAlign: 'center', color: TMA.colors.navInactive, fontSize: 12, lineHeight: 16, marginTop: 28 },
 });
 
 export default ProfileScreen;

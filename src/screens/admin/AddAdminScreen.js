@@ -88,7 +88,7 @@ const AddAdminScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       {/* Header */}
-      <SubHeader title="Add New Admin" onBack={() => navigation.goBack()} />
+      <SubHeader title="Add an admin" onBack={() => navigation.goBack()} />
 
       <ScrollView
         style={styles.scrollView}

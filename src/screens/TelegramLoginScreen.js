@@ -441,7 +441,7 @@ const TelegramLoginScreen = ({ navigation }) => {
                     activeOpacity={0.85}
                   >
                     <TelegramIcon size={24} color="#FFFFFF" />
-                    <Text style={styles.telegramPrimaryButtonText}>Open Telegram App</Text>
+                    <Text style={styles.telegramPrimaryButtonText}>Open Telegram</Text>
                   </TouchableOpacity>
 
                   <TouchableOpacity
@@ -480,7 +480,7 @@ const TelegramLoginScreen = ({ navigation }) => {
                   <Ionicons name="warning-outline" size={48} color={COLORS.error} />
                   <Text style={styles.errorText}>{fatalError}</Text>
                   <TouchableOpacity style={styles.retryButton} onPress={handleRetry}>
-                    <Text style={styles.retryButtonText}>Try Again</Text>
+                    <Text style={styles.retryButtonText}>Try again</Text>
                   </TouchableOpacity>
                 </View>
               ) : authRequest ? (

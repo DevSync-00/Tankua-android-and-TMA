@@ -117,12 +117,12 @@ const ReviewCard = ({
         </View>
       )}
 
-      {/* Provider Response */}
+      {/* Reply from the provider */}
       {showProviderResponse && provider_response && (
         <View style={styles.responseContainer}>
           <View style={styles.responseHeader}>
             <Ionicons name="business" size={16} color={COLORS.primary} />
-            <Text style={styles.responseLabel}>Provider Response</Text>
+            <Text style={styles.responseLabel}>Reply from the provider</Text>
             <Text style={styles.responseDate}>
               {formatDate(provider_response_at)}
             </Text>

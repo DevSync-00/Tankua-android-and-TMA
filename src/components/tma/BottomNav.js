@@ -67,7 +67,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.8)',
-    backgroundColor: Platform.OS === 'ios' ? 'rgba(255,255,255,0.88)' : 'rgba(255,255,255,0.97)',
+    backgroundColor: Platform.OS === 'ios' ? 'rgba(255,255,255,0.88)' : C.white,
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, borderRadius: 18 },
   tabActive: { backgroundColor: 'rgba(255,184,0,0.12)' },

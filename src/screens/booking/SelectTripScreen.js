@@ -401,7 +401,7 @@ const SelectTripScreen = ({ navigation }) => {
     <FlowPage
       routeName="SelectTrip"
       onBack={() => navigation.goBack()}
-      title="Select Trip"
+      title="Choose a departure"
       subtitle={`Available trips to ${destinationName}`}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { if (!submittingInterest.current) loadTrips({ refresh: true }); }} />}
       footer={bookableTrips.length > 0 ? (

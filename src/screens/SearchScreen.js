@@ -1,66 +1,52 @@
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import {
-  FlatList, Image, RefreshControl, StatusBar, StyleSheet,
-  Text, TextInput, TouchableOpacity, View, Platform, ScrollView
-} from 'react-native';
-import { createTmaStyles } from '../components/tma';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { FlatList, ImageBackground, Pressable, RefreshControl, StatusBar, StyleSheet, TextInput, View, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme';
-import { getPlaceholderImage } from '../services/database';
-import {
-  getDestinationsSWR,
-  subscribeDestinationUpdates,
-  getInstantCachedDestinations
-} from '../services/destinationCache';
+import { TText, Chips, EmptyState, PlaceFallback, Button, TMA } from '../components/tma';
+import { PLACEHOLDER_URLS } from '../services/database';
+import { getDestinationsSWR, subscribeDestinationUpdates, getInstantCachedDestinations } from '../services/destinationCache';
 import { SkeletonCard } from '../components/SkeletonLoader';
-import { ALL_DESTINATION_CATEGORIES } from '../constants/destinationCategories';
+import { categoriesFromDestinations, placeLine, hasOwnPhoto, photoFirst } from '../utils/destinationDisplay';
 
-const SUGGESTIONS = ['Lalibela', 'Gondar', 'Nature', 'Adventure'];
+const C = TMA.colors;
+const PAD = TMA.layout.pagePadding;
 
-const ResultCard = React.memo(({ destination, onPress }) => {
-  const image = destination.images[0]
-    || getPlaceholderImage(destination.id, destination.name, destination.category);
-
+const ResultRow = React.memo(({ destination, onPress }) => {
+  const photo = hasOwnPhoto(destination, PLACEHOLDER_URLS);
+  const place = placeLine(destination);
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.86}>
-      <View style={styles.imageWrap}>
-        <Image source={{ uri: image }} style={styles.image} resizeMode="cover" />
-        <View style={styles.categoryBadge}>
-          <Text style={styles.categoryBadgeText}>{destination.category}</Text>
+    <Pressable
+      style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={[destination.name, place].filter(Boolean).join(', ')}
+    >
+      <ImageBackground source={photo ? { uri: destination.images[0] } : undefined} style={styles.thumb}>
+        {photo ? null : <PlaceFallback category={destination.category} iconSize={18} style={styles.thumbFallback} />}
+      </ImageBackground>
+      <View style={styles.rowBody}>
+        <TText style={styles.rowTitle} numberOfLines={2}>{destination.name}</TText>
+        {place ? <TText style={styles.rowPlace} numberOfLines={1}>{place}</TText> : null}
+        <View style={styles.rowMeta}>
+          {destination.category && destination.category !== 'other' ? (
+            <TText style={styles.rowCategory} numberOfLines={1}>{destination.category}</TText>
+          ) : null}
+          {destination.price > 0 ? (
+            <TText style={styles.rowPrice} numberOfLines={1}>From ETB {Number(destination.price).toLocaleString()}</TText>
+          ) : null}
         </View>
       </View>
-      <View style={styles.cardBody}>
-        <Text style={styles.cardTitle} numberOfLines={2}>{destination.name}</Text>
-        <View style={styles.inline}>
-          <Ionicons name="location-outline" size={13} color={COLORS.gray} />
-          <Text style={styles.location} numberOfLines={1}>
-            {destination.city || destination.region || 'Ethiopia'}
-          </Text>
-        </View>
-        <View style={styles.cardFooter}>
-          <View style={styles.inline}>
-            <Ionicons name="star" size={13} color={COLORS.warning} />
-            <Text style={styles.rating}>{destination.rating || 'New'}</Text>
-          </View>
-          {destination.price > 0 && (
-            <Text style={styles.price}>From ETB {destination.price.toLocaleString()}</Text>
-          )}
-        </View>
-      </View>
-      <View style={styles.chevron}>
-        <Ionicons name="chevron-forward" size={17} color={COLORS.gray} />
-      </View>
-    </TouchableOpacity>
+      <Ionicons name="chevron-forward" size={18} color={C.navInactive} />
+    </Pressable>
   );
 });
 
 export default function SearchScreen({ navigation }) {
-  // Synchronous state seeding from cache for instant first paint
+  const insets = useSafeAreaInsets();
   const initialCache = getInstantCachedDestinations();
   const [destinations, setDestinations] = useState(initialCache);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All');
+  const [category, setCategory] = useState('all');
   const [loading, setLoading] = useState(initialCache.length === 0);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -78,185 +64,112 @@ export default function SearchScreen({ navigation }) {
 
   useEffect(() => {
     loadData();
-    // Subscribe to silent background SWR updates
-    const unsubscribe = subscribeDestinationUpdates((freshData) => {
-      setDestinations(freshData);
-    });
-    return unsubscribe;
+    return subscribeDestinationUpdates(setDestinations);
   }, [loadData]);
 
-  const cleanQuery = query.trim().toLowerCase();
-  const queryTokens = useMemo(() => (cleanQuery ? cleanQuery.split(/\s+/) : []), [cleanQuery]);
+  const categoryChips = useMemo(() => categoriesFromDestinations(destinations, 10), [destinations]);
+  const queryTokens = useMemo(() => {
+    const clean = query.trim().toLowerCase();
+    return clean ? clean.split(/\s+/) : [];
+  }, [query]);
 
-  const filtered = useMemo(() => {
-    return destinations.filter((dest) => {
-      const categoryMatches = category === 'All'
-        || String(dest.category || '').toLowerCase() === category.toLowerCase();
-      if (!categoryMatches) return false;
+  const results = useMemo(() => {
+    const matches = destinations.filter((dest) => {
+      if (category !== 'all' && String(dest.category || '').toLowerCase() !== category) return false;
       if (queryTokens.length === 0) return true;
-
       const searchable = dest._searchTokens || `${dest.name} ${dest.city} ${dest.region} ${dest.category}`.toLowerCase();
       return queryTokens.every((token) => searchable.includes(token));
     });
+    return photoFirst(matches, PLACEHOLDER_URLS);
   }, [destinations, category, queryTokens]);
 
-  const reset = () => {
-    setQuery('');
-    setCategory('All');
-  };
-
-  const filteredMode = Boolean(cleanQuery) || category !== 'All';
+  const filtering = queryTokens.length > 0 || category !== 'all';
+  const reset = () => { setQuery(''); setCategory('all'); };
 
   const renderItem = useCallback(({ item }) => (
-    <ResultCard
-      destination={item}
-      onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: item })}
-    />
+    <ResultRow destination={item} onPress={() => navigation.navigateDeprecated('DestinationDetail', { destination: item })} />
   ), [navigation]);
 
   return (
-    <SafeAreaView style={styles.screen} edges={['top']}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
+    <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
       <FlatList
-        data={loading ? [] : filtered}
-        keyExtractor={(item) => item.id.toString()}
+        data={loading ? [] : results}
+        keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
         initialNumToRender={8}
         maxToRenderPerBatch={10}
         windowSize={5}
         removeClippedSubviews={Platform.OS === 'android'}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: TMA.layout.pageBottom + insets.bottom }]}
         keyboardShouldPersistTaps="handled"
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={() => { setRefreshing(true); loadData(true); }}
-            tintColor={COLORS.primary}
-          />
-        }
-        ListHeaderComponent={
-          <View style={styles.headerWrap}>
-            <View style={styles.hero}>
-              <Text style={styles.eyebrow}>DISCOVER ETHIOPIA</Text>
-              <Text style={styles.title}>Find a place you'll <Text style={styles.titleAccent}>love.</Text></Text>
-            </View>
-
+        keyboardDismissMode="on-drag"
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); loadData(true); }} tintColor={C.gold} />}
+        ListHeaderComponent={(
+          <View>
+            <TText style={styles.title} accessibilityRole="header">Search</TText>
             <View style={styles.searchBar}>
-              <Ionicons name="search" size={19} color={COLORS.gray} />
+              <Ionicons name="search" size={18} color={C.muted} />
               <TextInput
                 value={query}
                 onChangeText={setQuery}
                 style={styles.searchInput}
-                placeholder="Search places or cities"
-                placeholderTextColor={COLORS.grayLight}
+                placeholder="Places, cities or regions"
+                placeholderTextColor={C.navInactive}
                 returnKeyType="search"
                 autoCorrect={false}
+                maxFontSizeMultiplier={1.25}
+                accessibilityLabel="Search places, cities or regions"
               />
-              {query.length > 0 && (
-                <TouchableOpacity onPress={() => setQuery('')} accessibilityLabel="Clear search">
-                  <Ionicons name="close" size={18} color={COLORS.gray} />
-                </TouchableOpacity>
-              )}
+              {query.length > 0 ? (
+                <Pressable onPress={() => setQuery('')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Clear search">
+                  <Ionicons name="close-circle" size={18} color={C.navInactive} />
+                </Pressable>
+              ) : null}
             </View>
-
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-              {ALL_DESTINATION_CATEGORIES.map((item) => {
-                const selected = item === category;
-                return (
-                  <TouchableOpacity
-                    key={item}
-                    style={[styles.chip, selected && styles.chipSelected]}
-                    onPress={() => setCategory(item)}
-                  >
-                    <Text style={[styles.chipText, selected && styles.chipTextSelected]}>{item}</Text>
-                  </TouchableOpacity>
-                );
-              })}
-            </ScrollView>
-
-            {!cleanQuery && (
-              <View style={styles.suggestions}>
-                <Text style={styles.tryText}>Try</Text>
-                {SUGGESTIONS.map((item) => (
-                  <TouchableOpacity key={item} style={styles.suggestion} onPress={() => setQuery(item)}>
-                    <Text style={styles.suggestionText}>{item}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            )}
-
-            <View style={styles.resultHeader}>
-              <Text style={styles.resultTitle}>
-                {filteredMode ? `${filtered.length} match${filtered.length === 1 ? '' : 'es'}` : 'Places for you'}
-              </Text>
-              <Text style={styles.resultSubtitle}>{filteredMode ? 'Filtered results' : 'Handpicked by Tankua'}</Text>
-            </View>
+            {categoryChips.length > 2 ? (
+              <Chips items={categoryChips} value={category} onChange={setCategory} style={styles.bleed} contentContainerStyle={styles.bleedContent} />
+            ) : null}
+            <TText style={styles.count}>
+              {loading ? ' ' : filtering ? `${results.length} ${results.length === 1 ? 'place' : 'places'}` : `All places · ${results.length}`}
+            </TText>
           </View>
-        }
-        ListEmptyComponent={
-          loading ? (
-            <View>
-              {[0, 1, 2, 3].map((item) => (
-                <View key={item} style={styles.skeleton}>
-                  <SkeletonCard width="100%" height={108} />
-                </View>
-              ))}
-            </View>
-          ) : (
-            <View style={styles.empty}>
-              <Ionicons name="compass-outline" size={54} color={COLORS.primary} />
-              <Text style={styles.emptyTitle}>No journeys found</Text>
-              <Text style={styles.emptyText}>Try another place, city, or experience.</Text>
-              <TouchableOpacity style={styles.showAllButton} onPress={reset}>
-                <Text style={styles.showAllText}>Show all places</Text>
-              </TouchableOpacity>
-            </View>
-          )
-        }
+        )}
+        ItemSeparatorComponent={() => <View style={styles.separator} />}
+        ListEmptyComponent={loading ? (
+          <View style={styles.skeletons}>
+            {[0, 1, 2, 3].map((item) => <SkeletonCard key={item} width="100%" height={92} />)}
+          </View>
+        ) : (
+          <EmptyState icon="compass-outline" title="No places match" message="Try a different word or category.">
+            <Button label="Show all places" variant="secondary" onPress={reset} style={styles.resetButton} />
+          </EmptyState>
+        )}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
-const styles = createTmaStyles({
-  screen: { flex: 1, backgroundColor: COLORS.white },
-  content: { backgroundColor: COLORS.backgroundSecondary, paddingBottom: 110 },
-  headerWrap: { backgroundColor: COLORS.backgroundSecondary },
-  hero: { backgroundColor: COLORS.white, paddingHorizontal: SPACING.lg, paddingTop: SPACING.lg, paddingBottom: SPACING.md },
-  eyebrow: { color: COLORS.primary, fontSize: 11, fontWeight: FONTS.weights.black, letterSpacing: 1.4, marginBottom: 6 },
-  title: { color: COLORS.secondary, fontSize: 30, lineHeight: 37, fontWeight: FONTS.weights.black, letterSpacing: -0.7 },
-  titleAccent: { color: COLORS.primary, fontStyle: 'italic' },
-  searchBar: { marginHorizontal: SPACING.md, marginTop: SPACING.md, flexDirection: 'row', alignItems: 'center', gap: SPACING.sm, backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.borderLight, borderRadius: BORDER_RADIUS.lg, paddingHorizontal: SPACING.md, height: 52, ...SHADOWS.small },
-  searchInput: { flex: 1, color: COLORS.secondary, fontSize: FONTS.sizes.md, paddingVertical: 0 },
-  chips: { paddingHorizontal: SPACING.md, paddingVertical: 14, gap: 8 },
-  chip: { paddingHorizontal: 16, paddingVertical: 9, backgroundColor: COLORS.white, borderWidth: 1, borderColor: COLORS.border, borderRadius: BORDER_RADIUS.full },
-  chipSelected: { backgroundColor: COLORS.secondary, borderColor: COLORS.secondary },
-  chipText: { color: COLORS.secondary, fontSize: FONTS.sizes.sm, fontWeight: FONTS.weights.semibold },
-  chipTextSelected: { color: COLORS.white, fontWeight: FONTS.weights.bold },
-  suggestions: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', paddingHorizontal: SPACING.md, gap: 7, marginBottom: SPACING.sm },
-  tryText: { color: COLORS.gray, fontSize: FONTS.sizes.sm, marginRight: 2 },
-  suggestion: { backgroundColor: `${COLORS.primary}14`, borderRadius: BORDER_RADIUS.full, paddingHorizontal: 11, paddingVertical: 6 },
-  suggestionText: { color: COLORS.primary, fontSize: FONTS.sizes.xs, fontWeight: FONTS.weights.bold },
-  resultHeader: { paddingHorizontal: SPACING.md, paddingTop: SPACING.md, paddingBottom: SPACING.sm },
-  resultTitle: { color: COLORS.secondary, fontSize: FONTS.sizes.xl, fontWeight: FONTS.weights.black },
-  resultSubtitle: { color: COLORS.gray, fontSize: FONTS.sizes.sm, marginTop: 2 },
-  card: { minHeight: 108, flexDirection: 'row', alignItems: 'center', marginHorizontal: SPACING.md, marginBottom: SPACING.sm, backgroundColor: COLORS.white, borderRadius: BORDER_RADIUS.lg, borderWidth: 1, borderColor: COLORS.borderLight, overflow: 'hidden', ...SHADOWS.small },
-  imageWrap: { width: 112, height: 108 },
-  image: { width: '100%', height: '100%' },
-  categoryBadge: { position: 'absolute', left: 7, bottom: 7, backgroundColor: 'rgba(5,15,28,.75)', borderRadius: BORDER_RADIUS.full, paddingHorizontal: 7, paddingVertical: 3 },
-  categoryBadgeText: { color: COLORS.white, fontSize: 9, fontWeight: FONTS.weights.bold, textTransform: 'capitalize' },
-  cardBody: { flex: 1, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm },
-  cardTitle: { color: COLORS.secondary, fontSize: FONTS.sizes.md, lineHeight: 20, fontWeight: FONTS.weights.bold, marginBottom: 5 },
-  inline: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  location: { flexShrink: 1, color: COLORS.gray, fontSize: FONTS.sizes.xs },
-  cardFooter: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
-  rating: { color: COLORS.secondary, fontSize: FONTS.sizes.xs, fontWeight: FONTS.weights.bold },
-  price: { color: COLORS.primary, fontSize: 11, fontWeight: FONTS.weights.black },
-  chevron: { paddingRight: SPACING.sm },
-  skeleton: { marginHorizontal: SPACING.md, marginBottom: SPACING.sm },
-  empty: { alignItems: 'center', paddingHorizontal: SPACING.xl, paddingVertical: 50 },
-  emptyTitle: { color: COLORS.secondary, fontSize: FONTS.sizes.xl, fontWeight: FONTS.weights.black, marginTop: SPACING.md },
-  emptyText: { color: COLORS.gray, fontSize: FONTS.sizes.md, textAlign: 'center', marginTop: 5 },
-  showAllButton: { marginTop: SPACING.lg, backgroundColor: COLORS.secondary, borderRadius: BORDER_RADIUS.lg, paddingHorizontal: SPACING.xl, paddingVertical: SPACING.md },
-  showAllText: { color: COLORS.white, fontWeight: FONTS.weights.bold },
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: C.paper },
+  content: { paddingHorizontal: PAD, paddingTop: 8 },
+  title: { fontFamily: TMA.fonts.headingHeavy, fontSize: 32, lineHeight: 38, letterSpacing: -0.6, color: C.navy, marginBottom: 14 },
+  searchBar: { height: 50, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, marginBottom: 14, borderRadius: 16, borderCurve: 'continuous', backgroundColor: C.white, ...TMA.shadow.soft },
+  searchInput: { flex: 1, fontFamily: TMA.fonts.body, fontSize: 15, color: C.navy, paddingVertical: 0 },
+  bleed: { marginHorizontal: -PAD },
+  bleedContent: { paddingHorizontal: PAD },
+  count: { fontFamily: TMA.fonts.bodySemi, fontSize: 13, lineHeight: 18, color: C.muted, marginTop: 20, marginBottom: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10, paddingRight: 14, backgroundColor: C.white, borderRadius: TMA.radius.card, borderCurve: 'continuous', ...TMA.shadow.soft },
+  pressed: { opacity: 0.9, transform: [{ scale: 0.99 }] },
+  thumb: { width: 72, height: 72, borderRadius: 12, overflow: 'hidden', backgroundColor: C.navy },
+  thumbFallback: { borderRadius: 12 },
+  rowBody: { flex: 1, minWidth: 0, gap: 3 },
+  rowTitle: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
+  rowPlace: { fontFamily: TMA.fonts.body, fontSize: 13, lineHeight: 17, color: C.muted },
+  rowMeta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2 },
+  rowCategory: { fontFamily: TMA.fonts.bodySemi, fontSize: 11, lineHeight: 14, color: C.goldDark, textTransform: 'capitalize' },
+  rowPrice: { fontFamily: TMA.fonts.headingBold, fontSize: 11, lineHeight: 14, color: C.navy },
+  separator: { height: 10 },
+  skeletons: { gap: 10 },
+  resetButton: { marginTop: 14, width: undefined, paddingHorizontal: 20 },
 });

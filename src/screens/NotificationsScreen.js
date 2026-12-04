@@ -157,7 +157,7 @@ const NotificationsScreen = ({ navigation }) => {
             <View style={styles.emptyIconContainer}>
               <Ionicons name="notifications-off-outline" size={48} color={COLORS.grayLight} />
             </View>
-            <Text style={styles.emptyTitle}>No Notifications</Text>
+            <Text style={styles.emptyTitle}>No notifications yet</Text>
             <Text style={styles.emptySubtitle}>
               You're all caught up! We'll notify you when there are updates to your bookings or account.
             </Text>
