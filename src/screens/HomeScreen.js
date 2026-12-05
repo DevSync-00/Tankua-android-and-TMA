@@ -205,7 +205,7 @@ const HomeScreen = ({ navigation }) => {
         </Pressable>
       )}
     >
-      <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
+      <StatusBar barStyle="dark-content" />
 
       <Pressable style={({ pressed }) => [styles.searchBar, pressed && styles.pressed]} onPress={() => navigation.navigateDeprecated('Search')} accessibilityRole="search" accessibilityLabel="Search places and cities">
         <Ionicons name="search" size={18} color={C.muted} />

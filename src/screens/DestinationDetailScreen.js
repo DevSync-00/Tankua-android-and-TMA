@@ -276,7 +276,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} translucent backgroundColor="transparent" /> : null}
+      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} /> : null}
 
       {/* Floating Animated Header */}
       <View style={[styles.floatingHeader, { paddingTop: insets.top }]}>

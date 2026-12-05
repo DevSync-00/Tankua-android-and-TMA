@@ -159,7 +159,7 @@ export default function PassportScreen({ navigation }) {
 
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="dark-content" backgroundColor={PAPER.page} />
+      <StatusBar barStyle="dark-content" />
       {header}
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: PAD, paddingBottom: insets.bottom + 40 }}
