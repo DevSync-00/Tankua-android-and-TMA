@@ -59,7 +59,7 @@
 2. `/next` claims a place. The bot replies with the name, city, region, and why it's a priority, plus a Wikimedia Commons search link for the name.
 3. The intern sends 1 to 5 files for the current place:
    - The bot rejects a photo sent in photo mode: "Send it as a file so it keeps full quality."
-   - It accepts JPEG only, at least 1600px wide, and at most 2 MB. It reads the width from the JPEG header.
+   - It accepts JPEG only, at least 1200px wide, and at most 2 MB. It reads the width from the JPEG header.
    - Every accepted file is stored in `photo-submissions` and acknowledged ("2 of 5 saved").
 4. `/done`: the bot asks for the source, using the sheet's five choices as buttons. Unless the source is Taken by Tankua, it then asks for the link or photographer. For Operator, it asks what the written permission is and where it's kept. The claim becomes `submitted`.
 5. `/skip <reason>` marks the place `no_photo`, so it isn't handed out again. The admin is told.
@@ -94,7 +94,7 @@
 ## Calls I made (not discussed)
 
 - Two open claims per intern, released after 3 days of no files.
-- 1 to 5 photos per place, JPEG only, at least 1600px wide, at most 2 MB. The guide asks for 2400px. 1600 is the floor that gets rejected.
+- One photo per place (changed from 1 to 5), JPEG only, at least 1200px wide (Gemini outputs 1200px), at most 2 MB.
 - Interns join by sending `/start` and waiting for an admin's Allow. No invite codes.
 - New photos go in front of the existing images, and the existing ones are kept.
 - The Wikimedia search link helps interns get started. It isn't an endorsement of any one source.

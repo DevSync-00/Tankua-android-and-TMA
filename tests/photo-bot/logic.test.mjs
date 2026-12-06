@@ -43,9 +43,10 @@ test('documentProblem rejects other types and files over 2 MB', () => {
   assert.equal(documentProblem({ mime_type: 'image/jpeg', file_size: 2 * 1024 * 1024 + 1 }), 'too-big');
 });
 
-test('sizeProblem needs a readable JPEG at least 1600 px wide', () => {
-  assert.equal(sizeProblem({ width: 1600, height: 900 }), null);
-  assert.equal(sizeProblem({ width: 1280, height: 853 }), 'too-small');
+test('sizeProblem needs a readable JPEG at least 1200 px wide', () => {
+  assert.equal(sizeProblem({ width: 1200, height: 896 }), null);
+  assert.equal(sizeProblem({ width: 2400, height: 1600 }), null);
+  assert.equal(sizeProblem({ width: 1199, height: 800 }), 'too-small');
   assert.equal(sizeProblem(null), 'unreadable');
 });
 

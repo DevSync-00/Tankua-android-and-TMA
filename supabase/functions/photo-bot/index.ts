@@ -82,7 +82,7 @@ function showTask(chat: number, claim: any) {
     esc([d?.city, d?.region].filter(Boolean).join(', ')),
     fix,
     'Find a clear photo of this place and improve it with Gemini or ChatGPT. Check that nothing about the place changed.',
-    'Then send it here as a <b>file</b>: tap the paperclip, choose File, pick the JPG. One photo, at least 1600 px wide, under 2 MB.',
+    'Then send it here as a <b>file</b>: tap the paperclip, choose File, pick the JPG. One photo, at least 1200 px wide, under 2 MB.',
     `Start here: <a href="${esc(commonsSearchUrl(d?.name ?? ''))}">Wikimedia Commons search</a>`,
   ].join('\n'), {
     reply_markup: { inline_keyboard: [
@@ -134,7 +134,7 @@ async function receiveFile(id: number, chat: number, doc: any) {
   const size = jpegSize(bytes);
   const bad = sizeProblem(size);
   if (bad === 'unreadable') return say(chat, 'I could not read that as a JPG. Export it again and resend.');
-  if (bad === 'too-small') return say(chat, `That one is ${size!.width} px wide. We need at least 1600 px. Find a larger original, or ask the AI tool for its largest size.`);
+  if (bad === 'too-small') return say(chat, `That one is ${size!.width} px wide. We need at least 1200 px. Find a larger photo.`);
 
   const path = `${claim.id}/${doc.file_unique_id}.jpg`;
   const upload = await db.storage.from(PRIVATE_BUCKET).upload(path, bytes, { contentType: 'image/jpeg', upsert: true });

@@ -2,7 +2,7 @@
 // and Node (the tests) load the same file.
 
 export const MAX_FILES = 1;
-export const MIN_WIDTH = 1600;
+export const MIN_WIDTH = 1200;
 export const MAX_BYTES = 2 * 1024 * 1024;
 
 // The same five choices as the tracking sheet's Source column.
