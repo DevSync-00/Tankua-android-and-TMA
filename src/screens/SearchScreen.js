@@ -92,7 +92,7 @@ export default function SearchScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
+      <StatusBar barStyle="dark-content" />
       <FlatList
         data={loading ? [] : results}
         keyExtractor={(item) => String(item.id)}
@@ -152,7 +152,7 @@ export default function SearchScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: C.paper },
-  content: { paddingHorizontal: PAD, paddingTop: 8 },
+  content: { paddingHorizontal: PAD, paddingTop: 10 },
   title: { fontFamily: TMA.fonts.headingHeavy, fontSize: 32, lineHeight: 38, letterSpacing: -0.6, color: C.navy, marginBottom: 14 },
   searchBar: { height: 50, flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 16, marginBottom: 14, borderRadius: 16, borderCurve: 'continuous', backgroundColor: C.white, ...TMA.shadow.soft },
   searchInput: { flex: 1, fontFamily: TMA.fonts.body, fontSize: 15, color: C.navy, paddingVertical: 0 },

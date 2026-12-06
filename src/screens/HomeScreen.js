@@ -19,6 +19,8 @@ import WeekendPlannerLink from '../components/WeekendPlannerLink';
 import SeasonalCard from '../components/SeasonalCard';
 import NextTripCard from '../components/NextTripCard';
 import GuideCard from '../components/GuideCard';
+import PassportNudge from '../components/PassportNudge';
+import { getRecentIds } from '../services/recentlyViewed';
 import { nextTrip } from '../utils/bookingStatus';
 import { getCachedGuides, fetchGuides } from '../services/guides';
 import { deduplicateDestinations } from '../utils/destinationUtils';
@@ -67,6 +69,7 @@ const HomeScreen = ({ navigation }) => {
   const [departures, setDepartures] = useState([]);
   const [upcoming, setUpcoming] = useState(null);
   const [guides, setGuides] = useState([]);
+  const [recentIds, setRecentIds] = useState([]);
   // 'unknown' until checked; 'ask' shows the opt-in row; 'granted' with a position shows Near you.
   const [locationState, setLocationState] = useState({ status: 'unknown', here: null });
 
@@ -147,7 +150,10 @@ const HomeScreen = ({ navigation }) => {
   }, [loadDestinations, loadDepartures, loadGuides, checkLocation]);
 
   // A booking made or paid elsewhere should show as soon as Home is back in view.
-  useFocusEffect(useCallback(() => { loadNextTrip(); }, [loadNextTrip]));
+  useFocusEffect(useCallback(() => {
+    loadNextTrip();
+    getRecentIds().then(setRecentIds);
+  }, [loadNextTrip]));
 
   const onRefresh = async () => {
     setRefreshing(true);
@@ -170,6 +176,10 @@ const HomeScreen = ({ navigation }) => {
     [destinations, locationState.here],
   );
   const moment = seasonalMoment();
+  const recent = useMemo(() => {
+    const byId = new Map(destinations.map((d) => [d.id, d]));
+    return recentIds.map((id) => byId.get(id)).filter(Boolean);
+  }, [destinations, recentIds]);
   const upcomingPlace = upcoming ? destinations.find((d) => d.id === upcoming.destination_id) : null;
 
   const heroWidth = Math.min(340, width - PAD * 2 - 44);
@@ -195,7 +205,7 @@ const HomeScreen = ({ navigation }) => {
         </Pressable>
       )}
     >
-      <StatusBar barStyle="dark-content" backgroundColor={C.paper} />
+      <StatusBar barStyle="dark-content" />
 
       <Pressable style={({ pressed }) => [styles.searchBar, pressed && styles.pressed]} onPress={() => navigation.navigateDeprecated('Search')} accessibilityRole="search" accessibilityLabel="Search places and cities">
         <Ionicons name="search" size={18} color={C.muted} />
@@ -268,6 +278,23 @@ const HomeScreen = ({ navigation }) => {
         </>
       ) : null}
 
+      {browsing && recent.length > 0 ? (
+        <>
+          <SectionHead title="Recently viewed" />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bleed} contentContainerStyle={[styles.bleedContent, styles.nearRow]}>
+            {recent.map((item) => (
+              <DestinationCard
+                key={'recent-' + item.id}
+                style={{ width: nearWidth }}
+                destination={item}
+                hasPhoto={hasOwnPhoto(item, PLACEHOLDER_URLS)}
+                onPress={() => openPlace(item)}
+              />
+            ))}
+          </ScrollView>
+        </>
+      ) : null}
+
       {browsing && locationState.status === 'ask' ? (
         <Pressable onPress={askForLocation} style={({ pressed }) => [styles.locationRow, pressed && styles.pressed]} accessibilityRole="button" accessibilityHint="Asks for permission to use your location">
           <Ionicons name="navigate-outline" size={18} color={C.goldDark} />
@@ -292,6 +319,8 @@ const HomeScreen = ({ navigation }) => {
           </ScrollView>
         </>
       ) : null}
+
+      {browsing && userId ? <PassportNudge style={styles.passport} onPress={() => navigation.navigate('Passport')} /> : null}
 
       <SectionHead
         title={browsing ? 'Popular destinations' : categoryLabel(selectedCategory)}
@@ -345,6 +374,7 @@ const styles = StyleSheet.create({
   nearRow: { gap: 12, paddingBottom: 6 },
   guideRow: { gap: 12, paddingBottom: 6 },
   nextTrip: { marginBottom: 14 },
+  passport: { marginTop: 20 },
   locationRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 16, borderCurve: 'continuous', backgroundColor: C.white, ...TMA.shadow.soft },
   locationText: { flex: 1, fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },

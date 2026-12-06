@@ -38,6 +38,7 @@ import { isFavorited, toggleFavorite } from '../services/favorites';
 import { getTrips, getUserBookings, PLACEHOLDER_URLS } from '../services/database';
 import { PlaceFallback } from '../components/tma';
 import { reviewableBooking } from '../utils/reviewableBooking';
+import { recordView } from '../services/recentlyViewed';
 import { startingPrice, formatStartingPrice } from '../utils/startingPrice';
 import FormattedText from '../components/FormattedText';
 import { parseRichText, richTextToPlain } from '../utils/richText';
@@ -75,6 +76,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   useEffect(() => {
     if (destination?.id) isFavorited(destination.id).then(setIsSaved).catch(console.error);
+    recordView(destination?.id);
   }, [destination?.id]);
 
   const scrollY = useSharedValue(0);
@@ -274,7 +276,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   return (
     <View style={styles.container}>
-      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} translucent backgroundColor="transparent" /> : null}
+      {isFocused ? <StatusBar barStyle={hasPhotos ? "light-content" : "dark-content"} /> : null}
 
       {/* Floating Animated Header */}
       <View style={[styles.floatingHeader, { paddingTop: insets.top }]}>

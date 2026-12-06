@@ -6,14 +6,14 @@ import TText from './Text';
 
 const C = TMA.colors;
 
-// Mini App `.flow-head` for sub-pages: bordered back button and a bold title.
+// Sub-page header, matching the booking-flow header: round back button, bold title.
 // Place it inside the screen's SafeAreaView (top inset is handled there).
 export default function SubHeader({ title, onBack, right }) {
   return (
     <View style={styles.head}>
       {onBack ? (
-        <Pressable onPress={onBack} style={styles.back} accessibilityRole="button" accessibilityLabel="Go back" hitSlop={8}>
-          <Ionicons name="arrow-back" size={18} color={C.navy} />
+        <Pressable onPress={onBack} style={({ pressed }) => [styles.back, pressed && styles.pressed]} accessibilityRole="button" accessibilityLabel="Go back" hitSlop={8}>
+          <Ionicons name="chevron-back" size={20} color={C.navy} />
         </Pressable>
       ) : null}
       <TText style={styles.title} numberOfLines={1}>{title}</TText>
@@ -23,8 +23,9 @@ export default function SubHeader({ title, onBack, right }) {
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingVertical: 12, backgroundColor: C.paper, borderBottomWidth: 1, borderBottomColor: C.line },
-  back: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: C.line, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center' },
-  title: { flex: 1, fontFamily: TMA.fonts.headingHeavy, fontSize: 17, color: C.navy },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 18, paddingTop: 10, paddingBottom: 12, backgroundColor: C.paper },
+  back: { width: 40, height: 40, borderRadius: 20, backgroundColor: C.white, alignItems: 'center', justifyContent: 'center', ...TMA.shadow.soft },
+  pressed: { opacity: 0.8, transform: [{ scale: 0.96 }] },
+  title: { flex: 1, fontFamily: TMA.fonts.headingHeavy, fontSize: 18, lineHeight: 23, color: C.navy },
   right: { marginLeft: 'auto' },
 });

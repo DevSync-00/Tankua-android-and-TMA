@@ -66,7 +66,7 @@ export const FONTS = {
   medium: TMA.fonts.bodyMedium,
   bold: TMA.fonts.headingBold,
   sizes: {
-    xs: 11,
+    xs: 12,
     sm: 13,
     md: 15,
     lg: 17,

@@ -39,7 +39,9 @@ const PaymentScreen = ({ navigation, route }) => {
   const bookingRequest = useRef(null);
 
   const canPay = !initializing && isBookingValid(booking);
-  const canReserve = !initializing && !booking && trip?.status === 'upcoming';
+  const estimate = booking ? null : calculateTotalPrice();
+  const unpriced = !initializing && !booking && !estimate;
+  const canReserve = !initializing && !booking && !unpriced && trip?.status === 'upcoming';
   const deadline = booking?.payment_deadline;
   const bookingExpired = booking?.payment_status === 'pending' && Date.parse(deadline) <= Date.now();
   const awaitingActivation = booking?.payment_status === 'pending'
@@ -51,7 +53,7 @@ const PaymentScreen = ({ navigation, route }) => {
     basePrice: booking.base_price ?? Number(booking.total_price) - Number(booking.service_fee),
     serviceFee: booking.service_fee ?? 0,
     total: booking.total_price,
-  } : calculateTotalPrice();
+  } : (estimate || { basePrice: 0, serviceFee: 0, total: 0 });
   const totalPrice = price.total;
   const currency = getTripCurrency(booking?.currency ?? currentBooking.trip?.currency);
 
@@ -303,7 +305,14 @@ const PaymentScreen = ({ navigation, route }) => {
           </View>
         ) : null}
 
-        {!initializing && !canPay && !canReserve && !awaitingActivation && !bookingExpired ? (
+        {unpriced ? (
+          <View style={styles.notice}>
+            <TText style={styles.noticeTitle}>This departure has no price yet</TText>
+            <TText style={styles.small}>The operator hasn't set a price, so it can't be booked. Go back and choose another departure.</TText>
+          </View>
+        ) : null}
+
+        {!initializing && !unpriced && !canPay && !canReserve && !awaitingActivation && !bookingExpired ? (
           <View style={styles.notice}>
             <TText style={styles.noticeTitle}>{booking?.payment_status === 'paid' ? 'Payment complete' : 'Booking unavailable'}</TText>
           </View>
@@ -330,7 +339,7 @@ const PaymentScreen = ({ navigation, route }) => {
           <View style={styles.review}>
             {destinationName ? (
               <View style={styles.reviewHead}>
-                <TText style={styles.eyebrow}>DESTINATION</TText>
+                <TText style={styles.eyebrow}>Destination</TText>
                 <TText style={styles.reviewTitle} numberOfLines={2}>{destinationName}</TText>
                 {pickup?.name ? (
                   <View style={styles.pickupRow}>
@@ -396,7 +405,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   spinner: { marginVertical: 24 },
   small: { fontSize: 12, color: C.muted },
-  eyebrow: { fontFamily: TMA.fonts.headingHeavy, fontSize: 9, letterSpacing: 1, color: C.muted },
+  eyebrow: { fontFamily: TMA.fonts.bodySemi, fontSize: 12, lineHeight: 16, color: C.goldDark },
   notice: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: 14, marginBottom: 12, borderRadius: 14, backgroundColor: C.white, borderWidth: 1, borderColor: '#eee9df' },
   noticeError: { borderColor: 'rgba(255,107,107,0.4)', backgroundColor: 'rgba(255,107,107,0.06)' },
   noticeTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 14, color: C.navy, width: '100%' },

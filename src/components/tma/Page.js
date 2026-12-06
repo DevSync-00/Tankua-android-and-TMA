@@ -11,10 +11,11 @@ const COLLAPSE_START = 18;
 const COLLAPSE_END = 44;
 
 // Tab-page scaffold with an iOS-style large title.
-// - A compact bar (status-bar inset + 44pt) stays pinned and holds `headerRight`.
 // - The large title (`title`, or custom `header` content) sits at the top of the scroll
-//   content and scrolls away; as it does, a small centred `compactTitle` fades into the
-//   bar together with a hairline, like UINavigationBar's large-title mode.
+//   content, right under the status bar, level with every other screen's header.
+// - A compact bar (status-bar inset + 44pt) floats over the content. It is invisible at
+//   the top and fades in, with a small centred `compactTitle` and a hairline, as the
+//   large title scrolls away, like UINavigationBar's large-title mode.
 export default function Page({
   children,
   title,
@@ -43,22 +44,23 @@ export default function Page({
   });
 
   const padding = {
-    paddingTop: hasHeader ? 4 : TMA.layout.pagePadding,
+    paddingTop: insets.top + (hasHeader ? 10 : TMA.layout.pagePadding),
     paddingHorizontal: TMA.layout.pagePadding,
     paddingBottom: TMA.layout.pageBottom + insets.bottom,
   };
 
   const bar = (
-    <View style={[styles.bar, { paddingTop: insets.top }]}>
+    <View pointerEvents="box-none" style={[styles.bar, { paddingTop: insets.top }]}>
+      <Animated.View pointerEvents="none" style={[styles.barBackground, { opacity: hasHeader ? compactOpacity : 1 }]} />
       {hasHeader ? (
-        <View style={styles.barRow}>
+        <View pointerEvents="box-none" style={styles.barRow}>
           {smallTitle ? (
             <Animated.View pointerEvents="none" style={[styles.compactTitleWrap, { opacity: compactOpacity }]}>
               <TText style={styles.compactTitle} numberOfLines={1}>{smallTitle}</TText>
             </Animated.View>
           ) : null}
           {headerRight ? (
-            <Animated.View style={[styles.right, { opacity: compactOpacity }]}>{headerRight}</Animated.View>
+            <Animated.View pointerEvents="box-none" style={[styles.right, { opacity: compactOpacity }]}>{headerRight}</Animated.View>
           ) : null}
         </View>
       ) : null}
@@ -91,7 +93,8 @@ export default function Page({
       <Animated.ScrollView
         style={styles.flex}
         contentContainerStyle={[padding, contentStyle]}
-        refreshControl={refreshControl}
+        // The list now starts under the status bar, so the Android spinner moves down to match.
+        refreshControl={refreshControl ? React.cloneElement(refreshControl, { progressViewOffset: insets.top }) : undefined}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         scrollEventThrottle={16}
@@ -107,7 +110,8 @@ export default function Page({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: C.paper },
   flex: { flex: 1 },
-  bar: { backgroundColor: C.paper, zIndex: 2 },
+  bar: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 },
+  barBackground: { ...StyleSheet.absoluteFillObject, backgroundColor: C.paper },
   barRow: { height: BAR_HEIGHT, flexDirection: 'row', alignItems: 'center', paddingHorizontal: TMA.layout.pagePadding },
   compactTitleWrap: { position: 'absolute', left: 72, right: 72, alignItems: 'center' },
   compactTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 17, color: C.navy },

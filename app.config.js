@@ -162,8 +162,17 @@ export default ({ config }) => {
           'expo-build-properties',
           {
             android: {
-              enableMinifyInReleaseBuilds: false,
-              enableShrinkResourcesInReleaseBuilds: false,
+              // R8 shrinks and obfuscates release code (Play's DEX optimisation check) and
+              // the bundle carries the mapping file, so Play can still decode crash reports.
+              enableMinifyInReleaseBuilds: true,
+              enableShrinkResourcesInReleaseBuilds: true,
+              // The Telegram login SDK and our module are reached by reflection and intents;
+              // keep them whole so R8 can't strip or rename what they need.
+              extraProguardRules: [
+                '-keep class org.telegram.login.** { *; }',
+                '-keep class com.tankua.telegramlogin.** { *; }',
+                '-dontwarn org.telegram.login.**',
+              ].join('\n'),
             },
           },
         ],

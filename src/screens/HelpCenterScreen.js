@@ -22,15 +22,15 @@ const HelpCenterScreen = ({ navigation }) => {
       questions: [
         {
           q: 'How do I book a trip?',
-          a: 'Select your destination, choose a date and provider, select your pickup station, and complete payment. You\'ll receive a confirmation with a QR code.',
+          a: 'Open a place, tap Book trip, then choose a departure, a pickup point and your seats. After you pay, your ticket with its QR code is in the Trips tab.',
         },
         {
           q: 'Can I cancel my booking?',
-          a: 'Yes, you can cancel your booking from the Trips tab. Cancellation policies may vary by provider.',
+          a: 'Yes. Open the booking in the Trips tab and choose Cancel. The app shows what you get back before you confirm. If the operator set a cancellation policy, it shows on the departure when you book.',
         },
         {
           q: 'What happens if I miss my trip?',
-          a: 'Contact support immediately. Refund policies depend on the provider and timing of cancellation.',
+          a: 'Contact support as soon as you can. Whether you get money back depends on the trip\'s cancellation policy.',
         },
       ],
     },
@@ -41,15 +41,15 @@ const HelpCenterScreen = ({ navigation }) => {
       questions: [
         {
           q: 'What payment methods are accepted?',
-          a: 'We accept mobile money (M-Pesa, Telebirr), bank transfers, and credit/debit cards.',
+          a: 'Payments go through Chapa. The checkout shows the options open to you, such as telebirr and bank cards.',
         },
         {
           q: 'How do I get a refund?',
-          a: 'Refunds are processed automatically for cancellations. Contact support if you have issues.',
+          a: 'When a cancellation qualifies for a refund, the booking moves to Cancelled in the Trips tab and shows the refund status.',
         },
         {
           q: 'When will I receive my refund?',
-          a: 'Refunds are typically processed within 5-7 business days to your original payment method.',
+          a: 'Refunds go back to the method you paid with. How long it takes depends on your bank or wallet. Contact support if one seems stuck.',
         },
       ],
     },
@@ -60,11 +60,11 @@ const HelpCenterScreen = ({ navigation }) => {
       questions: [
         {
           q: 'How do I update my profile?',
-          a: 'Go to Profile > My Account to update your name, phone number, email, and emergency contact.',
+          a: 'Go to Profile, then Personal details, to update your name and emergency contact.',
         },
         {
           q: 'How do I change my phone number?',
-          a: 'Update your phone number in My Account. You may need to verify the new number.',
+          a: 'If you signed in with Telegram, your phone number comes from Telegram and can\'t be changed in the app. Contact support if it is wrong.',
         },
       ],
     },
@@ -75,11 +75,11 @@ const HelpCenterScreen = ({ navigation }) => {
       questions: [
         {
           q: 'How do I contact support?',
-          a: 'You can reach us through the Help section in the app or email support@tankua.com',
+          a: 'Email support@tankua.et. Include your booking details if your question is about a trip.',
         },
         {
           q: 'What are your support hours?',
-          a: 'Our support team is available 24/7 to assist you with any issues.',
+          a: 'We reply by email as soon as we can.',
         },
       ],
     },
@@ -142,7 +142,7 @@ const HelpCenterScreen = ({ navigation }) => {
           <Ionicons name="mail-outline" size={32} color={COLORS.primary} />
           <Text style={styles.contactTitle}>Still need help?</Text>
           <Text style={styles.contactText}>
-            Contact our support team at support@tankua.com
+            Email support@tankua.et
           </Text>
         </View>
       </ScrollView>

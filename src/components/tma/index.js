@@ -1,6 +1,6 @@
 export { default as TText, textVariants } from './Text';
 export { default as Page } from './Page';
-export { default as FlowPage } from './FlowPage';
+export { default as FlowPage, FlowFooter } from './FlowPage';
 export { default as SectionHead } from './SectionHead';
 export { default as Chips } from './Chips';
 export { default as Button } from './Button';

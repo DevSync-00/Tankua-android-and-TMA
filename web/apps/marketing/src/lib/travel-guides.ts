@@ -29,6 +29,89 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "what-to-wear-genna-timkat-shiro-meda",
+    title: "What to Wear for Genna and Timkat, and Buying It at Shiro Meda",
+    description: "A white netela over modest clothes is enough for Genna and Timkat. What the shawls and dresses are called, what Shiro Meda charged this year, and how to spot a printed border.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/shiro-meda-clothing-market.jpg",
+    imageAlt: "Roadside stalls at Shiro Meda hung with white dresses and shawls with coloured woven borders, with mannequins out front",
+    imageCredit: {
+      label: "Photo by Lucy Shaw, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Shiro_Meda_clothing_market.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-06",
+    updatedAt: "2026-12-06",
+    readingMinutes: 5,
+    intro: "For Genna on January 7 and Timkat on January 19, wear long sleeves and long trousers or a skirt, and put a white netela over your shoulders. That's enough to blend in at a church in Addis Ababa. If you want the full outfit, buy it at Shiro Meda, the clothing market on Entoto Road, before the holiday rush.",
+    sections: [
+      {
+        heading: "What should a visitor wear to Genna or Timkat?",
+        paragraphs: [
+          "Wear white if you can, and cover your shoulders and knees. Most people at the services wear a netela, a thin white cotton shawl with a coloured border at each end, over their usual clothes. You can do the same.",
+          "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Addis is cold at those hours, so wear a warm layer under the shawl. You'll take your shoes off at the church door, so wear thick socks and shoes you can slip off in a second.",
+          "Women usually cover their hair inside a church. Pulling the netela up over your head does that.",
+        ],
+        links: [{ label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "What are the clothes called?",
+        paragraphs: [
+          "You'll hear these five words at the market. The cloth is shemma, a handwoven cotton from the central and northern highlands.",
+        ],
+        bullets: [
+          "Netela: a single-layer shawl. The name means single in Amharic. It's the one to buy if you buy one thing.",
+          "Kuta: a two-layer white cotton cloth worn over the shoulders or head, mostly at church.",
+          "Gabi: a thicker, four-layer shawl for cold weather, worn by men and women. It's warm enough for a night vigil.",
+          "Habesha kemis: the long white cotton dress, often with an embroidered or woven border.",
+          "Tibeb: the patterned border on a dress or shawl.",
+        ],
+      },
+      {
+        heading: "What do men wear?",
+        paragraphs: [
+          "The formal version is a long-sleeved shirt that reaches the knee, matching trousers, and a netela or kuta over the shoulders. You don't need it. A plain shirt with long sleeves, dark trousers, and a white netela works for any service.",
+        ],
+      },
+      {
+        heading: "How much does a habesha kemis cost at Shiro Meda?",
+        paragraphs: [
+          "The Reporter checked prices before Ethiopian New Year in September 2026. Adult outfits in Shiromeda Adarash, the cheaper section, cost 5,000 to 7,000 birr. An outfit that sold for 5,000 birr a year earlier was 6,000 to 7,000.",
+          "Dresses made from \"China thread\", an imported synthetic, started around 6,000 birr. Dresses in menen, a traditional cotton, were up to 14,000 birr outside the Adarash, from 8,000 the year before. A made-to-measure dress at a boutique in Bole Medhanialem started at 45,000 birr.",
+          "Prices usually rise in the weeks before a holiday. We found no reliable price for a netela on its own, so ask at three stalls before you pay.",
+        ],
+      },
+      {
+        heading: "How can I tell handwoven from machine-made?",
+        paragraphs: [
+          "Look at the border first. Factory copies often have the tibeb printed onto polyester. A woven or hand-sewn border shows its threads on the back, and a printed one doesn't.",
+          "Then ask what the cloth is. Menen and the other cotton names mean traditional cloth. China thread means synthetic. Neither is wrong, but the price should match what you're getting.",
+          "Handwoven costs more for a reason. AFP reported in 2025 that the simplest dress takes a week to weave, and an embroidered one about two. Machine-made dresses imported from China have taken work from Addis weavers.",
+        ],
+      },
+      {
+        heading: "When should I go to Shiro Meda?",
+        paragraphs: [
+          "Go on a weekday morning in December. The stalls line Entoto Road in the north of the city, and the market gets busier as Genna gets closer. If you leave it until the first week of January, expect crowds and less room to bargain.",
+          "Pair it with Entoto. The church of Entoto Maryam and the park sit on the hill above the market, so you can do both in half a day. Carry cash, and allow time for a skirt or sleeve to be shortened.",
+        ],
+        links: [
+          { label: "Tankua's Entoto and Shiro Meda outing", url: "/weekend/outings/entoto-and-shiro-meda" },
+          { label: "Day trips from Addis Ababa", url: "/guides/day-trips-from-addis-ababa" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "The Reporter: Enkutatash markets and Shiromeda prices (September 12, 2026)", url: "https://www.thereporterethiopia.com/52725/" },
+      { label: "AFP via Legit.ng: Ethiopia's weavers struggle to keep garment tradition alive (October 15, 2025)", url: "https://www.legit.ng/business-economy/economy/1678654-ethiopias-weavers-struggle-garment-tradition-alive/" },
+      { label: "The Reporter: Habesha kemis, the age-old holiday attire (2019)", url: "https://www.thereporterethiopia.com/8619/" },
+      { label: "Wikipedia: Clothing in Ethiopia", url: "https://en.wikipedia.org/wiki/Clothing_in_Ethiopia" },
+      { label: "Wild Junket: Timkat in Ethiopia", url: "https://www.wildjunket.com/timkat-in-ethiopia/" },
+    ],
+  },
+  {
     slug: "december-25-christmas-addis-ababa",
     title: "December 25 in Addis Ababa: Christmas Before Genna",
     description: "December 25 isn't a public holiday in Ethiopia. Where to find an English service in Addis Ababa, what to ask about hotel dinners, and how New Year's Eve works.",
