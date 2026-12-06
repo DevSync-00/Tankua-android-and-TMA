@@ -10,7 +10,7 @@
     "telegram:previews": "npm --prefix telegram-mini-app run telegram:previews",
     "telegram:previews:qr": "npm --prefix telegram-mini-app run telegram:previews:qr",
     "telegram:previews:check": "npm --prefix telegram-mini-app run telegram:previews:check",
-    "test": "node --test \"tests/mobile/*.test.mjs\" \"tests/db/*.test.mjs\"",
+    "test": "node --test \"tests/mobile/*.test.mjs\" \"tests/db/*.test.mjs\" \"tests/photo-bot/*.test.mjs\"",
     "test:mobile": "node --test \"tests/mobile/*.test.mjs\"",
     "test:db": "node --test \"tests/db/*.test.mjs\""
   },
