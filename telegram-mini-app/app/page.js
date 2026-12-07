@@ -10,6 +10,10 @@ import {
 import QRCode from 'qrcode';
 import FormattedText from './FormattedText';
 import PassportView, { PassportBanner } from './PassportView';
+import {
+  greetingName, categoryChips, categoryLabel, inCategory, pickFeatured, pickPopular, nextBooking,
+  leavingSoon, nearbyPlaces, kmLabel, addRecent, recentPlaces, seasonalMoment, parseGuides, countdownLabel,
+} from './homeModel';
 
 const fallbackDestinations = [
   { id: 1, name: 'Church of St. George (Biete Ghiorgis)', city: 'Lalibela', region: 'Amhara', category: 'religious', rating: 4.9, reviews: 492, price: 3200, duration: '2 days', image: '/destinations/pexels-mussie-belachew-2153963984-33101756.jpg', description: 'The iconic monolith rock-hewn church carved from red volcanic tuff in the shape of a Greek cross. The most famous symbol of Lalibela.', location: { lat: 12.0319, lng: 39.0411 } },
@@ -105,7 +109,7 @@ export default function App() {
   const [linkedTripId, setLinkedTripId] = useState(null);
   const [receipt, setReceipt] = useState(null);
   const linkedReviewTracked = useRef(false);
-  const [category, setCategory] = useState('All');
+  const [category, setCategory] = useState('all');
   const [query, setQuery] = useState('');
   const [booking, setBooking] = useState({ trip: null, pickup: null, seats: 1, passengers: [], payment: 'telebirr' });
   const [ticketBackScreen, setTicketBackScreen] = useState('confirmation');
@@ -307,6 +311,7 @@ export default function App() {
   };
   const openDetail = (d) => {
     setSelected(d); setLinkedTripId(null); setScreen('detail'); vibrate(); window.scrollTo(0, 0);
+    recordRecentView(d?.id);
     if (user?.id && user.id !== 'dev') refreshCatalog().catch(() => {});
   };
   const goTab = (id) => {
@@ -537,7 +542,7 @@ export default function App() {
     if (screen === 'friends') return <CloseFriendsView back={goBack} friends={profileData.friends} api={api} notify={notify} onChange={loadProfileData} />;
     if (screen === 'passport') return <PassportView api={api} back={goBack} notify={notify} />;
     if (screen === 'refer') return <ReferFriendView back={goBack} notify={notify} code={profileData.referral_code} />;
-    if (tab === 'home') return <HomeView user={user} destinations={liveDestinations.length ? liveDestinations : fallbackDestinations} trips={catalog.trips} category={category} setCategory={setCategory} open={openDetail} goSearch={() => goTab('search')} openNotifications={() => setScreen('notifications')} />;
+    if (tab === 'home') return <HomeView user={user} destinations={liveDestinations.length ? liveDestinations : fallbackDestinations} trips={catalog.trips} bookings={bookedTrips} category={category} setCategory={setCategory} open={openDetail} goSearch={() => goTab('search')} goTrips={() => goTab('trips')} openBooking={openTrip} openNotifications={() => setScreen('notifications')} openPassport={() => setScreen('passport')} />;
     if (tab === 'search') return <SearchView destinations={liveDestinations} query={query} setQuery={setQuery} open={openDetail} />;
     if (tab === 'trips') return <><TripsView change={setChangingBooking} destinations={liveDestinations} trips={bookedTrips} receipt={receipt} dismissReceipt={() => setReceipt(null)} open={openTrip} release={releaseBooking} cancelPaid={cancelPaidBooking} explore={() => goTab('home')} submitting={submitting} />
       {changingBooking && <ChangeBookingSheet booking={changingBooking} catalog={catalog} api={api} notify={notify}
@@ -662,70 +667,205 @@ function WeekendPlannerLink() {
   );
 }
 
-const ALL_CATEGORIES = [
-  'All', 'Adventure', 'Cultural', 'Medical', 'Religious', 'Ecotourism',
-  'Business', 'Wildlife', 'Cruise', 'Rural', 'Sports', 'Shopping',
-  'Wellness', 'Dark', 'Budget', 'Culinary', 'Luxury', 'Voluntourism',
-  'Space', 'Accessible', 'Agritourism', 'Photography', 'Ancestry',
-  'Educational', 'Urban', 'Historical', 'Nature', 'Sacred', 'Monument',
-  'Park', 'Museum', 'City', 'Other'
-];
+const RECENT_KEY = 'tankua_recently_viewed_v1';
+const GUIDES_KEY = 'tankua_guides_v1';
+const GUIDES_URL = 'https://www.tankua.co/api/guides';
 
-function HomeView({ user, destinations, trips, category, setCategory, open, goSearch, openNotifications }) {
-  const featured = destinations.filter(destination => destination.is_featured);
-  const popular = destinations.filter(destination => destination.is_popular).slice(0, 6);
-  const interestDestinations = new Set(trips.filter(isCollectingInterest).map(trip => trip.destination_id));
-  const collectingInterest = destinations.filter(destination => interestDestinations.has(destination.id));
+function readStored(key, fallback) {
+  try { return JSON.parse(window.localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+}
+function writeStored(key, value) {
+  try { window.localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage full or blocked */ }
+}
+function recordRecentView(id) {
+  if (id != null) writeStored(RECENT_KEY, addRecent(readStored(RECENT_KEY, []), id));
+}
+// Opens tankua.co in Telegram's browser, or a new tab outside Telegram.
+function openExternal(url) {
+  const webApp = window.Telegram?.WebApp;
+  try {
+    if (webApp?.initData && typeof webApp.openLink === 'function') return webApp.openLink(url);
+  } catch { /* fall through to a normal tab */ }
+  window.open(url, '_blank', 'noopener');
+}
+
+// Guide list from tankua.co: the last copy at once, then a fresh one.
+function useGuides() {
+  const [guides, setGuides] = useState(() => parseGuides(readStored(GUIDES_KEY, null)));
+  useEffect(() => {
+    let alive = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    fetch(GUIDES_URL, { signal: controller.signal })
+      .then(response => (response.ok ? response.json() : null))
+      .then(json => {
+        const fresh = parseGuides(json);
+        if (!alive || !fresh.length) return;
+        setGuides(fresh);
+        writeStored(GUIDES_KEY, json);
+      })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+    return () => { alive = false; controller.abort(); };
+  }, []);
+  return guides;
+}
+
+// Never asks on open: reads a position only if location was already allowed.
+// status: 'unknown', 'ask' (show the opt-in row), 'granted' (with here) or 'denied'.
+function useNearby() {
+  const [state, setState] = useState({ status: 'unknown', here: null });
+  const read = useCallback(() => {
+    if (!navigator.geolocation) return setState({ status: 'denied', here: null });
+    navigator.geolocation.getCurrentPosition(
+      position => setState({ status: 'granted', here: { lat: position.coords.latitude, lng: position.coords.longitude } }),
+      () => setState({ status: 'denied', here: null }),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
+    );
+  }, []);
+  useEffect(() => {
+    if (!navigator.geolocation) return setState({ status: 'denied', here: null });
+    if (!navigator.permissions?.query) return setState({ status: 'ask', here: null });
+    navigator.permissions.query({ name: 'geolocation' })
+      .then(result => (result.state === 'granted' ? read() : setState({ status: result.state === 'denied' ? 'denied' : 'ask', here: null })))
+      .catch(() => setState({ status: 'ask', here: null }));
+  }, [read]);
+  return [state, read];
+}
+
+// Same sections, in the same order, as Home in the mobile app.
+function HomeView({ user, destinations, trips, bookings, category, setCategory, open, goSearch, goTrips, openBooking, openNotifications, openPassport }) {
+  const firstName = greetingName(user);
+  const browsing = category === 'all';
+  const [recentIds] = useState(() => readStored(RECENT_KEY, []));
+  const guides = useGuides();
+  const [location, askLocation] = useNearby();
+
+  const chips = useMemo(() => categoryChips(destinations), [destinations]);
+  const featured = useMemo(() => pickFeatured(destinations), [destinations]);
+  const grid = useMemo(() => (browsing ? pickPopular(destinations) : inCategory(destinations, category)), [destinations, browsing, category]);
+  const departures = useMemo(() => leavingSoon(trips, destinations), [trips, destinations]);
+  const nearby = useMemo(() => (location.here ? nearbyPlaces(destinations, location.here) : []), [destinations, location.here]);
+  const recent = useMemo(() => recentPlaces(destinations, recentIds), [destinations, recentIds]);
+  const upcoming = useMemo(() => nextBooking(bookings), [bookings]);
+  const moment = seasonalMoment();
 
   return <div className="page home-page">
     <header className="home-header">
-      <h1>Explore <em>Ethiopia</em></h1>
+      <div>
+        {firstName && <p className="home-greeting">Selam, {firstName}</p>}
+        <h1>Explore <em>Ethiopia</em></h1>
+      </div>
       <button className="icon-button" aria-label="Notifications" onClick={openNotifications}>
         <Bell size={20}/>
-        <i/>
       </button>
     </header>
     <button className="search-bar" onClick={goSearch}>
       <span className="search-icon"><Search size={18}/></span>
-      <span><b>Find a destination</b><small>Search places, cities and experiences</small></span>
-      <i className="search-go"><ChevronRight/></i>
+      <span><b>Search places and cities</b></span>
     </button>
-    <WeekendPlannerLink />
-    <div className="chips">
-      {ALL_CATEGORIES.slice(0, 16).map(c => <button key={c} className={category===c?'selected':''} onClick={()=>setCategory(c)}>{c}</button>)}
-    </div>
-    {featured.length > 0 && <>
-      <SectionHeader title="Featured" />
-      <div className="featured-row">{featured.map(d => <DestinationHero key={d.id} d={d} open={open}/>)}</div>
-    </>}
-    {popular.length > 0 && <>
-      <SectionHeader title="Popular destinations" action="See all" onAction={goSearch}/>
-      <div className="destination-grid">{popular.map(d => <DestinationCard key={d.id} d={d} open={open}/>)}</div>
-    </>}
-    {collectingInterest.length > 0 && (
-      <section>
-        <SectionHeader title="Planned departures" />
-        <div className="interest-destinations">
-          {collectingInterest.map(destination => (
-            <button className="interest-destination" key={destination.id} type="button" onClick={() => open(destination)}>
-              <UsersRound aria-hidden="true" />
-              <span>{destination.name}</span>
-              <ChevronRight aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      </section>
-    )}
-    <section className="how">
-      <SectionHeader title="How it works"/>
-      {[['01','Choose destination','Find a place that inspires you.'],['02','Select your trip','Pick a date, pickup and seats.'],['03','Book & pay','Pay securely and get your QR ticket.']].map(x=><div className="how-row" key={x[0]}><b>{x[0]}</b><div><strong>{x[1]}</strong><p>{x[2]}</p></div></div>)}
-    </section>
+    {browsing && upcoming && <NextTripCard booking={upcoming} destinations={destinations} open={openBooking} goTrips={goTrips} />}
+    {chips.length > 2 && <div className="chips" role="tablist" aria-label="Categories">
+      {chips.map(chip => <button key={chip.value} role="tab" aria-selected={category === chip.value} className={category === chip.value ? 'selected' : ''} onClick={() => setCategory(chip.value)}>{chip.label}</button>)}
+    </div>}
+    {browsing && featured.length > 0 && <div className="featured-row home-featured">{featured.map(d => <DestinationHero key={d.id} d={d} open={open}/>)}</div>}
+    {browsing && moment && <SeasonalCard moment={moment} />}
+    {browsing && departures.length > 0 && <section>
+      <SectionHeader title="Leaving soon" />
+      <div className="departure-list">{departures.map(({ trip, destination }) => <DepartureRow key={trip.id} trip={trip} destination={destination} open={open} />)}</div>
+    </section>}
+    {browsing && nearby.length > 0 && <section>
+      <SectionHeader title="Near you" />
+      <div className="place-row">{nearby.map(d => <DestinationCard key={d.id} d={d} open={open} note={kmLabel(d.distanceKm)} />)}</div>
+    </section>}
+    {browsing && recent.length > 0 && <section>
+      <SectionHeader title="Recently viewed" />
+      <div className="place-row">{recent.map(d => <DestinationCard key={d.id} d={d} open={open} />)}</div>
+    </section>}
+    {browsing && location.status === 'ask' && <button className="location-row" onClick={askLocation}>
+      <Navigation size={18} aria-hidden="true" />
+      <span>See places near you</span>
+      <ChevronRight size={16} aria-hidden="true" />
+    </button>}
+    {browsing && <WeekendPlannerLink />}
+    {browsing && guides.length > 0 && <section>
+      <SectionHeader title="Guides" />
+      <div className="guide-row">{guides.map(guide => <GuideCard key={guide.slug} guide={guide} />)}</div>
+    </section>}
+    {browsing && <PassportBanner onOpen={openPassport} />}
+    <SectionHeader title={browsing ? 'Popular destinations' : categoryLabel(category)} action={browsing ? 'See all' : null} onAction={goSearch}/>
+    {grid.length > 0
+      ? <div className="destination-grid">{grid.map(d => <DestinationCard key={d.id} d={d} open={open}/>)}</div>
+      : <p className="home-empty">Nothing here yet. Try another category.</p>}
   </div>;
+}
+
+function NextTripCard({ booking, destinations, open, goTrips }) {
+  const place = destinations.find(d => String(d.id) === String(booking.destination_id));
+  const name = booking.destination_name || place?.name || 'Your trip';
+  const departure = Date.parse(booking.scheduled_trip?.departure_date || booking.departure_date);
+  const when = Number.isFinite(departure) ? `${tripDay.format(departure)}, ${tripClock.format(departure)} EAT` : null;
+  const countdown = countdownLabel(departure);
+  const pickup = booking.pickup_address || booking.pickup_station?.name || booking.pickup_name || null;
+  const paid = booking.payment_status === 'paid';
+  const payable = !paid && canPayBooking(booking);
+  const action = paid ? { label: 'Ticket', Icon: Ticket, go: () => open(booking) }
+    : payable ? { label: 'Pay now', Icon: ShieldCheck, go: () => open(booking) }
+      : { label: 'Details', Icon: ChevronRight, go: goTrips };
+  const photo = booking.destination_image || place?.image;
+  return <div className="next-trip">
+    <button className="next-trip-main" onClick={action.go} aria-label={[`Next trip: ${name}`, countdown, when].filter(Boolean).join(', ')}>
+      <span className="next-trip-thumb" style={photo ? { backgroundImage: `url("${photo}")` } : undefined} />
+      <span className="next-trip-body">
+        <span className="next-trip-top"><small>Your next trip</small>{countdown && <em>{countdown}</em>}</span>
+        <b>{name}</b>
+        {when && <span className="next-trip-line"><CalendarDays size={13} aria-hidden="true" />{when}</span>}
+        {pickup && <span className="next-trip-line"><MapPin size={13} aria-hidden="true" />{pickup}</span>}
+        {!paid && <span className="next-trip-unpaid">{payable ? 'Payment pending' : 'Not paid yet'}</span>}
+      </span>
+    </button>
+    <button className={`next-trip-action ${paid ? 'paid' : ''}`} onClick={action.go}><action.Icon size={16} aria-hidden="true" />{action.label}</button>
+  </div>;
+}
+
+function SeasonalCard({ moment }) {
+  return <button className="seasonal-card" onClick={() => openExternal(moment.url)} aria-label={`${moment.title}. ${moment.eyebrow}. Opens the Tankua guide`}>
+    <small>{moment.eyebrow}</small>
+    <b>{moment.title}</b>
+    <span>{moment.body}</span>
+    <em>Read the guide <ArrowUpRight size={15} aria-hidden="true" /></em>
+  </button>;
+}
+
+function DepartureRow({ trip, destination: d, open }) {
+  const seats = Number(trip.available_seats);
+  const fewSeats = Number.isFinite(seats) && seats > 0 && seats <= 5;
+  const date = tripDay.format(Date.parse(trip.departure_date));
+  const price = Number(trip.price) > 0 ? money(trip.price, trip.currency) : null;
+  return <button className="departure-row" onClick={() => open(d)} aria-label={[d.name, date, price].filter(Boolean).join(', ')}>
+    <span className="departure-thumb" style={{ backgroundImage: `url("${d.image}")` }} />
+    <span className="departure-body">
+      <b>{d.name}</b>
+      <small>{[date, fewSeats ? `${seats} ${seats === 1 ? 'seat' : 'seats'} left` : null].filter(Boolean).join(' · ')}</small>
+    </span>
+    {price && <em>{price}</em>}
+  </button>;
+}
+
+function GuideCard({ guide }) {
+  return <button className="guide-card" onClick={() => openExternal(guide.url)} aria-label={`${guide.title}. Opens the guide`}>
+    <span className="guide-image" style={guide.image ? { backgroundImage: `url("${guide.image}")` } : undefined} />
+    <span className="guide-body">
+      {guide.category && <small>{guide.category}</small>}
+      <b>{guide.title}</b>
+      {guide.readingMinutes && <em>{guide.readingMinutes} min read</em>}
+    </span>
+  </button>;
 }
 
 function SectionHeader({ title, action, onAction }) { return <div className="section-head"><h2>{title}</h2>{action&&<button onClick={onAction}>{action}</button>}</div>; }
 function DestinationHero({d,open}) { return <button className="hero-card" onClick={()=>open(d)} style={{backgroundImage:`linear-gradient(180deg,transparent 35%,rgba(5,15,28,.88) 100%),url("${d.image}")`}}><div className="hero-content"><h3>{d.name}</h3><p className="hero-location"><MapPin size={13}/>{d.city}</p><div className="hero-meta"><span className="hero-rating"><Star size={13} fill="#ffb800" color="#ffb800"/> {d.rating}</span>{d.price ? <b className="hero-price">From {money(d.price, d.currency)}</b> : null}</div></div></button>; }
-function DestinationCard({d,open}) { return <button className="destination-card" onClick={()=>open(d)}><div className="card-image" style={{backgroundImage:`url("${d.image}")`}}><span>{d.category}</span><Heart size={18}/></div><div className="card-copy"><h3>{d.name}</h3><p><MapPin size={13}/>{d.city}</p><div><span><Star size={13} fill="currentColor"/> {d.rating}</span>{d.price ? <b>{money(d.price, d.currency)}</b> : null}</div></div></button>; }
+function DestinationCard({d,open,note}) { return <button className="destination-card" onClick={()=>open(d)}><div className="card-image" style={{backgroundImage:`url("${d.image}")`}}><span>{d.category}</span><Heart size={18}/></div><div className="card-copy"><h3>{d.name}</h3><p><MapPin size={13}/>{note || d.city}</p><div><span><Star size={13} fill="currentColor"/> {d.rating}</span>{d.price ? <b>{money(d.price, d.currency)}</b> : null}</div></div></button>; }
 
 function Detail({ destination:d, catalog, linkedTripId, back, book, expressInterest, checkTripInterest, notify, favorites = [], toggleFavorite }) {
   const destinationTrips = catalog.trips.filter(trip => trip.destination_id === d.id);

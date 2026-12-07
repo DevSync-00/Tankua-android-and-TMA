@@ -14,6 +14,8 @@ import { COLORS, FONTS, SPACING, BORDER_RADIUS, SHADOWS } from '../config/theme'
 import { useAuth } from '../contexts/AuthContext';
 import { supabase } from '../config/supabase';
 import { setBadgeCount } from '../services/notifications';
+import { openNotification } from '../services/openNotification';
+import { navigationRef } from '../navigation/navigationRef';
 import Loader from '../components/Loader';
 
 const NotificationsScreen = ({ navigation }) => {
@@ -130,7 +132,9 @@ const NotificationsScreen = ({ navigation }) => {
     await markAsRead(notification.id);
     if (notification.type === 'profile_completion' || notification.action_type === 'navigate_profile') {
       navigation.navigateDeprecated('MyAccount', { focusField: notification.target_field || 'name' });
+      return;
     }
+    await openNotification(navigationRef, notification.data).catch((error) => console.error('Error opening notification:', error));
   };
 
   return (

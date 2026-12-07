@@ -1,7 +1,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import {
-  SOURCES, commonsSearchUrl, decodeAction, documentProblem, encodeAction, formatProgress,
-  jpegSize, parseCommand, placeButtons, sizeProblem, sourceByCode,
+  commonsSearchUrl, decodeAction, documentProblem, encodeAction, formatProgress,
+  jpegSize, parseCommand, placeButtons, sizeProblem,
 } from './logic.js';
 
 // Telegram bot for the photo team. An intern presses Start, picks one of ten places,
@@ -145,45 +145,32 @@ async function receiveFile(id: number, chat: number, doc: any) {
   }, { onConflict: 'claim_id,telegram_file_unique_id' });
   if (saved.error) throw saved.error;
 
-  // One photo per place: a new file replaces the old one, once the new one is safely stored.
-  const { data: older } = await db.from('photo_files').select('id, storage_path')
-    .eq('claim_id', claim.id).neq('telegram_file_unique_id', doc.file_unique_id);
-  if (older?.length) {
-    await db.storage.from(PRIVATE_BUCKET).remove(older.map((f: any) => f.storage_path));
-    await db.from('photo_files').delete().in('id', older.map((f: any) => f.id));
-  }
   await db.from('photo_claims').update({ last_activity_at: new Date().toISOString() }).eq('id', claim.id);
 
-  await setState(id, { awaiting: 'source', claim: claim.id });
-  return say(chat, `Got it for ${esc(placeLine(claim.destinations))} (${size!.width}×${size!.height}).${older?.length ? ' It replaces your earlier photo.' : ''}\n\nWhere did this photo come from?`, {
-    reply_markup: { inline_keyboard: SOURCES.map((s) => [{ text: s.label, callback_data: encodeAction('src', s.code) }]) },
-  });
+  // The photo goes straight to review, then the intern gets ten more places.
+  return submit(id, chat, claim.id, `Sent for review (${size!.width}×${size!.height}). Thank you! Here are ten more places:`);
 }
 
 // ---- submit and review -----------------------------------------------------
 
-async function submit(id: number, chat: number, claimId: string, source: string, detail: string | null) {
+async function submit(id: number, chat: number, claimId: string, intro = 'Sent for review. Thank you! Here are ten more places:') {
   const { data: claim } = await db.from('photo_claims')
-    .update({ status: 'submitted', source, source_detail: detail, submitted_at: new Date().toISOString() })
+    .update({ status: 'submitted', submitted_at: new Date().toISOString() })
     .eq('id', claimId).eq('intern_id', id).in('status', ['claimed', 'redo'])
     .select('id, destinations(name, city), photo_interns(display_name)').maybeSingle();
   if (!claim) return showHome(id, chat);
   const { data: files } = await db.from('photo_files').select('telegram_file_id').eq('claim_id', claimId);
-  const label = SOURCES.find((s) => s.code === source)?.label ?? source;
   for (const admin of ADMINS) {
     for (const f of files ?? []) await tg('sendDocument', { chat_id: admin, document: f.telegram_file_id });
-    await say(admin, [
-      `<b>${esc(placeLine((claim as any).destinations))}</b>`,
-      `From ${esc((claim as any).photo_interns?.display_name)}`,
-      `Source: ${esc(label)}${detail ? `\n${esc(detail)}` : ''}`,
-    ].join('\n'), {
+    await say(admin, `<b>${esc(placeLine((claim as any).destinations))}</b>
+From ${esc((claim as any).photo_interns?.display_name)}`, {
       reply_markup: { inline_keyboard: [[
         { text: 'Approve', callback_data: encodeAction('approve', claimId) },
         { text: 'Redo', callback_data: encodeAction('redo', claimId) },
       ]] },
     });
   }
-  return showList(id, chat, 'Sent for review. Thank you! Here are ten more places:');
+  return showList(id, chat, intro);
 }
 
 async function approve(adminChat: number, claimId: string) {
@@ -260,10 +247,6 @@ async function onMessage(message: any) {
   if (message.photo) return say(chat, 'Send it as a file so it keeps full quality: tap the paperclip, choose File, then pick the JPG.');
   if (message.document) return receiveFile(from.id, chat, message.document);
 
-  const state = await getState(from.id);
-  if (!command && message.text && state.awaiting === 'detail') {
-    return submit(from.id, chat, state.claim, state.source, message.text.trim());
-  }
   return showHome(from.id, chat);
 }
 
@@ -329,15 +312,6 @@ async function onCallback(query: any) {
       }
     }
     return showList(from.id, chat, 'Noted, that place is closed. Here are ten more:');
-  }
-
-  if (action.action === 'src') {
-    const state = await getState(from.id);
-    const source = sourceByCode(action.value);
-    if (!source || state.awaiting !== 'source' || !state.claim) return;
-    if (!source.detailPrompt) return submit(from.id, chat, state.claim, source.code, null);
-    await setState(from.id, { ...state, awaiting: 'detail', source: source.code });
-    return say(chat, source.detailPrompt);
   }
 }
 

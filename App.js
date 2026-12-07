@@ -11,7 +11,9 @@ import { BookingProvider } from './src/contexts/BookingContext';
 import { FeedbackProvider } from './src/contexts/FeedbackContext';
 import AppNavigator from './src/navigation/AppNavigator';
 import ErrorBoundary from './src/components/ErrorBoundary';
-import { addNotificationReceivedListener, addNotificationResponseListener, setBadgeCount } from './src/services/notifications';
+import { addNotificationReceivedListener, addNotificationResponseListener, getLastNotificationResponse, setBadgeCount } from './src/services/notifications';
+import { openNotification } from './src/services/openNotification';
+import { navigationRef } from './src/navigation/navigationRef';
 import { supabase } from './src/config/supabase';
 import { configureGoogleSignIn } from './src/services/googleAuth';
 import * as SplashScreen from 'expo-splash-screen';
@@ -52,13 +54,16 @@ function NotificationHandler({ children }) {
     responseListener.current = addNotificationResponseListener(response => {
       console.log('Notification tapped:', response);
       const data = response.notification.request.content.data;
-      
-      // Handle navigation based on notification type
-      if (data?.type === 'booking_confirmation' || data?.type === 'payment_success') {
-        // Navigate to ticket screen if needed
-        // Navigation is handled by the notification screen
-      }
+      // Trip notifications (goal reached, payment open, trip open) open their screen.
+      openNotification(navigationRef, data).catch((error) => console.error('Error opening notification:', error));
     });
+
+    // The tap that launched the app from a closed state.
+    getLastNotificationResponse()
+      .then((response) => {
+        if (response) openNotification(navigationRef, response.notification.request.content.data);
+      })
+      .catch(() => {});
 
     // Update badge count on mount
     updateBadgeCount();
@@ -133,6 +138,7 @@ export default function App() {
                       {/* navigationInChildEnabled keeps React Navigation 6's behavior of
                           navigate() reaching screens inside nested navigators. */}
                       <NavigationContainer
+                        ref={navigationRef}
                         navigationInChildEnabled
                         theme={{
                           dark: false,

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import {
   View,
   Text,
@@ -40,6 +40,8 @@ import { PlaceFallback } from '../components/tma';
 import { reviewableBooking } from '../utils/reviewableBooking';
 import { recordView } from '../services/recentlyViewed';
 import { startingPrice, formatStartingPrice } from '../utils/startingPrice';
+import { tripAction } from '../utils/tripAction';
+import PledgeSection from '../components/booking/PledgeSection';
 import FormattedText from '../components/FormattedText';
 import { parseRichText, richTextToPlain } from '../utils/richText';
 
@@ -64,15 +66,36 @@ const DestinationDetailScreen = ({ route, navigation }) => {
   // Destinations have no price of their own: the starting price is the cheapest trip the
   // booking flow would offer (same query as SelectTrip). undefined while loading, null if none.
   const [fromPrice, setFromPrice] = useState(undefined);
+  // What the main button offers, from the trips this place has. undefined while loading.
+  const [action, setAction] = useState(undefined);
+  // The place's trips: bookable ones open the booking flow, ones collecting interest
+  // show as pledge cards on this page.
+  const [trips, setTrips] = useState([]);
+  const tripsRequest = useRef(0);
+
+  const loadTrips = useCallback(async () => {
+    const request = ++tripsRequest.current;
+    if (!destination?.id) {
+      setTrips([]); setFromPrice(null); setAction(tripAction([]));
+      return;
+    }
+    try {
+      const list = await getTrips({ destinationId: destination.id, includeInterest: true });
+      if (request !== tripsRequest.current) return;
+      setTrips(list);
+      setFromPrice(formatStartingPrice(startingPrice(list)));
+      setAction(tripAction(list));
+    } catch {
+      if (request !== tripsRequest.current) return;
+      setTrips([]); setFromPrice(null); setAction(tripAction([]));
+    }
+  }, [destination?.id]);
 
   useEffect(() => {
-    if (!destination?.id) { setFromPrice(null); return undefined; }
-    let alive = true;
-    getTrips({ destinationId: destination.id, includeInterest: true })
-      .then((trips) => { if (alive) setFromPrice(formatStartingPrice(startingPrice(trips))); })
-      .catch(() => { if (alive) setFromPrice(null); });
-    return () => { alive = false; };
-  }, [destination?.id]);
+    loadTrips();
+    // A newer request wins; bumping the counter on unmount drops a late answer.
+    return () => { tripsRequest.current += 1; };
+  }, [loadTrips]);
 
   useEffect(() => {
     if (destination?.id) isFavorited(destination.id).then(setIsSaved).catch(console.error);
@@ -115,7 +138,7 @@ const DestinationDetailScreen = ({ route, navigation }) => {
 
   const handleBookTrip = () => {
     const validation = validateProfile(user);
-    if (!validation.isValid) {
+    if (action?.needsProfile && !validation.isValid) {
       confirm({
         title: 'Profile Incomplete',
         message: getProfileIncompleteMessage(validation.missingFields),
@@ -458,6 +481,8 @@ const DestinationDetailScreen = ({ route, navigation }) => {
             </TouchableOpacity>
           </View>
 
+          <PledgeSection trips={trips} onChanged={loadTrips} />
+
           {/* Quick Key Stats Grid */}
           <View style={styles.statsGrid}>
             {formatDuration() ? (
@@ -610,7 +635,8 @@ const DestinationDetailScreen = ({ route, navigation }) => {
         </View>
       </Modal>
 
-      {/* Sticky Bottom Glass CTA Bar */}
+      {/* Sticky bottom bar: only when there is a trip to book, as in the Mini App. */}
+      {action?.kind === 'book' ? (
       <View style={[styles.bottomGlassFooter, { paddingBottom: Math.max(insets.bottom, SPACING.md) }]}>
         <View style={styles.footerPriceContainer}>
           {fromPrice ? (
@@ -627,12 +653,13 @@ const DestinationDetailScreen = ({ route, navigation }) => {
         </View>
 
         <TmaButton
-          label={t('bookTrip') || 'Book trip'}
+          label={action.label}
           onPress={handleBookTrip}
           iconRight="chevron-forward"
           style={[styles.bookCTAButton, { width: undefined }]}
         />
       </View>
+      ) : null}
     </View>
   );
 };

@@ -322,6 +322,17 @@ export const getTrips = async (filters = {}) => {
   }
 };
 
+/** The destination a trip belongs to, for opening a trip from a notification. */
+export const getDestinationForTrip = async (tripId) => {
+  const { data, error } = await supabase
+    .from('trips')
+    .select('destinations(*)')
+    .eq('id', tripId)
+    .maybeSingle();
+  if (error) throw error;
+  return data?.destinations ? ensureDestinationImages(data.destinations) : null;
+};
+
 /**
  * The signed-in traveler's pledges, keyed by trip id:
  * { seats, pickupStationId, pickupAddress, bookingId }.
