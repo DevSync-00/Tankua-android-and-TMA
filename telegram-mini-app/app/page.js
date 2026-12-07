@@ -530,7 +530,7 @@ export default function App() {
     if (['trip','pickup','seats','passengers','review'].includes(screen))
       return <BookingFlow step={screen} destination={selected} catalog={catalog} booking={booking} setBooking={setBooking} back={goBack} next={moveBooking} finish={finishBooking} submitting={submitting} />;
     if (screen === 'confirmation') return <Confirmation booking={booking} home={() => goTab('home')} ticket={() => { setTicketBackScreen('confirmation'); setScreen('ticket'); }} />;
-    if (screen === 'ticket') return <TicketView booking={booking} back={() => setScreen(ticketBackScreen)} />;
+    if (screen === 'ticket') return <TicketView booking={booking} back={() => setScreen(ticketBackScreen)} api={api} />;
     if (screen === 'notifications') return <NotificationsView back={goBack} notifications={profileData.notifications} api={api} onChange={loadProfileData} />;
     if (screen === 'notification_settings') return <NotificationSettingsView back={goBack} preferences={profileData.notification_preferences} api={api} notify={notify} onChange={loadProfileData} />;
     if (screen === 'rewards') return <RewardsView back={goBack} rewards={profileData.rewards} transactions={profileData.reward_transactions} />;
@@ -1344,7 +1344,7 @@ function Confirmation({booking,home,ticket}) {
     <button className="text-button" onClick={home}>Back to home</button>
   </div>;
 }
-function TripReviewForm({bookingId}) {
+function TripReviewForm({bookingId, api}) {
   const [rating, setRating] = useState('5');
   const [comment, setComment] = useState('');
   const [pending, setPending] = useState(false);
@@ -1379,7 +1379,7 @@ function TripReviewForm({bookingId}) {
   );
 }
 
-function TicketView({booking,back}) {
+function TicketView({booking,back,api}) {
   const [qrImage,setQrImage]=useState('');
   const [shareStatus,setShareStatus]=useState('');
   const receipt = bookingTab(booking) !== 'upcoming' || Date.parse(booking.scheduled_trip?.departure_date) <= Date.now();
@@ -1429,17 +1429,18 @@ function TicketView({booking,back}) {
       </div>
       <div className="ticket-actions"><button className="continue" onClick={shareTicket} disabled={!receipt && !qrImage}><Share2/> {receipt ? 'Share receipt' : 'Share ticket'}</button>{shareStatus&&<p role="status">{shareStatus}</p>}</div>
       {!receipt && <div className="info-note ticket-note"><Info/><p><b>Ready for your trip?</b><span>Arrive 15 minutes before departure with a valid ID.</span></p></div>}
-      {booking.status === 'completed' && booking.payment_status === 'paid' && <TripReviewForm bookingId={booking.id} />}
+      {booking.status === 'completed' && booking.payment_status === 'paid' && <TripReviewForm bookingId={booking.id} api={api} />}
     </main>
   </div>;
 }
 
 function SearchView({destinations,query,setQuery,open}) {
-  const [selectedCat, setSelectedCat] = useState('All');
+  const [selectedCat, setSelectedCat] = useState('all');
+  const chips = useMemo(() => categoryChips(destinations), [destinations]);
   const cleanQuery = query.trim().toLowerCase();
 
   const list = destinations.filter(d => {
-    const matchesCategory = selectedCat === 'All' || (d.category || '').toLowerCase() === selectedCat.toLowerCase();
+    const matchesCategory = selectedCat === 'all' || (d.category || '').trim().toLowerCase() === selectedCat;
     const matchesSearch = !cleanQuery || `${d.name} ${d.city} ${d.category} ${d.region}`.toLowerCase().includes(cleanQuery);
     return matchesCategory && matchesSearch;
   });
@@ -1457,11 +1458,11 @@ function SearchView({destinations,query,setQuery,open}) {
       {query&&<button type="button" aria-label="Clear search" onClick={()=>setQuery('')}><X size={15}/></button>}
     </label>
     <div className="chips" style={{ marginTop: '14px', marginBottom: '14px' }}>
-      {ALL_CATEGORIES.map(c => <button key={c} className={selectedCat===c?'selected':''} onClick={()=>setSelectedCat(c)}>{c}</button>)}
+      {chips.map(c => <button key={c.value} className={selectedCat===c.value?'selected':''} onClick={()=>setSelectedCat(c.value)}>{c.label}</button>)}
     </div>
     {!cleanQuery&&<div className="search-suggestions"><span>Try</span>{['Lalibela','Gondar','Nature','Adventure'].map(item=><button key={item} onClick={()=>setQuery(item)}>{item}</button>)}</div>}
-    <div className="result-head"><b>{cleanQuery||selectedCat!=='All'?`${list.length} match${list.length===1?'':'es'}`:'Places for you'}</b><span>{cleanQuery||selectedCat!=='All'?'Filtered results':'Handpicked by Tankua'}</span></div>
-    {list.length?<div className="search-list">{list.map(d=><button key={d.id} onClick={()=>open(d)}><div className="search-thumb"><img src={d.image} alt={d.name}/><span>{d.category}</span></div><div className="search-copy"><h3>{d.name}</h3><p><MapPin size={12}/>{d.city}</p><div><span><Star size={12} fill="#ffb800" color="#ffb800"/>{d.rating||'New'}</span>{d.price ? <b>From {money(d.price, d.currency)}</b> : null}</div></div><i><ChevronRight size={16}/></i></button>)}</div>:<div className="search-empty"><span>🧭</span><h2>No journeys found</h2><p>Try another place, city, or experience.</p><button onClick={()=>{setQuery('');setSelectedCat('All');}}>Show all places</button></div>}
+    <div className="result-head"><b>{cleanQuery||selectedCat!=='all'?`${list.length} match${list.length===1?'':'es'}`:'Places for you'}</b><span>{cleanQuery||selectedCat!=='all'?'Filtered results':'Handpicked by Tankua'}</span></div>
+    {list.length?<div className="search-list">{list.map(d=><button key={d.id} onClick={()=>open(d)}><div className="search-thumb"><img src={d.image} alt={d.name}/><span>{d.category}</span></div><div className="search-copy"><h3>{d.name}</h3><p><MapPin size={12}/>{d.city}</p><div><span><Star size={12} fill="#ffb800" color="#ffb800"/>{d.rating||'New'}</span>{d.price ? <b>From {money(d.price, d.currency)}</b> : null}</div></div><i><ChevronRight size={16}/></i></button>)}</div>:<div className="search-empty"><span>🧭</span><h2>No journeys found</h2><p>Try another place, city, or experience.</p><button onClick={()=>{setQuery('');setSelectedCat('all');}}>Show all places</button></div>}
   </div>;
 }
 function bookingTab(booking) {
