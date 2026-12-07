@@ -146,7 +146,7 @@ export default ({ config }) => {
           'expo-splash-screen',
           {
             backgroundColor: '#FFB800',
-            image: './assets/splash.png',
+            image: './assets/splash-icon.png',
             resizeMode: 'contain',
             imageWidth: 288,
             dark: {

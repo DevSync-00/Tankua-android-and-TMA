@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   View,
   StyleSheet,
@@ -6,14 +6,13 @@ import {
   Image,
   ActivityIndicator,
   RefreshControl,
-  TextInput,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { FlowPage, FlowFooter, TText, Button, Choice, InfoNote, EmptyState, Counter, ProgressBar, TMA } from '../../components/tma';
+import { FlowPage, FlowFooter, TText, Button, InfoNote, EmptyState, TMA } from '../../components/tma';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useBooking } from '../../contexts/BookingContext';
 import { useFeedback } from '../../contexts/FeedbackContext';
-import { expressTripInterest, getMyTripInterests, getTrips, getTripStations } from '../../services/database';
+import { getTrips } from '../../services/database';
 import { formatTripPrice } from '../../utils/tripCurrency';
 import { tripBookingProblem } from '../../utils/tripBookable';
 
@@ -25,14 +24,7 @@ const SelectTripScreen = ({ navigation }) => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedTrip, setSelectedTrip] = useState(currentBooking.trip || null);
-  // This traveler's saved pledge per trip, what they are choosing now, and each trip's pickup points.
-  const [pledges, setPledges] = useState({});
-  const [drafts, setDrafts] = useState({});
-  const [pickupsByTrip, setPickupsByTrip] = useState({});
-  const [pendingInterestId, setPendingInterestId] = useState(null);
-  const submittingInterest = useRef(false);
-
-  const interestTrips = trips.filter((trip) => trip.status === 'collecting_interest');
+  // Trips collecting interest live on the place's page as pledge cards, as in the Mini App.
   const bookableTrips = trips.filter((trip) => (
     (trip.status === 'upcoming' || trip.status === 'active')
     && Date.parse(trip.departure_date) > Date.now()
@@ -71,30 +63,7 @@ const SelectTripScreen = ({ navigation }) => {
         return;
       }
 
-      const data = await getTrips({ destinationId: destination.id, includeInterest: true });
-      const interestIds = data.filter((trip) => trip.status === 'collecting_interest').map((trip) => trip.id);
-      const [myInterests, pickupLists] = await Promise.all([
-        getMyTripInterests(interestIds).catch((error) => {
-          console.error('Error loading trip interests:', error);
-          return null;
-        }),
-        Promise.all(interestIds.map((id) => getTripStations(id).catch(() => []))),
-      ]);
-      if (myInterests) {
-        setPledges((previous) => ({ ...previous, ...myInterests }));
-      }
-      setPickupsByTrip(Object.fromEntries(interestIds.map((id, index) => [
-        id,
-        pickupLists[index]
-          .filter((link) => link.pickup_stations?.is_active !== false)
-          .map((link) => ({
-            id: link.station_id,
-            name: link.pickup_stations?.name || 'Pickup point',
-            time: link.pickup_time,
-            extraPrice: Number(link.extra_price || 0),
-            isAddress: Boolean(link.pickup_stations?.is_address_pickup),
-          })),
-      ])));
+      const data = await getTrips({ destinationId: destination.id });
       setTrips(data);
     } catch (error) {
       console.error('Error loading trips:', error);
@@ -114,94 +83,6 @@ const SelectTripScreen = ({ navigation }) => {
         date: tripToBook.departure_date || tripToBook.date,
       });
       navigation.navigateDeprecated('SelectPickupStation');
-    }
-  };
-
-  // Matches the database: one pledge becomes one booking, capped at 8 seats.
-  const seatLimit = (trip) => Math.max(1, Math.min(8, trip.max_seats || 8));
-  const draftFor = (trip) => {
-    const saved = pledges[trip.id];
-    const pickups = pickupsByTrip[trip.id] || [];
-    return {
-      seats: saved?.seats ?? 1,
-      pickupStationId: saved?.pickupStationId ?? (pickups.length === 1 ? pickups[0].id : null),
-      pickupAddress: saved?.pickupAddress ?? '',
-      ...drafts[trip.id],
-    };
-  };
-  const updateDraft = (trip, changes) => {
-    setDrafts((previous) => ({ ...previous, [trip.id]: { ...draftFor(trip), ...changes } }));
-  };
-  const changeSeats = (trip, delta) => {
-    updateDraft(trip, { seats: Math.min(seatLimit(trip), Math.max(1, draftFor(trip).seats + delta)) });
-  };
-  const draftProblem = (trip) => {
-    const draft = draftFor(trip);
-    const pickups = pickupsByTrip[trip.id] || [];
-    if (pickups.length === 0) return null;
-    const pickup = pickups.find((item) => item.id === draft.pickupStationId);
-    if (!pickup) return 'Choose a pickup point';
-    if (pickup.isAddress && draft.pickupAddress.trim().length < 5) return 'Enter your pickup address';
-    return null;
-  };
-  const draftUnchanged = (trip) => {
-    const saved = pledges[trip.id];
-    const draft = draftFor(trip);
-    return Boolean(saved)
-      && saved.seats === draft.seats
-      && saved.pickupStationId === draft.pickupStationId
-      && (saved.pickupAddress || '') === draft.pickupAddress.trim();
-  };
-
-  const handleExpressInterest = async (trip) => {
-    const draft = draftFor(trip);
-    if (submittingInterest.current || draftUnchanged(trip) || draftProblem(trip)) return;
-
-    submittingInterest.current = true;
-    setPendingInterestId(trip.id);
-    try {
-      const wasPledged = pledges[trip.id] != null;
-      const pickup = (pickupsByTrip[trip.id] || []).find((item) => item.id === draft.pickupStationId);
-      const result = await expressTripInterest(trip.id, {
-        seats: draft.seats,
-        pickupStationId: draft.pickupStationId,
-        pickupAddress: pickup?.isAddress ? draft.pickupAddress : null,
-      });
-      if (result.interested && result.seats != null) {
-        const saved = {
-          seats: result.seats,
-          pickupStationId: result.pickup_station_id ?? null,
-          pickupAddress: result.pickup_address ?? '',
-          bookingId: result.booking_id ?? null,
-        };
-        setPledges((previous) => ({ ...previous, [trip.id]: saved }));
-        setDrafts((previous) => ({ ...previous, [trip.id]: saved }));
-      }
-      setTrips((previous) => previous.map((item) => item.id === trip.id
-        ? { ...item, status: result.status, interest_count: result.interest_count }
-        : item));
-      const seatWord = `${result.seats} ${result.seats === 1 ? 'seat' : 'seats'}`;
-      if (result.reservation_result === 'reserved') {
-        showToast({ type: 'success', title: 'Your seats are reserved', message: `Your pledge reached the group goal. Your ${seatWord} ${result.seats === 1 ? 'is' : 'are'} held for you in My Trips.` });
-      } else if ((result.status === 'upcoming' || result.status === 'active')
-        && Date.parse(trip.departure_date) > Date.now()) {
-        showToast({ type: 'success', title: 'Booking is open', message: 'The group goal was reached. You can now book this trip.' });
-      } else if (result.status === 'collecting_interest' && result.interested) {
-        showToast({
-          type: 'success',
-          title: wasPledged ? 'Pledge updated' : 'Seats pledged',
-          message: `${seatWord} pledged. When the goal is reached we'll reserve them and message you.`,
-        });
-      } else {
-        showToast({ type: 'warning', title: 'Trip unavailable', message: 'This trip is no longer accepting interest.' });
-      }
-    } catch (error) {
-      console.error('Error expressing trip interest:', error);
-      const message = /pickup|address|seats/i.test(error?.message || '') ? error.message : 'Refresh the trips and try again.';
-      showToast({ type: 'error', title: 'Pledge not saved', message });
-    } finally {
-      submittingInterest.current = false;
-      setPendingInterestId(null);
     }
   };
 
@@ -303,86 +184,6 @@ const SelectTripScreen = ({ navigation }) => {
     );
   };
 
-  const renderInterestCard = (trip) => {
-    const pledged = pledges[trip.id];
-    const draft = draftFor(trip);
-    const seats = draft.seats;
-    const pickups = pickupsByTrip[trip.id] || [];
-    const chosenPickup = pickups.find((item) => item.id === draft.pickupStationId);
-    const problem = draftProblem(trip);
-    const unchanged = draftUnchanged(trip);
-    const seatWord = `${seats} ${seats === 1 ? 'seat' : 'seats'}`;
-    const goal = trip.minimum_interest || 0;
-    const count = trip.interest_count || 0;
-    const busy = refreshing || pendingInterestId !== null;
-    return (
-      <View key={trip.id} style={styles.tripCard}>
-        <TText style={styles.eyebrow}>Planned departure</TText>
-        <TText style={styles.providerName} numberOfLines={1}>{trip.providers?.name || 'Travel provider'}</TText>
-        <TText style={styles.small}>
-          {formatDate(trip.departure_date || trip.date)}
-          {trip.price != null ? ` · ${formatTripPrice(trip.price, trip.currency)} per person` : ''}
-        </TText>
-        {trip.summary ? <TText style={[styles.detailText, styles.gapTop]}>{trip.summary}</TText> : null}
-        {goal > 0 ? (
-          <View style={styles.interestProgress} accessible accessibilityLabel={`${count} of ${goal} seats pledged`}>
-            <ProgressBar value={count / goal} />
-            <TText style={styles.small}>{count} of {goal} seats pledged{goal > count ? ` · ${goal - count} to go` : ''}</TText>
-          </View>
-        ) : null}
-        <View style={styles.gapTop}>
-          <Counter value={seats} max={seatLimit(trip)} unit={seats === 1 ? 'seat' : 'seats'} disabled={busy} onChange={(next) => changeSeats(trip, next - seats)} />
-        </View>
-        {pickups.length > 0 ? (
-          <View style={styles.gapTop} accessibilityRole="radiogroup" accessibilityLabel="Pickup point">
-            <TText style={[styles.eyebrow, styles.gapBottom]}>Pickup point</TText>
-            {pickups.map((pickup) => (
-              <Choice key={pickup.id} selected={pickup.id === draft.pickupStationId} disabled={busy} onPress={() => updateDraft(trip, { pickupStationId: pickup.id })} style={styles.compactChoice}>
-                <TText style={styles.choiceTitle} numberOfLines={1}>{pickup.name}</TText>
-                <TText style={styles.small}>
-                  {pickup.time ? pickup.time.slice(0, 5) + ' EAT' : 'Time to be confirmed'}
-                  {pickup.extraPrice > 0 ? ` · +${formatTripPrice(pickup.extraPrice, trip.currency)}` : ''}
-                </TText>
-              </Choice>
-            ))}
-            {chosenPickup?.isAddress ? (
-              <TextInput
-                style={styles.input}
-                value={draft.pickupAddress}
-                onChangeText={(text) => updateDraft(trip, { pickupAddress: text })}
-                placeholder="Your pickup address, e.g. Bole, near Edna Mall"
-                placeholderTextColor={C.muted}
-                maxLength={240}
-                editable={!busy}
-                accessibilityLabel="Pickup address"
-              />
-            ) : null}
-          </View>
-        ) : null}
-        <TText style={[styles.small, styles.gapTop]}>
-          {pledged?.bookingId
-            ? 'Your seats are reserved. See My Trips.'
-            : 'When the goal is reached, we reserve your seats automatically. You pay only once the trip is confirmed.'}
-        </TText>
-        <Button
-          style={styles.gapTop}
-          variant="secondary"
-          icon="hand-left-outline"
-          label={problem && !unchanged
-            ? problem
-            : pledged == null
-              ? `Pledge ${seatWord}`
-              : unchanged
-                ? `${pledged.seats} ${pledged.seats === 1 ? 'seat' : 'seats'} pledged`
-                : 'Update pledge'}
-          onPress={() => handleExpressInterest(trip)}
-          disabled={busy || unchanged || Boolean(problem)}
-          loading={pendingInterestId === trip.id}
-        />
-      </View>
-    );
-  };
-
   const destinationName = currentBooking.destination?.name || 'this destination';
 
   if (loading) {
@@ -402,7 +203,7 @@ const SelectTripScreen = ({ navigation }) => {
       onBack={() => navigation.goBack()}
       title="Choose a departure"
       subtitle={`Trips to ${destinationName}. Pick one to see the details.`}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { if (!submittingInterest.current) loadTrips({ refresh: true }); }} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => loadTrips({ refresh: true })} />}
       footer={bookableTrips.length > 0 ? (
         <FlowFooter
           label="Per seat"
@@ -412,21 +213,11 @@ const SelectTripScreen = ({ navigation }) => {
         </FlowFooter>
       ) : null}
     >
-      {bookableTrips.length === 0 && interestTrips.length === 0 ? (
+      {bookableTrips.length === 0 ? (
         <EmptyState title="No trips available" message="Please check back later or choose another destination." />
       ) : null}
 
       {bookableTrips.map(renderTripCard)}
-
-      {interestTrips.length > 0 ? (
-        <View style={styles.gapTop}>
-          <TText style={styles.sectionTitle}>Planned departures</TText>
-          <TText style={[styles.small, styles.gapBottom]}>
-            Reservations open once enough seats are pledged. Pledging is free, and we'll message you when it happens.
-          </TText>
-          {interestTrips.map(renderInterestCard)}
-        </View>
-      ) : null}
 
       {bookableTrips.length > 0 ? (
         <InfoNote title="Transparent pricing">Tankua adds a 5% service fee at checkout.</InfoNote>
@@ -480,20 +271,11 @@ const styles = StyleSheet.create({
   footLeft: { flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 1 },
   selectedTag: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, backgroundColor: 'rgba(255,184,0,0.18)' },
   selectedText: { fontFamily: TMA.fonts.headingBold, fontSize: 12, lineHeight: 16, color: C.navy },
-  eyebrow: { fontFamily: TMA.fonts.bodySemi, fontSize: 12, lineHeight: 16, color: C.goldDark },
-  providerName: { fontFamily: TMA.fonts.headingHeavy, fontSize: 16, lineHeight: 21, color: C.navy, marginTop: 1 },
-  sectionTitle: { fontFamily: TMA.fonts.headingHeavy, fontSize: 20, lineHeight: 25, color: C.navy, marginBottom: 2 },
   details: { marginTop: 14, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, gap: 12 },
   detailSection: { gap: 4 },
   detailTitle: { fontFamily: TMA.fonts.headingBold, fontSize: 14, lineHeight: 19, color: C.navy },
   detailText: { fontSize: 14, lineHeight: 20, color: C.navy },
   detailItem: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
-  interestProgress: { marginTop: 12, gap: 6 },
-  gapTop: { marginTop: 12 },
-  gapBottom: { marginBottom: 8 },
-  compactChoice: { minHeight: 56 },
-  choiceTitle: { fontFamily: TMA.fonts.headingBold, fontSize: 15, lineHeight: 20, color: C.navy },
-  input: { marginTop: 4, borderWidth: 1.5, borderColor: C.line, borderRadius: 14, backgroundColor: C.white, paddingHorizontal: 14, paddingVertical: 12, fontFamily: TMA.fonts.body, fontSize: 15, color: C.navy },
 });
 
 export default SelectTripScreen;

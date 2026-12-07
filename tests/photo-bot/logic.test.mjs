@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  parseCommand, jpegSize, documentProblem, sizeProblem, SOURCES, sourceByCode,
+  parseCommand, jpegSize, documentProblem, sizeProblem,
   encodeAction, decodeAction, commonsSearchUrl, formatProgress, MAX_FILES, placeButtons,
 } from '../../supabase/functions/photo-bot/logic.js';
 
@@ -50,14 +50,8 @@ test('sizeProblem needs a readable JPEG at least 1200 px wide', () => {
   assert.equal(sizeProblem(null), 'unreadable');
 });
 
-test('the five sources match the sheet, and only Taken by Tankua needs no detail', () => {
-  assert.equal(SOURCES.length, 5);
-  assert.deepEqual(SOURCES.map((s) => s.label), [
-    'Taken by Tankua', 'Operator, with written permission', 'Unsplash', 'Pexels', 'Wikimedia CC0 or public domain',
-  ]);
-  assert.equal(sourceByCode('tankua').detailPrompt, null);
-  for (const code of ['operator', 'unsplash', 'pexels', 'wikimedia']) assert.ok(sourceByCode(code).detailPrompt);
-  assert.equal(sourceByCode('flickr'), null);
+test('there is no source step: the src action is gone', () => {
+  assert.equal(decodeAction('src:tankua'), null);
 });
 
 test('actions round-trip through callback data within Telegram’s 64 bytes', () => {

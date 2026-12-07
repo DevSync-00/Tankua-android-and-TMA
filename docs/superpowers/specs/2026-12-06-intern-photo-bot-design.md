@@ -103,3 +103,10 @@
 
 - The exact message wording, within the tone of the intern guide.
 - How to read the JPEG header (SOF0/SOF2 marker scan).
+
+## Changes after approval (2026-12-06)
+
+- One photo per place, not 1 to 5. Minimum width 1200 px, because Gemini outputs 1200 px.
+- Interns press Start and choose from ten random places (best open priority first), not `/next`. After each submission the next ten appear. `/start` is the only command; "Can't find a photo" and "Choose a different place" are buttons.
+- No source step. A photo goes to review as soon as it is saved. `source` and `source_detail` stay in the table, unused.
+- One place at a time per intern. Migration `20261206000200_photo_bot_pick_list.sql` adds `photo_pick_list` and `claim_place`.

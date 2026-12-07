@@ -29,6 +29,94 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "addis-ababa-weather-december-january",
+    title: "Addis Ababa Weather in December and January: Warm Days, Cold Nights",
+    description: "Addis Ababa averages 23 to 24 °C by day and 7 to 9 °C at night in December and January, with rain on one to three days a month. What that means for Genna, Timkat, the sun and your bag.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/addis-ababa-from-entoto-january.jpg",
+    imageAlt: "Hazy view from Mount Entoto over the towers of central Addis Ababa, with dry brown hills behind, in January",
+    imageCredit: {
+      label: "Photo by Diego Delso, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Vista_de_Ad%C3%ADs_Abeba_desde_el_monte_Entoto,_Etiop%C3%ADa,_2024-01-19,_DD_07.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
+    readingMinutes: 4,
+    intro: "Addis Ababa in December and January is dry and sunny. Afternoons reach about 23 to 24 °C, nights drop to about 7 to 9 °C, and it rains on one to three days a month. Pack a warm layer for the evening and real sunscreen for the day.",
+    sections: [
+      {
+        heading: "How cold does Addis Ababa get in December and January?",
+        paragraphs: [
+          "Colder at night than most visitors expect. The 1991 to 2020 averages give December a high of 23.1 °C (74 °F) and a low of 7.5 °C (46 °F). January is about a degree warmer, at 23.9 °C and 8.6 °C.",
+          "That's a swing of 15 degrees in one day. You'll want a T-shirt at 2 pm and a jacket after dark. The record low for both months is 0.0 °C, so a frosty dawn has happened.",
+          "The city sits at 2,355 metres (7,726 ft). That height keeps the days mild and lets the nights get cold, even this close to the equator.",
+        ],
+      },
+      {
+        heading: "Does it rain in Addis Ababa in December or January?",
+        paragraphs: [
+          "Hardly. December averages 7.5 mm of rain on about one day. January averages 13 mm on about three. For contrast, July gets 238 mm on 27 days.",
+          "The long rains run from June to mid-September, which is also the coldest stretch of the year. In December and January you can leave the umbrella at home. A light jacket covers the odd shower.",
+        ],
+      },
+      {
+        heading: "How cold is it at the Genna vigil and at Timkat?",
+        paragraphs: [
+          "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Both fall in the coldest hours of the day, so plan for the January low of about 9 °C, and colder if you stand outside a church for hours.",
+          "This is what the gabi is for. It's a thick, four-layer cotton shawl, and it's warm enough for a night vigil. Wear socks you're happy to stand in, because you'll take your shoes off at the church door.",
+        ],
+        links: [
+          { label: "What to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" },
+        ],
+      },
+      {
+        heading: "How strong is the sun in Addis Ababa in December?",
+        paragraphs: [
+          "Much stronger than 23 °C suggests. December averages 288 hours of sunshine, a little over nine hours a day, and January about 267. Weather2travel puts December's maximum UV index at 11, which is in the extreme band.",
+          "Mild air and an extreme UV index is how people burn on their first day. Use a high-SPF sunscreen, wear a hat, and put it on again after lunch. The air is dry too, at about 52 percent average humidity, so bring lip balm.",
+        ],
+      },
+      {
+        heading: "Will the altitude affect me in Addis Ababa?",
+        paragraphs: [
+          "Addis is high, but it sits just under the height where altitude illness usually starts. The CDC flags risk for travellers who aren't used to altitude and sleep at 2,450 metres or higher. The UK's TravelHealthPro says altitude illness usually occurs above 2,500 metres. Addis is at 2,355.",
+          "Day trips go higher. Entoto, the ridge on the north edge of the city, rises above 3,000 metres. Walking uphill there takes more breath, so give yourself a slow first day in Addis before you hike, and drink more water than you would at home.",
+        ],
+        links: [{ label: "Day trips from Addis Ababa", url: "/guides/day-trips-from-addis-ababa" }],
+      },
+      {
+        heading: "What should I pack for Addis Ababa in December and January?",
+        paragraphs: ["Pack for two seasons in one day. This list covers both."],
+        bullets: [
+          "A fleece or sweater for every evening, and a proper jacket if you'll be out for the Genna vigil or Timkat dawn.",
+          "T-shirts and light layers for the afternoon.",
+          "Sunscreen, a hat and sunglasses for the hours around midday.",
+          "Lip balm and moisturiser for the dry air.",
+          "Thick socks and shoes you can slip off at a church door.",
+          "A white netela if you'll go to a service. Shiro Meda, on Entoto Road, sells them.",
+        ],
+      },
+      {
+        heading: "Is December or January a good time to visit Addis Ababa?",
+        paragraphs: [
+          "For weather, yes. You get dry roads, clear afternoons and long hours of sun, which suit walking the city and day trips out of it. The cost is the cold evenings, and a city full of people travelling for Genna and Timkat.",
+          "If you're coming for the holidays, book rooms and transport early. The holiday guide has the 2027 dates and what to plan around.",
+        ],
+        links: [{ label: "Best time to visit Ethiopia, month by month", url: "/guides/best-time-to-visit-ethiopia" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Wikipedia: Addis Ababa climate table, 1991-2020 (Météo Climat, Ethiopian Meteorological Institute, WMO, DWD)", url: "https://en.wikipedia.org/wiki/Addis_Ababa#Climate" },
+      { label: "Weather2travel: Addis Ababa weather in December", url: "https://www.weather2travel.com/ethiopia/addis-ababa/december" },
+      { label: "CDC Yellow Book: High-altitude travel and altitude illness", url: "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" },
+      { label: "TravelHealthPro: Altitude illness", url: "https://travelhealthpro.org.uk/disease/12/altitude-illness" },
+    ],
+  },
+  {
     slug: "what-to-wear-genna-timkat-shiro-meda",
     title: "What to Wear for Genna and Timkat, and Buying It at Shiro Meda",
     description: "A white netela over modest clothes is enough for Genna and Timkat. What the shawls and dresses are called, what Shiro Meda charged this year, and how to spot a printed border.",

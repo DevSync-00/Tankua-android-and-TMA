@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { useNavigation } from '@react-navigation/native';
+import { navigationRef } from './navigationRef';
+import { openPendingNotification } from '../services/openNotification';
 import { useAuth } from '../contexts/AuthContext';
 import { useProfileCompletion } from '../hooks/useProfileCompletion';
 import ProfileCompletionModal from '../components/ProfileCompletionModal';
@@ -49,6 +51,11 @@ const AuthenticatedStack = () => {
   const [modalDismissed, setModalDismissed] = useState(false);
 
   const showModal = !isComplete && !modalDismissed;
+
+  useEffect(() => {
+    const timer = setTimeout(() => openPendingNotification(navigationRef), 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleCompleteProfile = (targetField) => {
     setModalDismissed(true);

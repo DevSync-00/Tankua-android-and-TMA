@@ -996,7 +996,7 @@ function serveAsset(request) {
       'content-type': asset[1],
       'cache-control': pathname.endsWith('.html') ? 'no-cache' : 'public, max-age=31536000, immutable',
       'x-content-type-options': 'nosniff',
-      'content-security-policy': "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.chapa.co; frame-ancestors https://web.telegram.org https://*.telegram.org;",
+      'content-security-policy': "default-src 'self'; script-src 'self' https://telegram.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' https: data:; connect-src 'self' https://api.chapa.co https://www.tankua.co; frame-ancestors https://web.telegram.org https://*.telegram.org;",
       'permissions-policy': 'camera=(), microphone=(), geolocation=()',
     },
   });

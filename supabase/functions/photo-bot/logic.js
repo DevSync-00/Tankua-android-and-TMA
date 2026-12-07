@@ -5,25 +5,6 @@ export const MAX_FILES = 1;
 export const MIN_WIDTH = 1200;
 export const MAX_BYTES = 2 * 1024 * 1024;
 
-// The same five choices as the tracking sheet's Source column.
-export const SOURCES = [
-  { code: 'tankua', label: 'Taken by Tankua', detailPrompt: null },
-  {
-    code: 'operator',
-    label: 'Operator, with written permission',
-    detailPrompt: 'Who gave permission, and where is the written message saved?',
-  },
-  { code: 'unsplash', label: 'Unsplash', detailPrompt: 'Send the photographer name or the photo link.' },
-  { code: 'pexels', label: 'Pexels', detailPrompt: 'Send the photographer name or the photo link.' },
-  {
-    code: 'wikimedia',
-    label: 'Wikimedia CC0 or public domain',
-    detailPrompt: 'Send the Wikimedia Commons file link.',
-  },
-];
-
-export const sourceByCode = (code) => SOURCES.find((source) => source.code === code) || null;
-
 export function parseCommand(text) {
   const match = /^\/([A-Za-z_]+)(?:@\w+)?(?:\s+([\s\S]*))?$/.exec(String(text || '').trim());
   if (!match) return null;
@@ -67,7 +48,7 @@ export function sizeProblem(size) {
   return size.width >= MIN_WIDTH ? null : 'too-small';
 }
 
-const ACTIONS = new Set(['allow', 'block', 'approve', 'redo', 'src', 'pick', 'more', 'cant', 'swap']);
+const ACTIONS = new Set(['allow', 'block', 'approve', 'redo', 'pick', 'more', 'cant', 'swap']);
 
 export const encodeAction = (action, value) => `${action}:${value}`;
 
