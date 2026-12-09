@@ -29,6 +29,102 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "money-in-ethiopia-birr-cash-cards-telebirr",
+    title: "Money in Ethiopia: Birr, Cash, Cards and Telebirr for Visitors",
+    description: "The birr was around 161 to 164 to the US dollar in early December 2026. Where to change money, which Addis Ababa ATMs take foreign cards, the 3,000 birr cash limit, and whether visitors can use telebirr.",
+    category: "Travel planning",
+    location: "Ethiopia",
+    image: "/images/pexels-christian-alemu-127251395-30177512.jpg",
+    imageAlt: "Towers of central Addis Ababa lit up at sunset under an orange sky",
+    imageCredit: {
+      label: "Photo by Christian Alemu, Pexels",
+      url: "https://www.pexels.com/photo/30177512/",
+      license: { label: "Pexels License", url: "https://www.pexels.com/license/" },
+    },
+    publishedAt: "2026-12-09",
+    updatedAt: "2026-12-09",
+    readingMinutes: 6,
+    intro: "Bring a Visa debit card and some US dollars or euros. Change cash at a bank or licensed forex bureau and keep every receipt. Draw birr from Commercial Bank of Ethiopia, Dashen, Hibret or Zemen ATMs. Outside big hotels, expect to pay in cash or by telebirr.",
+    sections: [
+      {
+        heading: "How much is the Ethiopian birr worth?",
+        paragraphs: [
+          "In the first week of December 2026, one US dollar bought between about 161 and 164 birr, depending on which rate tracker you check. That's the official rate, the one banks and licensed bureaus work from.",
+          "The rate moves fast. The National Bank of Ethiopia let the birr float on 29 July 2024, and by December 2025 it was more than three times weaker than before the float. Check a live rate the day you change money, not the figure in a guidebook, this one included.",
+          "Banks set their own rates now, and they don't all match. In September 2025 retail rates differed by nearly 15 birr per dollar from one institution to the next. If you're changing a large amount, ask at two places first.",
+        ],
+      },
+      {
+        heading: "Should I change money on the street?",
+        paragraphs: [
+          "No. The street rate is better, but not by enough to matter, and it's illegal. The Ethiopian Economics Association put the parallel rate at 187 birr per dollar at the end of September 2026, a gap of about 16 percent over the official rate.",
+          "Changing money outside a bank or licensed bureau can bring a fine or detention. You also lose the receipt, and without a receipt you can't change leftover birr back when you leave.",
+        ],
+      },
+      {
+        heading: "Where can I change money in Addis Ababa?",
+        paragraphs: [
+          "At a bank branch, a licensed forex bureau, or the bank counters at Bole airport. Bring your passport. US dollars are the easiest currency to change, and euros come second.",
+          "Keep every exchange receipt in your passport wallet. On the way out, a forex bureau can change up to USD 500 of birr back for a tourist who shows a passport, visa and air ticket. Above that, you need the bank receipt from when you changed money in.",
+          "Don't change everything on day one. Birr you can't spend is hard to get rid of, and you can't take much of it home.",
+        ],
+      },
+      {
+        heading: "How much cash can I bring into Ethiopia?",
+        paragraphs: [
+          "Two rules matter. You can carry up to 3,000 birr in or out of the country, or 10,000 birr if you're travelling to Djibouti. Customs can seize anything over that.",
+          "For foreign currency, declare anything above USD 10,000, or the same amount in another currency, when you land, and keep the declaration form. The National Bank changed several foreign exchange rules in February 2026, mostly for banks and businesses, so check the cash rules with your airline or the Ethiopian embassy before you fly.",
+        ],
+        links: [{ label: "Ethiopia travel requirements: visa, health and entry", url: "/guides/ethiopia-travel-requirements" }],
+      },
+      {
+        heading: "Do ATMs in Ethiopia take foreign cards?",
+        paragraphs: [
+          "Many do, in Addis Ababa and the bigger towns. Commercial Bank of Ethiopia, Dashen, Hibret (the former United Bank) and Zemen run ATMs that take Visa and Mastercard debit cards. Visa works at the most machines.",
+          "Each bank sets its own withdrawal limit, and the limits are low, so you may need two or three withdrawals for a week's cash. The local bank may charge a fee each time, and your own bank usually adds a foreign fee on top. Check both before you leave home, and tell your bank where you're going.",
+          "Machines go offline, and ATMs outside the cities run out of cash. Use ATMs inside a bank or hotel in daylight, and carry enough birr before you leave Addis for anywhere smaller.",
+        ],
+      },
+      {
+        heading: "Can I pay by card in Ethiopia?",
+        paragraphs: [
+          "Only in a few places. Large hotels, travel agencies, upmarket supermarkets and some restaurants in Addis Ababa take cards. Some hotels add a surcharge for it, so ask before you hand the card over.",
+          "Paying in US dollars is limited to authorised businesses: tourist hotels, licensed guest houses, tour operators, airline offices, duty-free shops and the SIM counters at the airport. Everywhere else, from taxis to cafés to markets, prices are in birr.",
+        ],
+      },
+      {
+        heading: "Can visitors use telebirr?",
+        paragraphs: [
+          "Yes. Telebirr is Ethio telecom's mobile money service, and a valid passport is on its list of accepted ID. You need an Ethio telecom SIM first. The visitor plans sold at Bole airport include one, and the shop registers it to your passport.",
+          "Register by dialling *127# and setting a PIN, or ask at any Ethio telecom shop. Load birr at an agent, then pay by scanning a shop's QR code or sending money to a phone number. Ethio telecom caps the balance on its entry-level account, so don't load a whole trip's money at once.",
+          "Telebirr is handy in Addis for ride-hailing, cafés and small shops that don't take cards. It doesn't replace cash outside the city.",
+        ],
+      },
+      {
+        heading: "How much cash should I carry for Genna and Timkat?",
+        paragraphs: [
+          "Get your birr before the holidays. Genna on January 7 and Timkat on January 19 are public holidays, so banks close, and ATMs near busy areas can empty fast.",
+          "Small notes help at church gates, coffee stalls and markets. Ask for 50 and 100 birr notes when you change money, and keep a stack of them separate from the larger notes.",
+        ],
+        links: [
+          { label: "Genna and Timkat 2027: dates and holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" },
+          { label: "Can you leave Addis Ababa airport during a layover?", url: "/guides/addis-ababa-airport-layover" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Xe: ETB to USD rate (December 7, 2026)", url: "https://www.xe.com/en-us/currencyconverter/convert/?Amount=1&From=ETB&To=USD" },
+      { label: "Exchange Rates Now: USD to ETB (December 7, 2026)", url: "https://www.exchangeratesnow.com/exchange-rates/?from=USD&to=ETB" },
+      { label: "Wikipedia: 2024 Ethiopian foreign exchange rate policy", url: "https://en.wikipedia.org/wiki/2024_Ethiopian_foreign_exchange_rate_policy" },
+      { label: "Stockmarket.et: The birr got calmer, the gap got wider (EEA data, Q3 2026)", url: "https://www.stockmarket.et/the-birr-got-calmer-the-gap-got-wider-infographics/" },
+      { label: "Ethiopia Driver: Cash, cards and ATMs in Ethiopia (checked September 28, 2026)", url: "https://ethiopiadriver.com/ethiopia/cash-cards-and-atms-in-ethiopia-how-to-pay-as-a-tourist" },
+      { label: "Addis Standard: National Bank amends forex directive (FXD/04/2026)", url: "https://addisstandard.com/national-bank-amends-forex-directive-allowing-international-payment-cards-easing-fx-account-rules/" },
+      { label: "Ethio telecom: telebirr registration requirements", url: "https://www.ethiotelecom.et/telebirr/telebirr-registration/" },
+      { label: "Ethio telecom: international visitors plan", url: "https://ethiotelecom.et/international-visitors-plan" },
+    ],
+  },
+  {
     slug: "addis-ababa-weather-december-january",
     title: "Addis Ababa Weather in December and January: Warm Days, Cold Nights",
     description: "Addis Ababa averages 23 to 24 °C by day and 7 to 9 °C at night in December and January, with rain on one to three days a month. What that means for Genna, Timkat, the sun and your bag.",

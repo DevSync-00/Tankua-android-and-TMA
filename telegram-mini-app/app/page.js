@@ -864,8 +864,8 @@ function GuideCard({ guide }) {
 }
 
 function SectionHeader({ title, action, onAction }) { return <div className="section-head"><h2>{title}</h2>{action&&<button onClick={onAction}>{action}</button>}</div>; }
-function DestinationHero({d,open}) { return <button className="hero-card" onClick={()=>open(d)} style={{backgroundImage:`linear-gradient(180deg,transparent 35%,rgba(5,15,28,.88) 100%),url("${d.image}")`}}><div className="hero-content"><h3>{d.name}</h3><p className="hero-location"><MapPin size={13}/>{d.city}</p><div className="hero-meta"><span className="hero-rating"><Star size={13} fill="#ffb800" color="#ffb800"/> {d.rating}</span>{d.price ? <b className="hero-price">From {money(d.price, d.currency)}</b> : null}</div></div></button>; }
-function DestinationCard({d,open,note}) { return <button className="destination-card" onClick={()=>open(d)}><div className="card-image" style={{backgroundImage:`url("${d.image}")`}}><span>{d.category}</span><Heart size={18}/></div><div className="card-copy"><h3>{d.name}</h3><p><MapPin size={13}/>{note || d.city}</p><div><span><Star size={13} fill="currentColor"/> {d.rating}</span>{d.price ? <b>{money(d.price, d.currency)}</b> : null}</div></div></button>; }
+function DestinationHero({d,open}) { return <button className="hero-card" onClick={()=>open(d)} style={{backgroundImage:`linear-gradient(180deg,transparent 35%,rgba(5,15,28,.88) 100%),url("${d.image}")`}}><div className="hero-content"><h3>{d.name}</h3><p className="hero-location"><MapPin size={13}/>{d.city}</p><div className="hero-meta"><span className="hero-rating"><Star size={13} fill="#ffb800" color="#ffb800"/> {d.rating||'New'}</span>{d.price ? <b className="hero-price">From {money(d.price, d.currency)}</b> : null}</div></div></button>; }
+function DestinationCard({d,open,note}) { return <button className="destination-card" onClick={()=>open(d)}><div className="card-image" style={{backgroundImage:`url("${d.image}")`}}><span>{d.category}</span><Heart size={18}/></div><div className="card-copy"><h3>{d.name}</h3><p><MapPin size={13}/>{note || d.city}</p><div><span><Star size={13} fill="currentColor"/> {d.rating||'New'}</span>{d.price ? <b>{money(d.price, d.currency)}</b> : null}</div></div></button>; }
 
 function Detail({ destination:d, catalog, linkedTripId, back, book, expressInterest, checkTripInterest, notify, favorites = [], toggleFavorite }) {
   const destinationTrips = catalog.trips.filter(trip => trip.destination_id === d.id);
@@ -967,7 +967,7 @@ function Detail({ destination:d, catalog, linkedTripId, back, book, expressInter
           ))}
         </section>
       )}
-      <div className="quick-facts"><div><Star/><b>{d.rating}</b><span>{d.reviews} reviews</span></div><div><Clock3/><b>{d.duration}</b><span>Duration</span></div><div><ShieldCheck/><b>Verified</b><span>Tankua partner</span></div></div>
+      <div className="quick-facts"><div><Star/><b>{d.rating||'New'}</b><span>{d.reviews ? `${d.reviews} reviews` : 'No reviews yet'}</span></div>{d.duration ? <div><Clock3/><b>{d.duration}</b><span>Duration</span></div> : null}<div><ShieldCheck/><b>Verified</b><span>Tankua partner</span></div></div>
       <h2>About this place</h2><FormattedText className="body-copy" text={d.description}/>
       {destinationTrip && <><h2>What’s included</h2><div className="included"><span><Check/>Round-trip transport</span><span><Check/>Professional guide</span><span><Check/>Entrance fees</span><span><Check/>24/7 trip support</span></div></>}
       {provider&&<div className="provider">{provider.logo_url?<img className="provider-logo-image" src={provider.logo_url} alt={`${provider.name} logo`}/>:<div className="provider-logo"><Building2/></div>}<div><small>OPERATED BY</small><b>{provider.name}</b><p>{Number(provider.rating||0).toFixed(1)} ★ · Verified provider</p></div><ChevronRight/></div>}
