@@ -1662,7 +1662,7 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "best-time-to-visit-ethiopia",
     title: "Best Time to Visit Ethiopia: A Month-by-Month Guide",
-    description: "Choose the best season for Ethiopia based on weather, trekking conditions, festivals, landscapes, and the regions you want to explore.",
+    description: "October to February is the best time for most of Ethiopia: dry highland days and the Genna and Timkat festivals. The south and the Danakil run on different seasons. Here is when to go where.",
     category: "Trip planning",
     location: "Ethiopia",
     image: "/images/blue-nile-falls-ethiopia-august.jpg",
@@ -1673,38 +1673,225 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
     },
     publishedAt: "2026-09-15",
-    updatedAt: "2026-09-28",
-    readingMinutes: 7,
-    intro: "Ethiopia can be visited throughout the year, but the right month depends on where you are going. The northern highlands, the hot Danakil lowlands, and the rainy southwest do not share one climate. Use your route—not a single national forecast—to choose your dates.",
-    advisory: { checkedAt: "2026-11-27", text: "October to January is still the dry season, but the northern route this guide describes isn't open to visitors right now. The UK and Irish governments currently advise against all travel to Amhara and Tigray, which include Lalibela, Gondar, Bahir Dar, the Simien Mountains, and Aksum. For this season, read our holiday travel update and check the current advice for each region on your route.", links: northAdvisoryLinks },
+    updatedAt: "2026-12-09",
+    readingMinutes: 8,
+    intro: "October to February is the best time to visit most of Ethiopia. The main rains are over, highland skies are clear, and Genna (January 7) and Timkat (January 19 in 2027) both fall in this window. The south and the Danakil run on different seasons, so pick your months by region, not by one national forecast.",
+    advisory: { checkedAt: "2026-12-09", text: "October to February is the dry season, but most of the northern route is under travel warnings. As of early December, the UK still advises against all travel to Amhara and Tigray, which include Lalibela, Gondar, Bahir Dar, the Simien Mountains and Aksum, and the US says not to travel there. Local operators report that the area has been calm and that some northern flights are running again. Until the official advice changes, most travel insurance won't cover a trip there, so check your policy before you book.", links: northAdvisoryLinks },
     sections: [
-      { heading: "October to January: clear highland days", paragraphs: ["For many first-time visitors, October through January offers the easiest conditions in Addis Ababa and the northern highlands. The main rains have usually eased, visibility is good, and daytime temperatures are comfortable at destinations such as Lalibela, Gondar, and the Simien Mountains.", "This period also includes major celebrations. Ethiopian Christmas is observed in early January, while Timkat usually follows later in the month. Festival dates create memorable journeys but can also mean fuller hotels and busy transport, so reserve early."], bullets: ["Good for the northern historical route", "Clearer views for highland trekking", "Book early around major religious festivals"] },
-      { heading: "February to May: warmer and often quieter", paragraphs: ["February and March remain strong months for highland travel. Trails are generally drier, visitor numbers may be lower than during the January festival period, and days become gradually warmer.", "Short rains can arrive in parts of the country during March, April, and May. They rarely affect every region in the same way. Leave flexibility for road journeys and ask your local provider about current conditions before departing."], bullets: ["Consider February or March for trekking", "Carry a light waterproof layer", "Confirm road conditions for remote routes"] },
-      { heading: "June to September: green season", paragraphs: ["The main rainy season affects much of the central and northern highlands from roughly June into September. Landscapes become intensely green and waterfalls grow more powerful, but cloud, rain, and rough roads can complicate hikes and long drives.", "This is not a universal reason to avoid Ethiopia. The east and parts of the south follow different patterns, and the green season can reward flexible travelers. September is especially significant because Ethiopian New Year and Meskel bring public celebrations."], bullets: ["Build buffer time into road itineraries", "Use waterproof luggage protection", "Do not assume conditions are identical nationwide"] },
-      { heading: "Match the season to the destination", paragraphs: ["For Danakil, prioritize the cooler part of the year and use an experienced operator. For the Simien and Bale Mountains, ask about trail and visibility conditions. For the Omo Valley, road access and local rain matter more than the forecast in Addis Ababa.", "Before booking, compare the climate of every stop, the altitude changes, and any festival dates. A well-timed regional itinerary is more valuable than chasing one supposedly perfect month for the whole country."] },
+      {
+        heading: "When is the best time to visit Ethiopia?",
+        paragraphs: [
+          "For a first trip, go between October and February. Ethiopians divide the year into three seasons. Bega, the dry season, runs from about October to February. Belg brings shorter rains from about February to May. Kiremt, the main rainy season, runs from mid-June to mid-September and brings 50 to 80 percent of the year's rain, according to the World Bank's climate data.",
+          "The difference is large. In Addis Ababa, December averages about 5 mm of rain and August about 210 mm. Most of the country's best-known sights sit in the highlands, which follow this pattern, so the dry months make road trips, treks and church visits easier.",
+        ],
+        bullets: [
+          "First visit and the northern historical route: October to February",
+          "Trekking in the Simien or Bale Mountains: October to March",
+          "Danakil Depression: November to March",
+          "Omo Valley: November to February, avoiding late March to June",
+          "Festivals: early January for Genna and Timkat, late September for Meskel",
+        ],
+      },
+      {
+        heading: "What is Ethiopia like month by month?",
+        paragraphs: [
+          "Here is the highland pattern, with notes where other regions differ. Festival dates are for 2027.",
+        ],
+        bullets: [
+          "January: dry and the busiest month. Genna is January 7 and Timkat January 19. Book flights and hotels months ahead.",
+          "February: still dry in the highlands, warmer, with fewer visitors after Timkat. A good month for trekking.",
+          "March: warm and mostly dry in the north. Belg showers start in places. The Danakil starts getting very hot.",
+          "April and May: belg rains, usually short afternoon showers in the highlands. The Omo Valley is at its wettest. Fasika, Ethiopian Easter, is May 2, 2027.",
+          "June to August: kiremt. Heavy rain in the highlands, muddy trails, cloud on the peaks and slow roads. The Blue Nile Falls are at full flow.",
+          "September: the rains ease and the hills turn green and yellow with meskel daisies. Ethiopian New Year is September 12 and Meskel September 28.",
+          "October: clear and green, the best month for Simien wildflowers. The south gets a short rainy spell.",
+          "November: dry across most of the country and quieter than December. The start of the Danakil season.",
+          "December: the driest month in Addis. Diaspora visitors fill flights before Genna, and many Orthodox Christians keep the Advent fast.",
+        ],
+        links: [{ label: "Tankua's Addis Ababa weather guide for December and January", url: "/guides/addis-ababa-weather-december-january" }],
+      },
+      {
+        heading: "When should I visit Lalibela, Gondar and the Simien Mountains?",
+        paragraphs: [
+          "Go between October and March. In the Simien Mountains, the rains fall mostly from June to August and often last into the first half of September. October brings green slopes and wildflowers. November to February has the clearest views but cold nights at camp.",
+          "Genna in Lalibela and Timkat in Gondar are the biggest events of the northern year. Rooms in both towns sell out early, and services and processions take priority over sightseeing. If you want quiet churches, go in February, March or November.",
+        ],
+        links: [
+          { label: "Tankua's Lalibela travel guide", url: "/guides/lalibela-travel-guide" },
+          { label: "Tankua's Simien Mountains trekking guide", url: "/guides/simien-mountains-trekking-guide" },
+        ],
+      },
+      {
+        heading: "When should I visit the Danakil Depression?",
+        paragraphs: [
+          "Go between November and March. The Danakil is one of the hottest places on earth. Daytime highs are in the high 30s °C in January and climb into the mid-40s by April. In the summer months they can pass 45 °C, and few operators run group trips then.",
+          "Even in the cool season, trips start before dawn and rest through the middle of the day. Use an operator with experience in Afar who carries water, a cook and local escorts, and check the current advice for Afar before you book.",
+        ],
+        links: [{ label: "Tankua's Danakil Depression guide", url: "/guides/danakil-depression-travel-guide" }],
+      },
+      {
+        heading: "When should I visit the Omo Valley and the south?",
+        paragraphs: [
+          "The south has its own rains. The Omo Valley has a long wet season from late March to June and a shorter one in October. Roads to the villages are dirt, and heavy rain can cut them, so the wet months mean lost days.",
+          "November to February is the easiest time. June to September also works in the south, while the highlands are wet, though days are hot. Ask your operator which market days fall on your route, since those set the itinerary more than the weather does.",
+        ],
+      },
+      {
+        heading: "Is the rainy season a bad time to visit Ethiopia?",
+        paragraphs: [
+          "Not for every trip. From June to September, Addis Ababa has cool days with rain most afternoons. Hotels and guides are easier to book, the countryside is green, and waterfalls run at full strength.",
+          "Treks and long drives are where the rain hurts. Trails turn to mud, clouds hide the views you came for, and landslides can close highland roads. If your trip is mostly Addis, the south or the east, the rainy season is fine. If it's a northern road trip or a trek, wait for October.",
+        ],
+      },
+      {
+        heading: "When are Ethiopia's main festivals in 2027?",
+        paragraphs: [
+          "Festival dates follow the Ethiopian calendar, so their Gregorian dates can shift by a day between years. These are the dates for 2027.",
+        ],
+        bullets: [
+          "Genna, Ethiopian Christmas: Thursday, January 7, after an overnight service on January 6",
+          "Timkat, Epiphany: Tuesday, January 19, with Ketera processions on January 18",
+          "Fasika, Ethiopian Easter: Sunday, May 2, after the 55-day Lent fast",
+          "Enkutatash, Ethiopian New Year: Sunday, September 12",
+          "Meskel: Tuesday, September 28, with the Demera bonfire the evening before",
+        ],
+        links: [
+          { label: "Tankua's Ethiopian festivals guide", url: "/guides/ethiopian-festivals-travel-guide" },
+          { label: "Tankua's Ethiopian calendar guide", url: "/guides/ethiopian-calendar-and-time-guide" },
+        ],
+      },
+      {
+        heading: "When is Ethiopia quietest?",
+        paragraphs: [
+          "Mid-December to late January is the peak. Diaspora families fly home for Genna and festival visitors arrive for Timkat, so flights into Addis and northern hotels fill first. February, March and November give you dry weather with fewer people.",
+          "June to August is the quietest stretch. It suits travelers who want Addis, the south or a relaxed pace, and who don't mind rain most afternoons.",
+        ],
+      },
     ],
     relatedTourQuery: "Ethiopia",
+    sources: [
+      { label: "World Bank Climate Change Knowledge Portal: Ethiopia current climate", url: "https://climateknowledgeportal.worldbank.org/node/1452" },
+      { label: "WeatherSpark: Average weather in Addis Ababa", url: "https://weatherspark.com/y/100668/Average-Weather-in-Addis-Ababa-Ethiopia-Year-Round" },
+      { label: "Brilliant Ethiopia: When to go to the Simien Mountains", url: "https://brilliant-ethiopia.com/when-to-go-to-the-simien-mountains" },
+      { label: "Brilliant Ethiopia: When to visit the Omo Valley", url: "https://brilliant-ethiopia.com/when-to-visit-the-omo-valley" },
+      { label: "Brilliant Ethiopia: Best time to visit the Danakil Depression", url: "https://brilliant-ethiopia.com/best-time-to-visit-the-danakil-depression" },
+      { label: "Rove.me: Danakil Depression by month", url: "https://rove.me/to/ethiopia/danakil-depression" },
+      { label: "Timeanddate: Ethiopia holidays 2027", url: "https://www.timeanddate.com/holidays/ethiopia/2027" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      { label: "US Embassy Addis Ababa: Security alert, November 19, 2026", url: "https://et.usembassy.gov/security-alert-u-s-embassy-addis-ababa-ethiopia-november-19-2026/" },
+    ],
   },
   {
     slug: "lalibela-travel-guide",
-    title: "Lalibela Travel Guide: Churches, Culture, and Practical Tips",
-    description: "Plan a respectful visit to Lalibela’s rock-hewn churches with practical advice on timing, local guides, clothing, walking, and longer stays.",
+    title: "Lalibela Travel Guide: Churches, Tickets and Practical Tips",
+    description: "Lalibela's 11 rock-hewn churches need one to two full days. How the church groups fit together, what the ticket costs, what to wear, when to go and what to see nearby.",
     category: "Cultural travel",
     location: "Lalibela",
     image: "/images/pexels-ludo-van-den-nouweland-214324419-12344920.jpg",
-    imageAlt: "Historic rock-hewn architecture in Lalibela, Ethiopia",
+    imageAlt: "A man in a white turban and shawl sits reading beside the carved stone walls of a Lalibela church",
+    imageCredit: {
+      label: "Photo by Ludo van den Nouweland, Pexels",
+      url: "https://www.pexels.com/photo/12344920/",
+      license: { label: "Pexels License", url: "https://www.pexels.com/license/" },
+    },
     publishedAt: "2026-09-16",
-    updatedAt: "2026-09-28",
-    readingMinutes: 6,
-    intro: "Lalibela is a living place of worship, not an open-air museum. Its rock-hewn churches reward unhurried exploration, a knowledgeable local guide, and consideration for the people who pray and serve there every day.",
-    advisory: { checkedAt: "2026-11-27", text: "Lalibela is in Amhara region. The UK and Irish governments currently advise against all travel there, and Lalibela flights were reported suspended in late September after fighting near the town. Don't plan a visit until the advice changes and flights resume. Check your government's current advice before you book.", links: northAdvisoryLinks },
+    updatedAt: "2026-12-09",
+    readingMinutes: 8,
+    intro: "Plan at least one full day for Lalibela's 11 rock-hewn churches, and two if you can. Hire a local guide, wear shoes you can slip off, and expect the foreign visitor ticket to cost about US$50 for five days. The churches are still used for daily worship, so services come first.",
+    advisory: { checkedAt: "2026-12-09", text: "Lalibela is in Amhara region. Local operators report that the town has been calm in recent weeks and that Ethiopian Airlines flights have restarted after the September suspension. The official advice hasn't changed: as of early December, the UK advises against all travel to Amhara and the US says not to travel there. Most travel insurance won't cover a trip against that advice, including medical evacuation. Check the current advice, your policy and your flight before you book.", links: northAdvisoryLinks },
     sections: [
-      { heading: "Give the churches enough time", paragraphs: ["The churches are arranged in groups connected by paths, trenches, and passages. A rushed stop can reduce the experience to photographs. Allow at least a full day for the principal sites; two days create room for deeper context, changing light, and a less hurried pace.", "Opening conditions and religious services can affect access. A local guide can sequence the visit sensibly and explain the engineering, religious symbolism, and continuing traditions without interrupting worship."], bullets: ["Wear shoes that are easy to remove", "Carry socks for hot or rough stone", "Ask before photographing people or services"] },
-      { heading: "Dress and behave respectfully", paragraphs: ["Choose clothing that covers shoulders and knees. Women may wish to carry a light scarf for church visits. Speak quietly near worshippers and follow instructions from clergy, attendants, and your guide.", "Photography rules can change by location or occasion. Never assume that a camera ticket permits every kind of image. Avoid flashes during services and request permission before photographing clergy or worshippers at close range."] },
-      { heading: "Explore beyond the main complex", paragraphs: ["Lalibela’s surrounding highlands include monasteries, viewpoints, villages, and hiking routes. These excursions can turn a checklist visit into a more complete understanding of the landscape that shaped the town.", "Distances and trail difficulty vary. Discuss transport, elevation, meals, and return times before setting out. Use an established local provider for remote sites rather than arranging an unclear route on arrival."], bullets: ["Add a highland excursion if your schedule allows", "Carry water and sun protection", "Confirm what entrance fees and transport are included"] },
-      { heading: "Plan around festivals carefully", paragraphs: ["Major religious celebrations can make Lalibela extraordinary and extremely busy. Accommodation, guides, and transport may sell out well in advance. Expect crowds and accept that worship takes priority over sightseeing.", "If you prefer quieter observation, travel outside peak festival dates. You will still encounter a living religious landscape, with more space to understand individual churches and speak with your guide."] },
+      {
+        heading: "What is Lalibela?",
+        paragraphs: [
+          "Lalibela is a small town in the Amhara highlands, at about 2,500 metres. It is known for 11 churches carved down into solid rock rather than built up from the ground. Tradition credits King Gebre Meskel Lalibela of the Zagwe dynasty, who ruled in the late 12th and early 13th centuries and set out to create a new Jerusalem. UNESCO listed the churches as a World Heritage Site in 1978.",
+          "This is a working holy town, not a museum. Priests hold services every day, pilgrims walk here from across the country, and deacons study in the church compounds. You'll enjoy it more if you treat a visit as a guest in someone's church.",
+        ],
+      },
+      {
+        heading: "How are the Lalibela churches laid out?",
+        paragraphs: [
+          "The churches sit in two main groups joined by trenches, tunnels and passages, plus one church standing on its own. The northern group includes Bete Medhane Alem, thought to be the largest monolithic church in the world at about 33 by 23 metres. Next to it are Bete Maryam, Bete Meskel, Bete Denagel and Bete Golgotha-Mikael.",
+          "The southeastern group includes Bete Amanuel, Bete Merkorios, Bete Abba Libanos, Bete Gabriel-Rufael and the small Bete Lehem. Bete Giyorgis, the Church of Saint George, stands apart to the west. It is cut in the shape of a cross into a pit about 15 metres deep, and it's the picture most people know.",
+          "Most guides split the visit into sessions: one group in the morning, the other in the afternoon, and Bete Giyorgis as a separate stop.",
+        ],
+        links: [{ label: "UNESCO: Rock-Hewn Churches, Lalibela", url: "https://whc.unesco.org/en/list/18" }],
+      },
+      {
+        heading: "How much does it cost to visit the Lalibela churches?",
+        paragraphs: [
+          "Several 2026 visitor guides put the ticket for foreign visitors at US$50, valid for five consecutive days and covering all 11 churches. Confirm the price at the ticket office, because fees change. Keep the ticket with you, since attendants check it at each group.",
+          "A licensed guide costs extra. Agree the fee and what it covers before you start. Shoe minders at each church expect a small tip, so carry small birr notes. The churches usually close for a break around midday, roughly noon to 2 pm, so plan your sessions around it.",
+        ],
+        bullets: [
+          "Ticket: about US$50 for five days, check locally",
+          "Guide: agree the price in advance",
+          "Carry small notes for shoe minders and tips",
+          "Expect a midday closure of about two hours",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "How many days do I need in Lalibela?",
+        paragraphs: [
+          "One full day covers both church groups and Bete Giyorgis at a steady pace. Two days let you split the groups, return to the churches you liked best, and add Asheton Maryam monastery. Three days leave time for Yemrehanna Kristos outside town.",
+          "If you can, stay over a Sunday or a saint's day. Morning services, with chanting, drums and crowds in white, show you what the churches are for.",
+        ],
+      },
+      {
+        heading: "What should I wear and how should I behave?",
+        paragraphs: [
+          "Cover your shoulders and knees. Women may want a light scarf. You take your shoes off at every church door, so wear shoes that slip on and off, and bring socks: the stone floors are cold in the morning and rough in places. A small torch helps in the dark passages.",
+          "Speak quietly, don't walk through a service, and follow what clergy and your guide tell you. Ask before you photograph priests or worshippers up close, and never use a flash during a service.",
+        ],
+        bullets: [
+          "Slip-on shoes and a pair of socks",
+          "Clothes that cover shoulders and knees",
+          "A small torch for the tunnels",
+          "Ask before photographing people",
+        ],
+      },
+      {
+        heading: "What can I see near Lalibela?",
+        paragraphs: [
+          "Asheton Maryam is a monastery on the mountain above town, reached through a narrow gap in the rock. The walk up takes two to three hours, or you can hire a mule. Go in the morning, carry water, and allow for the altitude.",
+          "Yemrehanna Kristos is a church built of wood and stone inside a cave, unlike the rock-cut churches in town. It is about 40 to 45 km away by road, roughly an hour and a half each way by 4x4. A road only reached it in 2000, and it is still quieter than the town churches.",
+        ],
+        bullets: [
+          "Asheton Maryam: half a day on foot or by mule",
+          "Yemrehanna Kristos: half a day by 4x4",
+          "Agree the price for transport, guide and entry before you set out",
+        ],
+      },
+      {
+        heading: "When is the best time to visit Lalibela?",
+        paragraphs: [
+          "October to February is dry, with clear days and cold nights. Genna on January 7 is Lalibela's biggest day of the year. Tens of thousands of pilgrims arrive, rooms sell out months ahead, and you'll see more worship than architecture.",
+          "February, March and November are quieter and still dry. From June to September the main rains make paths slippery and the drive up from the airport slower, though the town is green and almost empty of visitors.",
+        ],
+        links: [{ label: "Tankua's guide to the best time to visit Ethiopia", url: "/guides/best-time-to-visit-ethiopia" }],
+      },
+      {
+        heading: "How do I get to Lalibela?",
+        paragraphs: [
+          "Most visitors fly from Addis Ababa on Ethiopian Airlines. The airport is outside town, so book a transfer with your hotel. Check the flight status a few days before you travel, because northern flights have been suspended and changed at short notice.",
+          "By road, Lalibela is a long two-day drive from Addis, and the route crosses parts of Amhara covered by the travel warnings. Flying is the better choice while the advice stands.",
+        ],
+      },
     ],
     relatedTourQuery: "Lalibela",
+    sources: [
+      { label: "UNESCO World Heritage Centre: Rock-Hewn Churches, Lalibela", url: "https://whc.unesco.org/en/list/18" },
+      { label: "Encyclopaedia Britannica: Lalibela", url: "https://www.britannica.com/print/article/328345" },
+      { label: "Wikipedia: Rock-Hewn Churches, Lalibela", url: "https://en.wikipedia.org/wiki/Rock-Hewn_Churches,_Lalibela" },
+      { label: "Rough Guides: Asheton Maryam Monastery", url: "https://www.roughguides.com/destinations/africa/ethiopia/lalibela-around/around-lalibela/asheton-maryam-monastery/" },
+      { label: "Lonely Planet: Yemrehanna Kristos", url: "https://www.lonelyplanet.com/ethiopia/lalibela/attractions/yemrehanna-kristos/a/poi-sig/1424842/355297" },
+      { label: "Wikipedia: Yemrehana Krestos Church", url: "https://en.wikipedia.org/wiki/Yemrehana_Krestos_Church" },
+      { label: "Against the Compass: Visiting Lalibela (tickets and hours)", url: "https://againstthecompass.com/en/visit-lalibela/" },
+      { label: "Hilltop Lodge Lalibela: Church ticket guide", url: "https://hilltoplodgelalibela.com/lalibela-church-ticket-guide-prices-access-and-visitor-tips/" },
+      { label: "Drive Ethiopia: Is it safe to travel to Lalibela?", url: "https://driveethiopia.com/blog/is-it-safe-to-travel-to-lalibela/" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      { label: "US Embassy Addis Ababa: Security alert, November 19, 2026", url: "https://et.usembassy.gov/security-alert-u-s-embassy-addis-ababa-ethiopia-november-19-2026/" },
+    ],
   },
   {
     slug: "simien-mountains-trekking-guide",
