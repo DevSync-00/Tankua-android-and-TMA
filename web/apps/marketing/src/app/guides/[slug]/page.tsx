@@ -21,7 +21,8 @@ export function generateMetadata({ params }: Props): Metadata {
   const guide = getGuide(params.slug);
   if (!guide) return { title: "Guide Not Found", robots: { index: false, follow: false } };
   const path = `/guides/${guide.slug}`;
-  const image = { url: guide.image, alt: guide.imageAlt };
+  // 1200x630 share card made by scripts/make-og-images.py; the build fails if one is missing.
+  const image = { url: `/images/og/${guide.slug}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: guide.title };
   return {
     title: guide.title,
     description: guide.description,
