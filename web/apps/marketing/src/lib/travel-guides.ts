@@ -31,7 +31,7 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "getting-around-addis-ababa",
     title: "Getting Around Addis Ababa: Ride Apps, Taxis and Light Rail",
-    description: "Use RIDE, Feres or Yango: the fare shows before you book and you pay in birr. How airport transfers, minibus taxis and the light rail work, and when to walk.",
+    description: "Use Yango, with RIDE or Feres as a backup: the fare shows before you book and you pay in birr. Plus airport transfers, minibuses, light rail and walking.",
     category: "Travel planning",
     location: "Addis Ababa",
     image: "/images/addis-ababa-light-rail-lideta.jpg",
@@ -42,9 +42,9 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "Free Art License", url: "https://artlibre.org/licence/lal/en/" },
     },
     publishedAt: "2026-12-14",
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-15",
     readingMinutes: 7,
-    intro: "Use a ride-hailing app. RIDE, Feres and Yango show the fare before you book, the driver finds you, and you pay in cash birr or, on RIDE, with telebirr. There's no Uber or Bolt in Addis Ababa. Minibus taxis and the light rail cost very little, but they're crowded and hard with bags.",
+    intro: "Use Yango. It shows the fare before you book, the driver finds you, and you pay in cash birr. RIDE and Feres work the same way and make good backups. There's no Uber or Bolt in Addis Ababa. Minibus taxis and the light rail cost very little, but they're crowded and hard with bags.",
     sections: [
       {
         heading: "What is the best way to get around Addis Ababa?",
@@ -53,7 +53,7 @@ export const travelGuides: TravelGuide[] = [
           "Use your hotel's car for the airport and for late nights if it has one. Walk short daytime trips within one neighbourhood. Save minibuses and the light rail for when you're travelling light and want to see how the city moves.",
         ],
         bullets: [
-          "Most trips: RIDE, Feres or Yango",
+          "Most trips: Yango, with RIDE or Feres as a backup",
           "Airport and late nights: hotel car or a pre-booked app ride",
           "Short daytime hops: walk",
           "Cheap and local, without luggage: minibus or light rail",
@@ -62,7 +62,8 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Which ride-hailing apps work in Addis Ababa?",
         paragraphs: [
-          "RIDE and Feres are the two main local apps, and Yango is a third that's worth comparing on price. ZayRide is the oldest local app and still works as a backup. Install two, because waiting times and prices change through the day, and one app often has cars when the other doesn't.",
+          "Start with Yango. It's an international app that launched in Addis in late 2023, and if you've used it in another country you already know how it works. You set the pickup and drop-off, see the price, and the app tracks the car and the route. It has also spread beyond the capital, starting with Hawassa, so the same app helps if you travel south.",
+          "RIDE and Feres are the two big local apps, and ZayRide is the oldest. Install one of them next to Yango, because waiting times change through the day and one app often has cars when the other doesn't.",
           "Signing up is easiest with an Ethiopian number, since the apps send a code by text. Buy a SIM at the airport before you need your first ride. If you have no data, RIDE takes bookings by phone on the short code 8294 and Feres on 6090. Check the numbers in the app first, because they change.",
           "Pay the driver in birr unless the app offers something else. RIDE also takes telebirr. Carry small notes, because drivers often can't change a 500 or 1,000 birr note. Fuel shortages this year have meant longer waits and fewer cars at busy times, so book early for anything you can't miss.",
         ],
@@ -123,6 +124,8 @@ export const travelGuides: TravelGuide[] = [
       { label: "Ethiopia Driver: is there Uber in Ethiopia? 2026", url: "https://ethiopiadriver.com/ethiopia/does-uber-work-in-addis-ababa" },
       { label: "Bento: ride-hailing apps in Ethiopia, 2026", url: "https://www.bento.travel/ethiopia/ride-hailing" },
       { label: "Guide.et: getting around Addis", url: "https://guide.et/getting-around" },
+      { label: "Shega: Yango launches in Ethiopia", url: "https://shega.co/news/international-ride-hailing-platform-yango-launches-service-in-ethiopia" },
+      { label: "2merkato: Yango launches in Hawassa", url: "https://www.2merkato.com/news/transport/8913-ethiopia-yango-launches-ride-hailing-service-in-hawassa-its-first-expansion-outside-addis-ababa" },
       { label: "Capital Ethiopia: ride-hailing is how ordinary Ethiopians move, November 2026", url: "https://capitalethiopia.com/2026/11/19/ride-hailing-is-not-a-luxury-it-is-how-ordinary-ethiopians-move/" },
       { label: "Airport Transfer Portal: Addis Ababa airport transfers", url: "https://www.airporttransferportal.com/ai/airports/add" },
       { label: "Wikipedia: Transport in Addis Ababa", url: "https://en.wikipedia.org/wiki/Transport_in_Addis_Ababa" },
@@ -216,7 +219,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "What apps should I set up for Ethiopia?",
         paragraphs: [
-          "Telegram is the messaging app most Ethiopians use, so install it along with WhatsApp. Many hotels, guides and tour companies take bookings and send updates on Telegram. In Addis, ride-hailing apps such as Ride and Feres are the easiest way to get around without haggling, and signing up is simplest with your new local number.",
+          "Telegram is the messaging app most Ethiopians use, so install it along with WhatsApp. Many hotels, guides and tour companies take bookings and send updates on Telegram. In Addis, ride-hailing apps such as Yango, RIDE and Feres are the easiest way to get around without haggling, and signing up is simplest with your new local number.",
           "Once you have an Ethio telecom SIM, you can register for telebirr with your passport and pay at cafés, shops and for rides without carrying as much cash.",
         ],
         links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
