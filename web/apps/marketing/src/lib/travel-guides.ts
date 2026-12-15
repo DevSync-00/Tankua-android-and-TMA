@@ -29,6 +29,214 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "getting-around-addis-ababa",
+    title: "Getting Around Addis Ababa: Ride Apps, Taxis and Light Rail",
+    description: "Use RIDE, Feres or Yango: the fare shows before you book and you pay in birr. How airport transfers, minibus taxis and the light rail work, and when to walk.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/addis-ababa-light-rail-lideta.jpg",
+    imageAlt: "A green and white light rail train crosses an elevated track above minibuses and a city bus near Lideta station in Addis Ababa",
+    imageCredit: {
+      label: "Photo by A.Savin, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img07_Light_Rail.jpg",
+      license: { label: "Free Art License", url: "https://artlibre.org/licence/lal/en/" },
+    },
+    publishedAt: "2026-12-14",
+    updatedAt: "2026-12-14",
+    readingMinutes: 7,
+    intro: "Use a ride-hailing app. RIDE, Feres and Yango show the fare before you book, the driver finds you, and you pay in cash birr or, on RIDE, with telebirr. There's no Uber or Bolt in Addis Ababa. Minibus taxis and the light rail cost very little, but they're crowded and hard with bags.",
+    sections: [
+      {
+        heading: "What is the best way to get around Addis Ababa?",
+        paragraphs: [
+          "For most visitors, a ride-hailing app. You see the price up front, so there's no haggling, and the app records the car and the route. Drivers know the city, which matters because many Addis addresses are given by landmark, not street number.",
+          "Use your hotel's car for the airport and for late nights if it has one. Walk short daytime trips within one neighbourhood. Save minibuses and the light rail for when you're travelling light and want to see how the city moves.",
+        ],
+        bullets: [
+          "Most trips: RIDE, Feres or Yango",
+          "Airport and late nights: hotel car or a pre-booked app ride",
+          "Short daytime hops: walk",
+          "Cheap and local, without luggage: minibus or light rail",
+        ],
+      },
+      {
+        heading: "Which ride-hailing apps work in Addis Ababa?",
+        paragraphs: [
+          "RIDE and Feres are the two main local apps, and Yango is a third that's worth comparing on price. ZayRide is the oldest local app and still works as a backup. Install two, because waiting times and prices change through the day, and one app often has cars when the other doesn't.",
+          "Signing up is easiest with an Ethiopian number, since the apps send a code by text. Buy a SIM at the airport before you need your first ride. If you have no data, RIDE takes bookings by phone on the short code 8294 and Feres on 6090. Check the numbers in the app first, because they change.",
+          "Pay the driver in birr unless the app offers something else. RIDE also takes telebirr. Carry small notes, because drivers often can't change a 500 or 1,000 birr note. Fuel shortages this year have meant longer waits and fewer cars at busy times, so book early for anything you can't miss.",
+        ],
+        links: [
+          { label: "Tankua's guide to SIM cards in Ethiopia", url: "/guides/ethiopia-sim-card-esim-mobile-data" },
+          { label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
+        ],
+      },
+      {
+        heading: "How do I get from Bole airport to my hotel?",
+        paragraphs: [
+          "Ask your hotel about a pickup before you fly. Many Addis hotels send a driver to meet guests, some for free, and it's the easiest option if you land late or tired.",
+          "Otherwise, buy a SIM in the arrivals hall and book a ride on an app from the terminal. Taxis wait outside too, but there's no published tariff and most fares are agreed, not metered. Settle the price before you put your bags in the car. Leave extra time on the way back, because security checks at Bole can be slow.",
+        ],
+        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }],
+      },
+      {
+        heading: "Should I take a street taxi in Addis Ababa?",
+        paragraphs: [
+          "You can, but agree the fare first. Yellow taxis are meant to use a meter, and most don't. The older contract taxis have none. Ask the price to your destination, offer less if it seems high, and don't get in until you both agree.",
+          "Taxis waiting outside big hotels and the airport charge more than an app for the same trip. If you're not comfortable bargaining, an app is easier and usually cheaper.",
+        ],
+      },
+      {
+        heading: "How do minibus taxis work in Addis Ababa?",
+        paragraphs: [
+          "The blue and white minibuses carry up to 12 passengers on fixed routes. The weyala, the conductor, leans out the door and calls the destination. If it's yours, get in. The city sets fares by distance, so a trip costs a few birr to a few dozen birr. Pay the weyala during the ride, with small notes.",
+          "The big hubs are Meskel Square, Piassa, Mexico, Megenagna and Bole. Queues get long at rush hour and when fuel is short. Minibuses aren't practical with luggage, and pickpockets work the crowded stops, so keep your phone and wallet in a front pocket.",
+        ],
+      },
+      {
+        heading: "Is the Addis Ababa light rail worth using?",
+        paragraphs: [
+          "Yes, for a cheap ride across the city if you're not in a hurry. The system has two lines and 39 stations. The east-west line runs from Ayat to Torhailoch, and the north-south line from Menelik II Square to Kaliti. Trains usually run from about 6:00 to 22:00, every 10 to 20 minutes.",
+          "The fleet is small. At the end of the 2025 fiscal year, 19 trains were working, so cars are packed at rush hour. Buy a ticket at the station before you board and keep it until you leave. Recent guides put fares between a few birr and about 20 birr. The operator doesn't publish its tariff online, so check the price at the kiosk.",
+        ],
+        links: [{ label: "Wikipedia: Addis Ababa Light Rail", url: "https://en.wikipedia.org/wiki/Addis_Ababa_Light_Rail" }],
+      },
+      {
+        heading: "Is it safe to walk around Addis Ababa?",
+        paragraphs: [
+          "In daytime, in busy areas, yes. Bole, Kazanchis, Piassa and Arat Kilo are easy to explore on foot, and recent road works have widened the pavements on several main roads. The city sits at about 2,355 metres, so hills tire you faster than you'd expect for the first few days.",
+          "After dark, take a car, even for short distances. UK travel advice from December 3 describes rising crime in Addis. It names Bole Medhanealem, Bole Atlas and Meskel Square among the areas where you shouldn't walk alone if you can avoid it. Bag and phone snatching happens on foot and from cars stopped at traffic lights, so keep your phone out of sight near the road and your window up in traffic.",
+        ],
+        links: [{ label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "Can I take a bajaj in Addis Ababa?",
+        paragraphs: [
+          "Rarely. Since 2023, the city has kept three-wheeled bajajs off its main roads. They still run on some outer neighbourhood routes, but you won't find them in Bole or the centre. Motorbike taxis aren't a normal option for visitors either. Outside Addis, in towns such as Bishoftu or Harar, bajajs are the usual way to make short trips.",
+        ],
+        links: [{ label: "Tankua's day trips from Addis Ababa", url: "/guides/day-trips-from-addis-ababa" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Ethiopia Driver: how to get around Addis Ababa, 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-get-around-addis-ababa" },
+      { label: "Ethiopia Driver: is there Uber in Ethiopia? 2026", url: "https://ethiopiadriver.com/ethiopia/does-uber-work-in-addis-ababa" },
+      { label: "Bento: ride-hailing apps in Ethiopia, 2026", url: "https://www.bento.travel/ethiopia/ride-hailing" },
+      { label: "Guide.et: getting around Addis", url: "https://guide.et/getting-around" },
+      { label: "Capital Ethiopia: ride-hailing is how ordinary Ethiopians move, November 2026", url: "https://capitalethiopia.com/2026/11/19/ride-hailing-is-not-a-luxury-it-is-how-ordinary-ethiopians-move/" },
+      { label: "Airport Transfer Portal: Addis Ababa airport transfers", url: "https://www.airporttransferportal.com/ai/airports/add" },
+      { label: "Wikipedia: Transport in Addis Ababa", url: "https://en.wikipedia.org/wiki/Transport_in_Addis_Ababa" },
+      { label: "Wikipedia: Addis Ababa Light Rail", url: "https://en.wikipedia.org/wiki/Addis_Ababa_Light_Rail" },
+      { label: "Addis Fortune: taxi fares stay frozen while fuel costs soar, April 2026", url: "https://addisfortune.news/addis-abeba-taxi-fares-stay-frozen-while-fuel-costs-soar" },
+      { label: "Addis Fortune: Addis Abeba bans three-wheeled vehicles", url: "https://addisfortune.news/addis-abeba-bans-three-wheeled-vehicles/" },
+      { label: "UK FCDO: Ethiopia safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+    ],
+  },
+  {
+    slug: "ethiopia-sim-card-esim-mobile-data",
+    title: "Ethiopia SIM Cards and eSIMs: Ethio telecom vs Safaricom",
+    description: "Buy a local SIM at the Bole airport counters with your passport. Visitor plans cost about US$10 a week. Which network to pick, when an eSIM makes sense, and where data doesn't work.",
+    category: "Travel planning",
+    location: "Ethiopia",
+    image: "/images/addis-ababa-man-holding-phone.jpg",
+    imageAlt: "A young man in a pale sweater with a cross necklace holds his phone by a bright window in Addis Ababa",
+    imageCredit: {
+      label: "Photo by Gift Habeshaw, Unsplash, resized",
+      url: "https://unsplash.com/photos/a-man-standing-in-front-of-a-window-holding-a-cell-phone-zPavZzQ1Xaw",
+      license: { label: "Unsplash License", url: "https://unsplash.com/license" },
+    },
+    publishedAt: "2026-12-10",
+    updatedAt: "2026-12-10",
+    readingMinutes: 6,
+    intro: "Buy a local SIM at the Ethio telecom or Safaricom counter in the Bole airport arrivals hall. Bring your passport and an unlocked phone. Visitor plans are priced in US dollars and start at about US$10 for a week with 30 GB. Pick Ethio telecom if you're leaving Addis or want to pay with telebirr.",
+    sections: [
+      {
+        heading: "Which SIM card should I get in Ethiopia?",
+        paragraphs: [
+          "For most visitors, Ethio telecom. Ethiopia has two mobile networks. Ethio telecom is the state-owned operator, with the widest coverage in towns, on highways and in the countryside. Safaricom Ethiopia started service in 2022 and is strongest in Addis Ababa and the big cities. One October 2025 estimate put its coverage at about 42 percent of the population.",
+          "Safaricom is a fine choice if you'll spend your whole trip in Addis, and its data is often fast there. Outside the cities, an Ethio telecom SIM is more likely to have signal. Ethio telecom is also the only way to use telebirr, the mobile money app many shops and drivers in Addis accept.",
+        ],
+        bullets: [
+          "Leaving Addis, or want telebirr: Ethio telecom",
+          "Addis only, want M-PESA: Safaricom",
+          "Long trip with lots of road travel: Ethio telecom, or one SIM from each network in a dual-SIM phone",
+        ],
+      },
+      {
+        heading: "How much does a tourist SIM cost in Ethiopia?",
+        paragraphs: [
+          "Both networks sell visitor plans priced in US dollars. Guides published in 2026 list Ethio telecom plans from about US$10 for a week with 30 GB of data, plus call minutes, texts and a little airtime, up to about US$40 for a month. Safaricom's visitor packs run from about US$10 for 30 GB over a week to about US$40 for 120 GB over a month.",
+          "The figures differ a little between sources, and operators change them, so check the price board at the counter before you pay. Ethio telecom's visitor plan includes the SIM. After the plan runs out, you can top up in birr like any local customer, with airtime cards from shops or through telebirr.",
+        ],
+        links: [{ label: "Ethio telecom: international visitors plan", url: "https://www.ethiotelecom.et/international-visitors-plan/" }],
+      },
+      {
+        heading: "Where do I buy a SIM card at Bole airport?",
+        paragraphs: [
+          "Both operators have counters in the arrivals hall at Bole International Airport, Terminal 2, after immigration. They normally open for arriving international flights. Queues can be long when several flights land together, which happens most evenings in December and January.",
+          "If you miss the counter, any Ethio telecom or Safaricom shop in town can sell you a SIM with the same passport check. Shops close in the evening and on public holidays, including Genna on January 7, so don't count on buying one that day.",
+        ],
+        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }],
+      },
+      {
+        heading: "What do I need to register a SIM in Ethiopia?",
+        paragraphs: [
+          "Your passport. Ethiopia requires every SIM to be registered to a named person, and unregistered SIMs are switched off. Staff at the counter fill in the form, take a photo and may take a fingerprint. It usually takes a few minutes per person.",
+          "Your phone must be unlocked, which means not tied to your home carrier. Check this before you fly: call your carrier, or try a friend's SIM from another network. A locked phone shows no service with an Ethiopian SIM, and the counter staff can't fix that.",
+        ],
+        bullets: [
+          "Passport, the one you entered Ethiopia on",
+          "An unlocked phone",
+          "A pin or paperclip to open the SIM tray",
+          "Cash in dollars or birr, or a card if the counter accepts it",
+        ],
+      },
+      {
+        heading: "Can I use an eSIM in Ethiopia?",
+        paragraphs: [
+          "Yes, with limits. International travel eSIM sellers such as Airalo sell Ethiopia plans you can install before you fly. They connect through Safaricom or Ethio telecom, depending on the plan. They cost several times more per gigabyte than a local visitor plan, and most give you data only, without a local phone number.",
+          "That missing number matters. You need an Ethiopian number to register for telebirr, to receive the codes many Addis apps send by text, and for drivers and guides to call you. Ethio telecom issues its own eSIMs at its shops, not online. Safaricom Ethiopia has been reported to offer eSIM at some stores. If your phone supports eSIM, a travel eSIM for the first few hours plus a local SIM from the counter works well.",
+        ],
+      },
+      {
+        heading: "Should I keep my home SIM active?",
+        paragraphs: [
+          "Yes, if your bank sends login codes by text. A dual-SIM phone, or one with eSIM, lets you keep your home number on for texts while you use the Ethiopian SIM for data. Turn off data roaming on your home line so it doesn't run up charges in the background.",
+          "Before you fly, move any two-factor login you can to an authenticator app. It works offline and doesn't care which SIM is in the phone.",
+        ],
+      },
+      {
+        heading: "Does mobile data work everywhere in Ethiopia?",
+        paragraphs: [
+          "No. Coverage is good in Addis Ababa and most larger towns, weaker on rural roads and in the mountains, and patchy or missing in much of the Simien and the Danakil. Download offline maps and your booking details before you leave a city.",
+          "The government also cuts mobile and internet service in some regions. Since February 2, 2026, mobile and internet service has been cut in several zones of Amhara, and monitoring groups recorded outages there into October. If travel advice for the north changes, expect your phone to work only in some towns there. Tell your family how you'll check in, and agree on a time when they shouldn't worry.",
+        ],
+        links: [{ label: "Tankua's guide to Genna and Timkat travel this season", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "What apps should I set up for Ethiopia?",
+        paragraphs: [
+          "Telegram is the messaging app most Ethiopians use, so install it along with WhatsApp. Many hotels, guides and tour companies take bookings and send updates on Telegram. In Addis, ride-hailing apps such as Ride and Feres are the easiest way to get around without haggling, and signing up is simplest with your new local number.",
+          "Once you have an Ethio telecom SIM, you can register for telebirr with your passport and pay at cafés, shops and for rides without carrying as much cash.",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Ethio telecom: international visitors plan", url: "https://www.ethiotelecom.et/international-visitors-plan/" },
+      { label: "Ethio telecom: telebirr registration requirements", url: "https://www.ethiotelecom.et/telebirr/telebirr-registration/" },
+      { label: "Traveltomtom: prepaid SIM cards in Ethiopia, 2026", url: "https://www.traveltomtom.net/destinations/africa/ethiopia/prepaid-sim-card-ethiopia" },
+      { label: "eSIM.net: where to buy a prepaid SIM in Ethiopia, 2026", url: "https://www.esim.net/sim-card-guides/ethiopia-sim-card-guide" },
+      { label: "Ethiopia Driver: eSIM or SIM card at Bole airport, 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-get-a-sim-card-or-esim-in-ethiopia" },
+      { label: "Selectra: travel eSIM offers for Ethiopia", url: "https://selectra.info/telecom/international/voyage-ethiopie" },
+      { label: "Airalo: Ethiopia eSIM plans", url: "https://www.airalo.com/ethiopia-esim" },
+      { label: "Wikipedia: Telecommunications in Ethiopia", url: "https://en.wikipedia.org/wiki/Telecommunications_in_Ethiopia" },
+      { label: "Amhara Association of America: telecom disruptions in Amhara, 2026", url: "https://www.amharaamerica.org/post/concern-over-escalation-of-violence-in-amhara-region-and-surrounding-areas-in-ethiopia" },
+      { label: "People of Internet: Ethiopia's extended blackout", url: "https://peopleofinternet.com/articles/ethiopia-s-endless-blackout-and-the-test-for-south-africa-s-.html" },
+    ],
+  },
+  {
     slug: "money-in-ethiopia-birr-cash-cards-telebirr",
     title: "Money in Ethiopia: Birr, Cash, Cards and Telebirr for Visitors",
     description: "The birr was around 161 to 164 to the US dollar in early December 2026. Where to change money, which Addis Ababa ATMs take foreign cards, the 3,000 birr cash limit, and whether visitors can use telebirr.",
