@@ -29,6 +29,110 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "getting-around-addis-ababa",
+    title: "Getting Around Addis Ababa: Ride Apps, Taxis and Light Rail",
+    description: "Use RIDE, Feres or Yango: the fare shows before you book and you pay in birr. How airport transfers, minibus taxis and the light rail work, and when to walk.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/addis-ababa-light-rail-lideta.jpg",
+    imageAlt: "A green and white light rail train crosses an elevated track above minibuses and a city bus near Lideta station in Addis Ababa",
+    imageCredit: {
+      label: "Photo by A.Savin, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img07_Light_Rail.jpg",
+      license: { label: "Free Art License", url: "https://artlibre.org/licence/lal/en/" },
+    },
+    publishedAt: "2026-12-14",
+    updatedAt: "2026-12-14",
+    readingMinutes: 7,
+    intro: "Use a ride-hailing app. RIDE, Feres and Yango show the fare before you book, the driver finds you, and you pay in cash birr or, on RIDE, with telebirr. There's no Uber or Bolt in Addis Ababa. Minibus taxis and the light rail cost very little, but they're crowded and hard with bags.",
+    sections: [
+      {
+        heading: "What is the best way to get around Addis Ababa?",
+        paragraphs: [
+          "For most visitors, a ride-hailing app. You see the price up front, so there's no haggling, and the app records the car and the route. Drivers know the city, which matters because many Addis addresses are given by landmark, not street number.",
+          "Use your hotel's car for the airport and for late nights if it has one. Walk short daytime trips within one neighbourhood. Save minibuses and the light rail for when you're travelling light and want to see how the city moves.",
+        ],
+        bullets: [
+          "Most trips: RIDE, Feres or Yango",
+          "Airport and late nights: hotel car or a pre-booked app ride",
+          "Short daytime hops: walk",
+          "Cheap and local, without luggage: minibus or light rail",
+        ],
+      },
+      {
+        heading: "Which ride-hailing apps work in Addis Ababa?",
+        paragraphs: [
+          "RIDE and Feres are the two main local apps, and Yango is a third that's worth comparing on price. ZayRide is the oldest local app and still works as a backup. Install two, because waiting times and prices change through the day, and one app often has cars when the other doesn't.",
+          "Signing up is easiest with an Ethiopian number, since the apps send a code by text. Buy a SIM at the airport before you need your first ride. If you have no data, RIDE takes bookings by phone on the short code 8294 and Feres on 6090. Check the numbers in the app first, because they change.",
+          "Pay the driver in birr unless the app offers something else. RIDE also takes telebirr. Carry small notes, because drivers often can't change a 500 or 1,000 birr note. Fuel shortages this year have meant longer waits and fewer cars at busy times, so book early for anything you can't miss.",
+        ],
+        links: [
+          { label: "Tankua's guide to SIM cards in Ethiopia", url: "/guides/ethiopia-sim-card-esim-mobile-data" },
+          { label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
+        ],
+      },
+      {
+        heading: "How do I get from Bole airport to my hotel?",
+        paragraphs: [
+          "Ask your hotel about a pickup before you fly. Many Addis hotels send a driver to meet guests, some for free, and it's the easiest option if you land late or tired.",
+          "Otherwise, buy a SIM in the arrivals hall and book a ride on an app from the terminal. Taxis wait outside too, but there's no published tariff and most fares are agreed, not metered. Settle the price before you put your bags in the car. Leave extra time on the way back, because security checks at Bole can be slow.",
+        ],
+        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }],
+      },
+      {
+        heading: "Should I take a street taxi in Addis Ababa?",
+        paragraphs: [
+          "You can, but agree the fare first. Yellow taxis are meant to use a meter, and most don't. The older contract taxis have none. Ask the price to your destination, offer less if it seems high, and don't get in until you both agree.",
+          "Taxis waiting outside big hotels and the airport charge more than an app for the same trip. If you're not comfortable bargaining, an app is easier and usually cheaper.",
+        ],
+      },
+      {
+        heading: "How do minibus taxis work in Addis Ababa?",
+        paragraphs: [
+          "The blue and white minibuses carry up to 12 passengers on fixed routes. The weyala, the conductor, leans out the door and calls the destination. If it's yours, get in. The city sets fares by distance, so a trip costs a few birr to a few dozen birr. Pay the weyala during the ride, with small notes.",
+          "The big hubs are Meskel Square, Piassa, Mexico, Megenagna and Bole. Queues get long at rush hour and when fuel is short. Minibuses aren't practical with luggage, and pickpockets work the crowded stops, so keep your phone and wallet in a front pocket.",
+        ],
+      },
+      {
+        heading: "Is the Addis Ababa light rail worth using?",
+        paragraphs: [
+          "Yes, for a cheap ride across the city if you're not in a hurry. The system has two lines and 39 stations. The east-west line runs from Ayat to Torhailoch, and the north-south line from Menelik II Square to Kaliti. Trains usually run from about 6:00 to 22:00, every 10 to 20 minutes.",
+          "The fleet is small. At the end of the 2025 fiscal year, 19 trains were working, so cars are packed at rush hour. Buy a ticket at the station before you board and keep it until you leave. Recent guides put fares between a few birr and about 20 birr. The operator doesn't publish its tariff online, so check the price at the kiosk.",
+        ],
+        links: [{ label: "Wikipedia: Addis Ababa Light Rail", url: "https://en.wikipedia.org/wiki/Addis_Ababa_Light_Rail" }],
+      },
+      {
+        heading: "Is it safe to walk around Addis Ababa?",
+        paragraphs: [
+          "In daytime, in busy areas, yes. Bole, Kazanchis, Piassa and Arat Kilo are easy to explore on foot, and recent road works have widened the pavements on several main roads. The city sits at about 2,355 metres, so hills tire you faster than you'd expect for the first few days.",
+          "After dark, take a car, even for short distances. UK travel advice from December 3 describes rising crime in Addis. It names Bole Medhanealem, Bole Atlas and Meskel Square among the areas where you shouldn't walk alone if you can avoid it. Bag and phone snatching happens on foot and from cars stopped at traffic lights, so keep your phone out of sight near the road and your window up in traffic.",
+        ],
+        links: [{ label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "Can I take a bajaj in Addis Ababa?",
+        paragraphs: [
+          "Rarely. Since 2023, the city has kept three-wheeled bajajs off its main roads. They still run on some outer neighbourhood routes, but you won't find them in Bole or the centre. Motorbike taxis aren't a normal option for visitors either. Outside Addis, in towns such as Bishoftu or Harar, bajajs are the usual way to make short trips.",
+        ],
+        links: [{ label: "Tankua's day trips from Addis Ababa", url: "/guides/day-trips-from-addis-ababa" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Ethiopia Driver: how to get around Addis Ababa, 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-get-around-addis-ababa" },
+      { label: "Ethiopia Driver: is there Uber in Ethiopia? 2026", url: "https://ethiopiadriver.com/ethiopia/does-uber-work-in-addis-ababa" },
+      { label: "Bento: ride-hailing apps in Ethiopia, 2026", url: "https://www.bento.travel/ethiopia/ride-hailing" },
+      { label: "Guide.et: getting around Addis", url: "https://guide.et/getting-around" },
+      { label: "Capital Ethiopia: ride-hailing is how ordinary Ethiopians move, November 2026", url: "https://capitalethiopia.com/2026/11/19/ride-hailing-is-not-a-luxury-it-is-how-ordinary-ethiopians-move/" },
+      { label: "Airport Transfer Portal: Addis Ababa airport transfers", url: "https://www.airporttransferportal.com/ai/airports/add" },
+      { label: "Wikipedia: Transport in Addis Ababa", url: "https://en.wikipedia.org/wiki/Transport_in_Addis_Ababa" },
+      { label: "Wikipedia: Addis Ababa Light Rail", url: "https://en.wikipedia.org/wiki/Addis_Ababa_Light_Rail" },
+      { label: "Addis Fortune: taxi fares stay frozen while fuel costs soar, April 2026", url: "https://addisfortune.news/addis-abeba-taxi-fares-stay-frozen-while-fuel-costs-soar" },
+      { label: "Addis Fortune: Addis Abeba bans three-wheeled vehicles", url: "https://addisfortune.news/addis-abeba-bans-three-wheeled-vehicles/" },
+      { label: "UK FCDO: Ethiopia safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+    ],
+  },
+  {
     slug: "ethiopia-sim-card-esim-mobile-data",
     title: "Ethiopia SIM Cards and eSIMs: Ethio telecom vs Safaricom",
     description: "Buy a local SIM at the Bole airport counters with your passport. Visitor plans cost about US$10 a week. Which network to pick, when an eSIM makes sense, and where data doesn't work.",
