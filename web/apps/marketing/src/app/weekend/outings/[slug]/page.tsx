@@ -7,6 +7,7 @@ import { durationLabels, moodLabels } from "@/components/weekend/OutingCard";
 import { RelatedDepartures } from "@/components/weekend/RelatedDepartures";
 import { SharePlanActions } from "@/components/weekend/SharePlanActions";
 import { createPageMetadata } from "@/lib/seo";
+import { getWeekendPlanGuide } from "@/lib/weekend-plan-guides";
 import { getWeekendPlan, weekendPlans } from "@/lib/weekend-plans";
 
 type Props = { params: { slug: string } };
@@ -18,9 +19,10 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const plan = getWeekendPlan(params.slug);
   if (!plan) return { title: "Outing unavailable", robots: { index: false } };
+  const guide = getWeekendPlanGuide(plan.slug);
   const metadata = createPageMetadata({
     title: plan.title,
-    description: plan.description,
+    description: guide ? guide.answer.slice(0, 160).replace(/\s+\S*$/, "") : plan.description,
     path: `/weekend/outings/${plan.slug}`,
   });
   return {
@@ -32,6 +34,8 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function OutingPage({ params }: Props) {
   const plan = getWeekendPlan(params.slug);
   if (!plan) notFound();
+  const guide = getWeekendPlanGuide(plan.slug);
+  const sources = [...plan.sources, ...(guide?.sources ?? [])];
 
   return (
     <main className="field-page px-5 pb-16 pt-8 sm:px-8 sm:pt-12 lg:pb-24">
@@ -47,7 +51,7 @@ export default function OutingPage({ params }: Props) {
               <span>{moodLabels[plan.mood]}</span>
             </p>
             <h1 className="field-display field-display--detail mt-4">{plan.title}</h1>
-            <p className="mt-4 text-base leading-7 text-[#444b42] sm:text-lg">{plan.description}</p>
+            <p className="mt-4 text-base leading-7 text-[#444b42] sm:text-lg">{guide?.answer ?? plan.description}</p>
             <div className="mt-6">
               <SharePlanActions path={`/weekend/outings/${plan.slug}`} title={plan.title} />
             </div>
@@ -60,6 +64,7 @@ export default function OutingPage({ params }: Props) {
         </header>
 
         <div className="grid items-start gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <div className="space-y-5">
           <section aria-labelledby="outing-stops" className="rounded-2xl border border-[#dfdbce] bg-white p-5 sm:p-7">
             <h2 id="outing-stops" className="text-2xl font-bold tracking-tight">Your stops</h2>
             {plan.timeEstimate && <p className="mt-2 text-sm leading-6 text-[#53574b]">{plan.timeEstimate}</p>}
@@ -78,6 +83,21 @@ export default function OutingPage({ params }: Props) {
               ))}
             </ol>
           </section>
+            {guide && (
+              <section aria-labelledby="outing-guide" className="rounded-2xl border border-[#dfdbce] bg-white p-5 sm:p-7">
+                <h2 id="outing-guide" className="text-2xl font-bold tracking-tight">Before you go</h2>
+                {guide.sections.map((section) => (
+                  <section key={section.heading} className="mt-5">
+                    <h3 className="text-lg font-bold">{section.heading}</h3>
+                    {section.paragraphs.map((paragraph) => (
+                      <p key={paragraph} className="mt-2 leading-7 text-[#444b42]">{paragraph}</p>
+                    ))}
+                  </section>
+                ))}
+                <p className="mt-6 text-sm text-[#53574b]">Prices and hours checked {new Date(`${guide.checkedAt}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}. Confirm with the venue before you go.</p>
+              </section>
+            )}
+          </div>
           <aside className="space-y-5">
             <section aria-labelledby="outing-budget" className="rounded-2xl border border-[#dfdbce] bg-white p-5 sm:p-6">
               <h2 id="outing-budget" className="text-xl font-bold">Costs and practical tips</h2>
@@ -90,9 +110,9 @@ export default function OutingPage({ params }: Props) {
                   {plan.tips.map((tip) => <li key={tip}>{tip}</li>)}
                 </ul>
               )}
-              {plan.sources.length > 0 && (
+              {sources.length > 0 && (
                 <ul aria-label="Outing sources" className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-[#e9e6da] pt-3 text-sm">
-                  {plan.sources.map((source) => (
+                  {sources.map((source) => (
                     <li key={source.url}>
                       <a href={source.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#4e613e] underline underline-offset-4">
                         {source.label} <ArrowUpRight size={14} aria-hidden="true" />
