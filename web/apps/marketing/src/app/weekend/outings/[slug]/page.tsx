@@ -59,6 +59,13 @@ export default function OutingPage({ params }: Props) {
           {plan.image && (
             <div className="relative min-h-60 bg-[#e8e4d8] lg:min-h-full">
               <Image src={plan.image} alt={plan.imageAlt || ""} priority fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+              {plan.imageCredit && (
+                <p className="absolute bottom-0 right-0 rounded-tl-lg bg-black/55 px-3 py-1.5 text-xs text-white">
+                  <a href={plan.imageCredit.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{plan.imageCredit.label}</a>
+                  {" · "}
+                  <a href={plan.imageCredit.license.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{plan.imageCredit.license.label}</a>
+                </p>
+              )}
             </div>
           )}
         </header>

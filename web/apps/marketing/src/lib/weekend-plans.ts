@@ -8,6 +8,12 @@ interface Source {
   url: string;
 }
 
+interface ImageCredit {
+  label: string;
+  url: string;
+  license: Source;
+}
+
 interface WeekendStop {
   name: string;
   description: string;
@@ -26,6 +32,7 @@ export interface WeekendPlan {
   budgetNote?: string;
   image: string;
   imageAlt?: string;
+  imageCredit?: ImageCredit;
   stops: readonly WeekendStop[];
   tips: readonly string[];
   sources: readonly Source[];
@@ -67,10 +74,6 @@ const coffeeImage = {
   image: "/images/ethiopian-coffee-ceremony.jpg",
   imageAlt: "Coffee poured from a decorated clay pot into a small cup",
 };
-const highlandImage = {
-  image: "/images/pexels-christian-alemu-127251395-31047251.jpg",
-  imageAlt: "Traditional buildings surrounded by green landscape in Ethiopia",
-};
 
 function mapSearch(query: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
@@ -91,7 +94,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     timeEstimate: "Allow a morning for the park and market.",
     budgetEtb: 200,
     budgetNote: "Published Entoto Park admission for one domestic adult. Allow extra for transport and purchases.",
-    ...highlandImage,
+    image: "/images/weekend/entoto-view-over-addis-ababa.jpg",
+    imageAlt: "Addis Ababa spread across the valley below, seen through trees from a viewpoint on Entoto",
+    imageCredit: {
+      label: "Photo by A.Savin, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:ET_Addis_asv2018-01_img28_Entoto.jpg",
+      license: { label: "Free Art License", url: "https://artlibre.org/licence/lal/en/" },
+    },
     stops: [
       stop("Entoto Park", "Choose a marked walking route and pause at a viewpoint for a look over Addis."),
       stop("Shiro Meda Market", "Browse woven scarves and clothing and ask stallholders about the fabrics."),
@@ -109,7 +118,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "culture",
     timeEstimate: "Allow a half-day for both museums and the transfer.",
     budgetEtb: null,
-    ...cityImage,
+    image: "/images/weekend/national-museum-of-ethiopia.jpg",
+    imageAlt: "The concrete front of the National Museum of Ethiopia, with a mosaic above the entrance and visitors on the steps",
+    imageCredit: {
+      label: "Photo by Ninaras, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Ethiopian_National_Museum_in_Addis_Ababa.jpg",
+      license: { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+    },
     stops: [
       stop("National Museum of Ethiopia", "Start in the archaeology galleries, then pick a floor of historical objects or art."),
       stop("Ethnological Museum", "Visit the collections at Addis Ababa University to see objects and traditions from across the country."),
@@ -168,7 +183,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "culture",
     timeEstimate: "Allow a half-day for the museum and time nearby.",
     budgetEtb: null,
-    ...cityImage,
+    image: "/images/weekend/st-george-cathedral-piassa.jpg",
+    imageAlt: "St George's Cathedral in Piassa, an octagonal stone church with a silver dome, beside the Adwa Victory Memorial",
+    imageCredit: {
+      label: "Photo by Sailko, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Addis_abeba,_cattedrale_di_san_giorgio,_esterno_01.jpg",
+      license: { label: "CC BY 3.0", url: "https://creativecommons.org/licenses/by/3.0/" },
+    },
     stops: [
       stop("Adwa Victory Memorial", "Visit the museum to learn about the battle and the history around it."),
       stop("Piassa", "Meet friends for coffee nearby and make a short walk part of the outing."),
@@ -190,7 +211,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "family",
     timeEstimate: "Save a full day for the two stops and a lunch break.",
     budgetEtb: null,
-    ...cityImage,
+    image: "/images/weekend/friendship-park-addis-ababa.jpg",
+    imageAlt: "Friendship Park at dusk, with people on the lakeside promenade, a tall fountain and the Addis skyline behind",
+    imageCredit: {
+      label: "Photo by DaneyWiki, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:AddisView.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     stops: [
       stop("Ethiopian Science Museum", "Check the exhibition schedule and choose a topic to explore together."),
       stop("Friendship Park", "Finish the outing with a walk through the landscaped spaces and a rest outside."),
@@ -208,7 +235,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "nature",
     timeEstimate: "Allow a half-day for the garden and transport.",
     budgetEtb: null,
-    ...highlandImage,
+    image: "/images/weekend/entoto-forest-slopes.jpg",
+    imageAlt: "Forested slopes of the Entoto hills on the northern edge of Addis Ababa, where Gullele Botanic Garden lies",
+    imageCredit: {
+      label: "Photo by Ninaras, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Entoto_Mountains_in_Addis_Ababa.jpg",
+      license: { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+    },
     stops: [
       stop("Gullele Botanic Garden", "Check which public paths are open and look for information on native and conservation plants."),
     ],
@@ -249,7 +282,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "culture",
     timeEstimate: "Allow a full day for museum entry, lunch, and your second stop.",
     budgetEtb: null,
-    ...cityImage,
+    image: "/images/weekend/national-palace-gate-lion.jpg",
+    imageAlt: "A carved stone lion on the gates of the National Palace in Addis Ababa, in front of dark green pine trees",
+    imageCredit: {
+      label: "Photo by Andrew Moore, Wikimedia Commons, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:Relief_on_the_National_Palace_Gates_(17937270910).jpg",
+      license: { label: "CC BY-SA 2.0", url: "https://creativecommons.org/licenses/by-sa/2.0/" },
+    },
     stops: [
       stop("National Palace Museum", "Check the museum’s current ticket rules and spend the first part of the day with the exhibits."),
       stop("Friendship Park", "If time permits, finish with a gentle walk in the park."),
@@ -292,7 +331,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     mood: "nature",
     timeEstimate: "Allow an overnight stay. Visit Ethiopia estimates about 1 hour 15 minutes from Addis by road.",
     budgetEtb: null,
-    ...highlandImage,
+    image: "/images/weekend/lake-bishoftu.jpg",
+    imageAlt: "The green water of Lake Bishoftu in its crater, with trees and houses along the rim",
+    imageCredit: {
+      label: "Photo by Gyrofrog, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Lake_Bishoftu_20250731_141517.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     stops: [
       stop("Lake Bishoftu", "Choose a hotel or café with confirmed shore access and book ahead if you are staying overnight.", "Lake Bishoftu, Bishoftu, Ethiopia"),
       stop("Lake Hora Arsedi", "Check where you can reach the shore, then fit one short visit in before returning to Addis.", "Lake Hora Arsedi, Bishoftu, Ethiopia"),
