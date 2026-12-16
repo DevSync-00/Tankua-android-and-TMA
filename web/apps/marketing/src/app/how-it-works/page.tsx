@@ -1,228 +1,212 @@
-"use client";
-
 import Link from "next/link";
-import { 
-  Smartphone,
-  Search,
-  Calendar,
-  CreditCard,
-  QrCode,
-  MapPin,
-  ArrowRight,
-  CheckCircle2,
-  Send,
-} from "lucide-react";
-import { Badge, buttonVariants, Card } from "@tankua/ui";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { SITE_URL } from "@/lib/seo";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
 const steps = [
   {
-    number: "01",
-    icon: <Search className="h-8 w-8" />,
-    title: "Discover tours",
-    description: "Browse tours across Ethiopia and compare departure dates, prices, and local operators.",
-    features: ["Destinations across Ethiopia", "Tour details", "Departure dates", "Category filters"],
+    title: "Find a departure",
+    text: "Browse tours on tankua.co or in the app. Each departure shows the date, the operator, the price per person and whether it's open for booking.",
   },
   {
-    number: "02",
-    icon: <Calendar className="h-8 w-8" />,
-    title: "Choose a departure",
-    description: "Open the tour details. Select Book in Telegram when payments are open, or Reserve in Telegram to hold seats until the operator confirms the departure.",
-    features: ["Tour operator", "Trip type", "Price per person", "Booking status"],
+    title: "Open it in Telegram or the Android app",
+    text: "The button on the tour page opens the same departure in Tankua on Telegram, where your Telegram account signs you in with no password to create. On Android you can also book in the Tankua app.",
   },
   {
-    number: "03",
-    icon: <MapPin className="h-8 w-8" />,
-    title: "Pick your seats and pickup point",
-    description: "In Tankua on Telegram, choose how many seats you need and select from the pickup options for your departure. Pickup times are shown in East Africa Time.",
-    features: ["Seat count", "Pickup options", "Pickup times", "Booking total"],
+    title: "Choose seats and a pickup point",
+    text: "Pick how many seats you need and where you'll be picked up. Pickup times are in East Africa Time, the international clock.",
   },
   {
-    number: "04",
-    icon: <CreditCard className="h-8 w-8" />,
-    title: "Complete your payment",
-    description: "Pay through Chapa for an active trip. If you reserved seats without payment, return to My Trips in Telegram and complete payment once the operator confirms the trip.",
-    features: ["Chapa checkout", "Options by currency", "Reservation status", "Payment status"],
+    title: "Pay through Chapa",
+    text: "Checkout shows the full price, including the 5% service fee, before you pay. Birr prices take telebirr, CBE Birr, cards or bank transfer.",
   },
   {
-    number: "05",
-    icon: <QrCode className="h-8 w-8" />,
-    title: "Get your ticket",
-    description: "After payment is confirmed, open the Trips tab in Tankua on Telegram to view your QR ticket. Show it to the driver at pickup.",
-    features: ["Digital QR ticket", "Departure details", "Pickup details", "Phone check-in"],
+    title: "Show your QR ticket at pickup",
+    text: "Once the payment goes through, your QR ticket appears in the Trips tab. Show it to the driver when you board.",
   },
 ];
 
-const faqs = [
+const bookingStates = [
   {
-    question: "How do I book a trip?",
-    answer: <><Link href="/tours" className="font-medium underline">Browse tours</Link>, choose a departure, and select <strong>Book in Telegram</strong> or <strong>Reserve in Telegram</strong> on the tour page.</>,
+    button: "Book in Telegram",
+    meaning: "The operator has confirmed the departure. Choose seats and a pickup point and pay right away.",
   },
   {
-    question: "What payment methods are accepted?",
-    answer: "Tankua uses Chapa checkout in Telegram. The checkout shows the payment options for your booking currency.",
+    button: "Reserve in Telegram",
+    meaning: "The departure is scheduled but not yet confirmed. Hold your seats now for free. When the operator confirms, we message you in Telegram and you have 2 hours to pay.",
   },
   {
-    question: "Can I cancel my booking?",
-    answer: <><Link href="/contact" className="font-medium underline">Contact support</Link> for help with a cancellation. See the <Link href="/terms" className="font-medium underline">cancellation policy</Link> for refund terms.</>,
-  },
-  {
-    question: "How do I find my pickup station?",
-    answer: "Check the tour details for pickup options. After choosing a pickup point in Telegram, you can find it again in the Trips tab.",
-  },
-  {
-    question: "What if my trip is cancelled?",
-    answer: <>Check the Trips tab for your booking status. If you paid and need help with a refund, <Link href="/contact" className="font-medium underline">contact support</Link>.</>,
+    button: "Register interest in Telegram",
+    meaning: "The trip runs only if enough people sign up. Pledge your seats and pickup point for free. When the group goal is reached, your seats are reserved automatically, in the order people pledged.",
   },
 ];
+
+const refunds = [
+  { when: "48 hours or more before departure", refund: "Full refund" },
+  { when: "24 to 48 hours before departure", refund: "50% refund" },
+  { when: "Less than 24 hours before departure", refund: "No refund" },
+  { when: "The operator cancels the trip", refund: "Full refund" },
+];
+
+const faqs: { question: string; answer: string }[] = [
+  {
+    question: "How do I book a tour on Tankua?",
+    answer:
+      "Find a departure on tankua.co, open it in Tankua on Telegram, choose your seats and pickup point, and pay through Chapa. Your QR ticket then appears in the Trips tab. Show it to the driver at pickup.",
+  },
+  {
+    question: "Does Tankua charge a booking fee?",
+    answer:
+      "Yes. Tankua adds a 5% service fee to the tour price and any pickup supplement. Checkout shows the fee and the total before you pay.",
+  },
+  {
+    question: "How long do I have to pay for a reservation?",
+    answer:
+      "When the operator confirms a departure you reserved, Tankua messages you in Telegram, and you have 2 hours to pay to keep your seats. The message gives the deadline in Addis Ababa time.",
+  },
+  {
+    question: "Can I cancel a paid booking?",
+    answer:
+      "Yes, from the Trips tab. You get a full refund 48 hours or more before departure, 50% between 24 and 48 hours, and nothing in the last 24 hours. If the operator cancels the trip, you get a full refund.",
+  },
+  {
+    question: "Can I change the date, seats or pickup point?",
+    answer:
+      "Yes. Open the booking in the Trips tab and select Change pickup, seats or date. Paid bookings can move to another departure up to 48 hours before departure. If the change costs more, you pay the difference. If it costs less, the difference is refunded under the same rules as a cancellation.",
+  },
+  {
+    question: "Who runs the tours?",
+    answer:
+      "Ethiopian tour operators run every tour. Tankua reviews each operator's application and credentials before their tours go live, and handles booking, payment and tickets.",
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  url: `${SITE_URL}/how-it-works`,
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
 
 export default function HowItWorksPage() {
   return (
-    <main className="min-h-screen">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffb800] to-[#ffc83d] flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-xl">T</span>
-              </div>
-              <span className="text-xl font-bold text-[#181714]">Tankua</span>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/about" className="text-[#181714]/70 hover:text-[#181714]">About</Link>
-              <Link href="/how-it-works" className="text-[#ffb800] font-medium">How It Works</Link>
-              <Link href="/tours" className="text-[#181714]/70 hover:text-[#181714]">Tours</Link>
-              <Link href="/providers" className="text-[#181714]/70 hover:text-[#181714]">For Providers</Link>
-            </div>
-            <a href={TELEGRAM_MINI_APP_URL} className={buttonVariants()}>Open in Telegram</a>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-[#f7f5f0] to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto">
-            <Badge className="mb-4">Simple Process</Badge>
-            <h1 className="text-4xl md:text-5xl font-bold text-[#181714] mb-6">
-              How to book a tour <span className="text-[#ffb800]">with Tankua</span>
-            </h1>
-            <p className="text-lg text-[#181714]/70 mb-8">
-              Find a departure on Tankua, then continue in Telegram to book or reserve your seats.
-            </p>
-            <Link href="/tours" className={buttonVariants({ size: "lg", className: "bg-[#ffb800] hover:bg-[#d99c00]" })}>
-              Browse tours
-              <ArrowRight className="h-5 w-5 ml-2" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Steps */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {steps.map((step, index) => (
-            <div 
-              key={step.number}
-              className={`flex flex-col lg:flex-row items-center gap-12 mb-20 last:mb-0 ${
-                index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-              }`}
-            >
-              {/* Content */}
-              <div className="flex-1">
-                <div className="flex items-center gap-4 mb-4">
-                  <span className="text-5xl font-bold text-[#ffb800]/20">{step.number}</span>
-                  <div className="w-14 h-14 rounded-2xl bg-[#ffb800]/10 flex items-center justify-center text-[#ffb800]">
-                    {step.icon}
-                  </div>
-                </div>
-                <h2 className="text-3xl font-bold text-[#181714] mb-4">{step.title}</h2>
-                <p className="text-lg text-[#181714]/70 mb-6">{step.description}</p>
-                <div className="grid grid-cols-2 gap-3">
-                  {step.features.map((feature) => (
-                    <div key={feature} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-5 w-5 text-[#ffb800]" aria-hidden="true" />
-                      <span className="text-sm text-[#181714]/70">{feature}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              
-              {/* Illustration */}
-              <div className="flex-1">
-                <Card className="p-8 bg-gradient-to-br from-[#f7f5f0] to-white aspect-square flex items-center justify-center">
-                  <div className="w-32 h-32 rounded-3xl bg-[#ffb800]/10 flex items-center justify-center text-[#ffb800]">
-                    {step.icon}
-                  </div>
-                </Card>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQs */}
-      <section className="py-20 bg-[#f7f5f0]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <Badge className="mb-4">FAQs</Badge>
-            <h2 className="text-3xl font-bold text-[#181714]">Frequently Asked Questions</h2>
-          </div>
-          <div className="space-y-4">
-            {faqs.map((faq) => (
-              <Card key={faq.question} className="p-6">
-                <h3 className="text-lg font-bold text-[#181714] mb-2">{faq.question}</h3>
-                <p className="text-[#181714]/70">{faq.answer}</p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20 bg-[#181714]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-[#ffb800] flex items-center justify-center">
-            <Smartphone className="h-10 w-10 text-white" aria-hidden="true" />
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Find your next departure
-          </h2>
-          <p className="text-lg text-white/70 mb-8">
-            Compare Ethiopian tours or open Tankua in Telegram to see your trips.
+    <main className="field-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <div className="field-wrap py-12 sm:py-16 lg:py-20">
+        <header className="border-b border-[var(--field-line)] pb-9 sm:pb-12">
+          <h1 className="field-display">How booking a tour works on Tankua</h1>
+          <p className="mt-5 max-w-[60ch] text-base leading-7 text-[var(--field-muted)] sm:text-lg sm:leading-8">
+            Find a departure on tankua.co, then book it in Tankua on Telegram or the Android app. Choose your seats and pickup point, pay through Chapa with telebirr, CBE Birr or a card, and show the QR ticket to the driver. Paid bookings can be cancelled for a full refund up to 48 hours before departure.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/tours" className={buttonVariants({ size: "lg", className: "bg-[#ffb800] hover:bg-[#d99c00]" })}>
-              Browse tours
-              <ArrowRight className="h-5 w-5 ml-2" aria-hidden="true" />
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/tours" className="field-button">
+              Browse tours <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <a href={TELEGRAM_MINI_APP_URL} className={buttonVariants({ size: "lg", variant: "outline", className: "border-white/60 text-white" })}>
-              <Send className="h-5 w-5 mr-2" aria-hidden="true" />
-              Open in Telegram
+            <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="field-button field-button--light border border-[var(--field-line)]">
+              Open in Telegram <ArrowUpRight size={18} aria-hidden="true" />
             </a>
           </div>
-        </div>
-      </section>
+        </header>
 
-      {/* Footer */}
-      <footer className="bg-[#181714] border-t border-white/10 py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#ffb800] flex items-center justify-center">
-                <span className="text-white font-bold">T</span>
-              </div>
-              <span className="text-white font-bold">Tankua</span>
+        <div className="mx-auto max-w-[46rem]">
+          <section className="mt-12 sm:mt-14" aria-labelledby="steps-title">
+            <h2 id="steps-title" className="field-display">How do I book a tour?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">Booking takes five steps. You can browse on the website, but seats, payment and tickets live in the app.</p>
+            <ol className="mt-7 space-y-6">
+              {steps.map((step, index) => (
+                <li key={step.title} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-t border-[var(--field-line)] pt-5">
+                  <span className="text-2xl font-semibold tabular-nums text-[var(--field-muted)]">{index + 1}</span>
+                  <div>
+                    <h3 className="text-lg font-semibold">{step.title}</h3>
+                    <p className="mt-2 text-base leading-7 text-[var(--field-muted)]">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className="mt-14" aria-labelledby="states-title">
+            <h2 id="states-title" className="field-display">What do Book, Reserve and Register interest mean?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">The button on a tour page tells you how far along the departure is. Only Book takes payment straight away. Reserving and registering interest are free.</p>
+            <dl className="mt-7 divide-y divide-[var(--field-line)] border-y border-[var(--field-line)]">
+              {bookingStates.map((state) => (
+                <div key={state.button} className="py-5">
+                  <dt className="font-semibold">{state.button}</dt>
+                  <dd className="mt-2 text-base leading-7 text-[var(--field-muted)]">{state.meaning}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-base leading-7">Changed your mind before paying? Open the reservation in the Trips tab and select Release seats. Nothing is charged, and the seats go back on sale.</p>
+          </section>
+
+          <section className="mt-14" aria-labelledby="cost-title">
+            <h2 id="cost-title" className="field-display">How much does booking cost?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">You pay the operator&apos;s price per person, plus a pickup supplement if your pickup point has one, plus a 5% Tankua service fee. Checkout lists each line and the total before you pay.</p>
+            <p className="mt-5 text-base leading-7">Tours priced in birr can be paid with telebirr, CBE Birr, a card or a bank transfer through Chapa. Some tours for international visitors are priced in US dollars and use a dollar checkout.</p>
+          </section>
+
+          <section className="mt-14" aria-labelledby="change-title">
+            <h2 id="change-title" className="field-display">Can I change or cancel my booking?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">Yes, from the Trips tab, without contacting anyone. Select Change pickup, seats or date to move a booking, or Cancel booking to get a refund.</p>
+            <p className="mt-5 text-base leading-7">Paid bookings can move to another departure up to 48 hours before departure. If the new choice costs more, you pay the difference. If it costs less, the difference is refunded using the table below.</p>
+            <div className="mt-7 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-base">
+                <caption className="sr-only">Refunds when you cancel a paid booking</caption>
+                <thead>
+                  <tr className="border-b border-[var(--field-line)]">
+                    <th scope="col" className="py-3 pr-4 font-semibold">When you cancel</th>
+                    <th scope="col" className="py-3 font-semibold">Refund</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {refunds.map((row) => (
+                    <tr key={row.when} className="border-b border-[var(--field-line)]">
+                      <td className="py-3 pr-4 text-[var(--field-muted)]">{row.when}</td>
+                      <td className="py-3 font-medium">{row.refund}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <p className="text-white/50 text-sm">
-              © {new Date().getFullYear()} Tankua. All rights reserved.
-            </p>
-          </div>
+            <p className="mt-5 text-base leading-7">Tankua messages you in Telegram when the refund is sent. The full terms are in the <Link href="/terms" className="field-link">terms of service</Link>.</p>
+          </section>
+
+          <section className="mt-14" aria-labelledby="day-title">
+            <h2 id="day-title" className="field-display">What happens on the day of the trip?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">Open the Trips tab before you leave. Your booking shows the QR ticket, the pickup point and the pickup time. Show the ticket to the driver when you board.</p>
+            <p className="mt-5 text-base leading-7">Pickup times use the international clock. Ethiopians often count hours from sunrise, so 7 in the morning can be called 1 o&apos;clock. If a driver calls to confirm a time, check which clock they mean. The <Link href="/guides/ethiopian-calendar-and-time-guide" className="field-link">Ethiopian time guide</Link> explains how it works.</p>
+          </section>
+
+          <section className="mt-14" aria-labelledby="operators-title">
+            <h2 id="operators-title" className="field-display">Who runs the tours?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">Ethiopian tour operators run every trip: the vehicle, the driver, the guide and the itinerary. Tankua reviews each operator&apos;s application and credentials before their tours go live, then handles the booking, payment, ticket and refunds.</p>
+            <p className="mt-5 text-base leading-7">Run tours yourself? <Link href="/providers" className="field-link">See how to list them on Tankua</Link>.</p>
+          </section>
+
+          <section className="mt-14" aria-labelledby="apps-title">
+            <h2 id="apps-title" className="field-display">Where can I use Tankua?</h2>
+            <p className="mt-5 text-base leading-7 sm:text-lg sm:leading-8">Tankua runs inside Telegram on any phone or computer, and there&apos;s an Android app on Google Play. On iPhone, use Telegram. Both show the same tours, bookings and tickets.</p>
+            <p className="mt-5 text-base leading-7"><Link href="/download" className="field-link">Get the app</Link></p>
+          </section>
+
+          <section className="mt-14 border-t border-[var(--field-line)] pt-10" aria-labelledby="faq-title">
+            <h2 id="faq-title" className="field-display">Common questions</h2>
+            <div className="mt-6 divide-y divide-[var(--field-line)]">
+              {faqs.map((faq) => (
+                <div key={faq.question} className="py-5">
+                  <h3 className="text-lg font-semibold">{faq.question}</h3>
+                  <p className="mt-2 text-base leading-7 text-[var(--field-muted)]">{faq.answer}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-6 text-base leading-7">More answers are on the <Link href="/faq" className="field-link">FAQ page</Link>, or <Link href="/contact" className="field-link">contact support</Link>.</p>
+          </section>
         </div>
-      </footer>
+      </div>
     </main>
   );
 }
-
-
