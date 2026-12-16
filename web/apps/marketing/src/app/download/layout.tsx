@@ -1,3 +1,3 @@
 import { createPageMetadata } from "@/lib/seo";
-export const metadata = createPageMetadata({ title: "Download the Tankua Travel App", description: "Get the Tankua app to discover Ethiopia tours, compare local providers, book securely, and keep your tickets in one place.", path: "/download" });
+export const metadata = createPageMetadata({ title: "Download the Tankua App for Android or Telegram", description: "Get Tankua on Google Play for Android, or open it in Telegram on iPhone and computers. Book Ethiopia tours, pay with telebirr or CBE Birr, and keep your QR ticket.", path: "/download" });
 export default function Layout({ children }: { children: React.ReactNode }) { return children; }

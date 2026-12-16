@@ -1,178 +1,181 @@
-"use client";
-
-import Link from "next/link";
 import Image from "next/image";
-import { QrCode, CheckCircle2, Send } from "lucide-react";
-import { Button, Card, Badge } from "@tankua/ui";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { PLAY_STORE_URL } from "@/lib/app-stores";
+import { SITE_URL } from "@/lib/seo";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
-const features = [
-  "Browse tours and destinations across Ethiopia",
-  "Book in minutes with secure payment",
-  "Get instant QR code tickets",
-  "Track your bookings and history",
-  "Save favorite destinations",
-  "Get real-time trip updates",
+const screenshots = [
+  { src: "/images/app/tankua-app-01-home.webp", caption: "Browse destinations by type", alt: "Tankua app home screen with destination cards filtered by Nature, Religious, Historical and Cultural" },
+  { src: "/images/app/tankua-app-02-place.webp", caption: "Read about a place before you go", alt: "Tankua app destination page with photos and details about the place" },
+  { src: "/images/app/tankua-app-03-search.webp", caption: "Search places and cities", alt: "Tankua app search screen with results for places and cities in Ethiopia" },
+  { src: "/images/app/tankua-app-04-map.webp", caption: "See destinations on a map", alt: "Tankua app map screen with destinations marked across Ethiopia" },
+  { src: "/images/app/tankua-app-05-guides.webp", caption: "Read travel guides in the app", alt: "Tankua app screen listing Ethiopia travel guides" },
 ];
+
+const options = [
+  {
+    name: "Android app",
+    bestFor: "Android phones, if you'll use Tankua often",
+    where: "Google Play",
+    points: [
+      "Install once and open it from your home screen",
+      "Trip updates arrive as phone notifications",
+      "Search, map, saved destinations and travel guides in one place",
+    ],
+    href: PLAY_STORE_URL,
+    action: "Get it on Google Play",
+  },
+  {
+    name: "Tankua in Telegram",
+    bestFor: "iPhone, computers, or trying Tankua without installing anything",
+    where: "Telegram, on any phone or computer",
+    points: [
+      "Nothing to install if you already use Telegram",
+      "Works on iPhone, Android and Telegram Desktop",
+      "Tour pages on tankua.co open the booking straight in Telegram",
+    ],
+    href: TELEGRAM_MINI_APP_URL,
+    action: "Open in Telegram",
+  },
+];
+
+const faqs: { question: string; answer: string; link?: { label: string; href: string } }[] = [
+  {
+    question: "Is there a Tankua app for iPhone?",
+    answer:
+      "Not yet. On iPhone and iPad, use Tankua inside Telegram. Install Telegram from the App Store, open the Tankua bot, and start the app from the chat. You can browse, book, pay and see your ticket there.",
+  },
+  {
+    question: "How do I open Tankua in Telegram?",
+    answer:
+      "Open t.me/tankua_tma_bot on your phone or computer. Telegram opens the Tankua bot, and the app starts inside the chat. Your Telegram account signs you in, so there's no separate password.",
+  },
+  {
+    question: "How do I pay for a trip?",
+    answer:
+      "Payment goes through Chapa checkout inside the app. For prices in birr, you can pay with telebirr, CBE Birr, a card or a bank transfer. Trips priced in US dollars use a dollar checkout.",
+  },
+  {
+    question: "Where do I find my ticket?",
+    answer:
+      "Open the Trips tab once your payment is confirmed. Your booking has a QR ticket with the departure and pickup details. Show it to the driver at pickup.",
+    link: { label: "How booking works, step by step", href: "/how-it-works" },
+  },
+  {
+    question: "What is the Travel Passport?",
+    answer:
+      "Each completed, paid trip adds a card and a stamp to your Travel Passport in the app. Cards collect into routes and milestones, and at the end of the year you can print them as a yearbook.",
+  },
+  {
+    question: "Can I book without the app?",
+    answer:
+      "You can browse every tour on tankua.co. To book, the tour page sends you to Tankua in Telegram, so you need Telegram or the Android app to pay and get a ticket.",
+    link: { label: "Browse tours", href: "/tours" },
+  },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MobileApplication",
+      name: "Tankua",
+      operatingSystem: "Android",
+      applicationCategory: "TravelApplication",
+      url: PLAY_STORE_URL,
+      description: "Find tours across Ethiopia, book seats with local providers, pay through Chapa and keep your QR ticket.",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      url: `${SITE_URL}/download`,
+      mainEntity: faqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
 
 export default function DownloadPage() {
   return (
-    <main className="min-h-screen">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ffb800] to-[#ffc83d] flex items-center justify-center shadow-lg">
-                <span className="text-white font-bold text-xl">T</span>
-              </div>
-              <span className="text-xl font-bold text-[#181714]">Tankua</span>
-            </Link>
-            <div className="hidden md:flex items-center gap-8">
-              <Link href="/about" className="text-[#181714]/70 hover:text-[#181714]">About</Link>
-              <Link href="/how-it-works" className="text-[#181714]/70 hover:text-[#181714]">How It Works</Link>
-              <Link href="/tours" className="text-[#181714]/70 hover:text-[#181714]">Tours</Link>
-              <Link href="/contact" className="text-[#181714]/70 hover:text-[#181714]">Contact</Link>
-            </div>
-            <Link href="/">
-              <Button variant="ghost" size="sm">Back to Home</Button>
-            </Link>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="pt-32 pb-20 bg-gradient-to-b from-[#f7f5f0] to-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <Badge className="mb-4">Use Tankua your way</Badge>
-              <h1 className="text-5xl font-bold text-[#181714]">
-                Open Tankua instantly
-              </h1>
-              <p className="text-xl text-[#181714]/70">
-                Launch Tankua inside Telegram with no installation, or download the mobile app.
-              </p>
-
-              <div className="space-y-4">
-                {features.map((feature, index) => (
-                  <div key={index} className="flex items-center gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[#ffb800] flex-shrink-0" />
-                    <span className="text-[#181714]/80">{feature}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <a
-                  href={TELEGRAM_MINI_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-block"
-                >
-                  <Button size="lg" className="w-full sm:w-auto bg-[#229ED9] hover:bg-[#1c8fc5] text-white">
-                    <Send className="h-5 w-5 mr-2" />
-                    Open in Telegram
-                  </Button>
-                </a>
-                <a 
-                  href="https://apps.apple.com/app/tankua" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block"
-                >
-                  <Button size="lg" className="w-full sm:w-auto">
-                    <svg className="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
-                    </svg>
-                    App Store
-                  </Button>
-                </a>
-                <a 
-                  href="https://play.google.com/store/apps/details?id=com.tankua.app" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="inline-block"
-                >
-                  <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                    <svg className="h-6 w-6 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5v17c0 .83-.67 1.5-1.5 1.5s-1.5-.67-1.5-1.5zM16.5 12L6 3.5v17l10.5-8.5z"/>
-                    </svg>
-                    Google Play
-                  </Button>
-                </a>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="relative mx-auto w-[280px] h-[580px]">
-                <div className="absolute inset-0 bg-[#181714] rounded-[3rem] shadow-2xl">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-[#181714] rounded-b-2xl" />
-                  <div className="absolute inset-2 bg-white rounded-[2.5rem] overflow-hidden">
-                    <div className="h-full bg-gradient-to-b from-[#181714] to-[#1a2d47] p-4">
-                      <div className="text-center pt-8">
-                        <Image src="/favicon.png" alt="Tankua" width={64} height={64} className="mx-auto mb-4 rounded-2xl object-contain" />
-                        <h3 className="text-white font-semibold">Tankua</h3>
-                        <p className="text-white/60 text-sm mt-2">Your adventure awaits</p>
-                      </div>
-                      
-                      <div className="mt-8 space-y-3">
-                        {[1, 2, 3].map((i) => (
-                          <div key={i} className="glass-card rounded-xl p-3 flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-lg bg-[#ffb800]/20" />
-                            <div className="flex-1">
-                              <div className="h-3 bg-white/20 rounded w-3/4" />
-                              <div className="h-2 bg-white/10 rounded w-1/2 mt-2" />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* QR Code Section */}
-      <section className="py-20 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-[#ffb800]/10 flex items-center justify-center text-[#ffb800]">
-            <QrCode className="h-8 w-8" />
-          </div>
-          <h2 className="text-3xl font-bold text-[#181714] mb-4">
-            Scan to Download
-          </h2>
-          <p className="text-lg text-[#181714]/70 mb-8">
-            Use your phone's camera to scan the QR code and download the app directly.
+    <main className="field-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <div className="field-wrap py-12 sm:py-16 lg:py-20">
+        <header className="border-b border-[var(--field-line)] pb-9 sm:pb-12">
+          <h1 className="field-display">Get the Tankua app</h1>
+          <p className="mt-5 max-w-[56ch] text-base leading-7 text-[var(--field-muted)] sm:text-lg sm:leading-8">
+            Tankua is on Google Play for Android, and it runs inside Telegram on any phone or computer with nothing to install. On iPhone, use Telegram, because there&apos;s no App Store version yet. Both let you find tours across Ethiopia, book seats, pay and keep your QR ticket.
           </p>
-          <Card className="inline-block p-8">
-            <div className="w-48 h-48 bg-[#181714] rounded-lg flex items-center justify-center mb-4">
-              <QrCode className="h-32 w-32 text-white" />
-            </div>
-            <p className="text-sm text-[#181714]/60">Scan with your phone camera</p>
-          </Card>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-[#181714] py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#ffb800] flex items-center justify-center">
-                <span className="text-white font-bold">T</span>
-              </div>
-              <span className="text-white font-bold">Tankua</span>
-            </div>
-            <p className="text-white/50 text-sm">
-              © {new Date().getFullYear()} Tankua. All rights reserved.
-            </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="field-button">
+              Get it on Google Play <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="field-button field-button--light border border-[var(--field-line)]">
+              Open in Telegram <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </div>
-        </div>
-      </footer>
+        </header>
+
+        <section className="py-10 sm:py-14" aria-labelledby="screens-heading">
+          <h2 id="screens-heading" className="sr-only">Screens from the Tankua app</h2>
+          <ul className="-mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-3 lg:grid lg:grid-cols-5 lg:overflow-visible">
+            {screenshots.map((shot) => (
+              <li key={shot.src} className="w-[62vw] max-w-[15rem] flex-none snap-start lg:w-auto lg:max-w-none">
+                <figure>
+                  <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-[var(--field-line)] bg-[var(--field-wash)]">
+                    <Image src={shot.src} alt={shot.alt} fill className="object-cover" sizes="(max-width: 1023px) 62vw, 240px" />
+                  </div>
+                  <figcaption className="mt-3 text-sm leading-6 text-[var(--field-muted)]">{shot.caption}</figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t border-[var(--field-line)] py-10 sm:py-14" aria-labelledby="which-heading">
+          <h2 id="which-heading" className="field-display">Should I use the Android app or Telegram?</h2>
+          <p className="mt-4 max-w-[60ch] leading-7 text-[var(--field-muted)]">
+            Use the Android app if you have an Android phone and plan to book more than once. Use Telegram on iPhone, on a computer, or if you&apos;d rather not install another app. Both show the same tours and departures.
+          </p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {options.map((option) => (
+              <article key={option.name} className="flex flex-col rounded-xl border border-[var(--field-line)] bg-white p-6 sm:p-8">
+                <h3 className="field-display text-3xl">{option.name}</h3>
+                <dl className="mt-5 grid gap-3 text-sm leading-6">
+                  <div><dt className="font-semibold">Best for</dt><dd className="text-[var(--field-muted)]">{option.bestFor}</dd></div>
+                  <div><dt className="font-semibold">Where to get it</dt><dd className="text-[var(--field-muted)]">{option.where}</dd></div>
+                </dl>
+                <ul className="mt-5 grid list-disc gap-2 pl-5 leading-7 text-[var(--field-muted)]">
+                  {option.points.map((point) => <li key={point}>{point}</li>)}
+                </ul>
+                <a href={option.href} target="_blank" rel="noopener noreferrer" className="field-link mt-auto pt-5">
+                  {option.action} <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-[var(--field-line)] pt-10 sm:pt-14" aria-labelledby="questions-heading">
+          <h2 id="questions-heading" className="field-display">Questions about the app</h2>
+          <div className="mt-8 grid gap-x-12 gap-y-9 md:grid-cols-2">
+            {faqs.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="text-xl font-semibold leading-7">{faq.question}</h3>
+                <p className="mt-3 leading-7 text-[var(--field-muted)]">{faq.answer}</p>
+                {faq.link ? (
+                  <Link href={faq.link.href} className="field-link mt-1">
+                    {faq.link.label} <ArrowRight size={17} aria-hidden="true" />
+                  </Link>
+                ) : null}
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </main>
   );
 }

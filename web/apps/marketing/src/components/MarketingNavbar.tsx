@@ -15,7 +15,7 @@ const links = [
 ];
 
 // These pages already reserve space for the original fixed site header.
-const fixedHeaderRoutes = new Set(["/about", "/contact", "/download", "/faq", "/how-it-works", "/login", "/privacy", "/terms"]);
+const fixedHeaderRoutes = new Set(["/about", "/contact", "/faq", "/how-it-works", "/login", "/privacy", "/terms"]);
 
 export function MarketingNavbar() {
   const pathname = usePathname();
