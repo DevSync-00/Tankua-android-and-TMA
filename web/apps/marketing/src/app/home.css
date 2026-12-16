@@ -317,6 +317,9 @@
 .home-guide { padding-block: clamp(55px, 8vw, 110px); border-top: 1px solid var(--tankua-line); background: var(--tankua-wash); }
 .home-guide-grid { display: grid; grid-template-columns: 1fr minmax(0, .82fr); gap: clamp(25px, 6vw, 86px); align-items: center; }
 .home-guide-grid > div > a { margin-top: 10px; }
+.home-guide-links { display: grid; gap: 2px; margin-top: 18px; max-width: 43ch; }
+.home-guide-links a { display: block; padding-block: 9px; border-bottom: 1px solid #bfc4b6; font-weight: 600; text-underline-offset: 3px; }
+.home-guide-links a:hover { text-decoration: underline; }
 .home-guide-feature { display: grid; grid-template-columns: minmax(85px, 1fr) 1.3fr; gap: clamp(12px, 2.4vw, 30px); align-items: center; border-block: 1px solid #bfc4b6; padding-block: 12px; }
 .home-guide-photo { aspect-ratio: 1; background: #9d693d; }
 .home-guide-photo img { object-fit: cover; }

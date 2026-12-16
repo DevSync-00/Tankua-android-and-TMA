@@ -11,6 +11,12 @@ const destinations = [
   { name: "Lake Tana", region: "Amhara", image: "/images/pexels-lovetosmile-5034469.jpg" },
 ];
 
+const guideLinks = [
+  { href: "/guides/ethiopia-cultural-etiquette", label: "Ethiopian etiquette: greetings, meals and church visits" },
+  { href: "/guides/day-trips-from-addis-ababa", label: "Day trips from Addis Ababa" },
+  { href: "/guides/simien-mountains-trekking-guide", label: "Trekking in the Simien Mountains" },
+];
+
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
@@ -88,8 +94,15 @@ export default async function HomePage() {
         <div className="tankua-wrap home-guide-grid">
           <div>
             <h2 id="home-guide-title">Good to know before you go</h2>
-            <p>Read up on Ethiopian food, the coffee ceremony, and the local calendar.</p>
-            <Link href="/guides" className="tankua-text-link">Read travel guides <ArrowRight size={17} aria-hidden="true" /></Link>
+            <p>Read up on local customs, short trips out of the city, and trekking in the highlands.</p>
+            <ul className="home-guide-links">
+              {guideLinks.map((guide) => (
+                <li key={guide.href}>
+                  <Link href={guide.href}>{guide.label}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/guides" className="tankua-text-link">All travel guides <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
           <Link href="/guides/ethiopian-coffee-ceremony-guide" className="home-guide-feature">
             <div className="home-guide-photo"><Image src="/images/ethiopian-coffee-ceremony.jpg" alt="" fill sizes="(max-width: 660px) 30vw, 200px" /></div>
