@@ -5,6 +5,8 @@ const nextConfig = {
     return [
       { source: "/churches", destination: "/destinations", permanent: true },
       { source: "/churches/:path*", destination: "/destinations/:path*", permanent: true },
+      // Old numeric tour IDs from before the UUID switch still get crawled.
+      { source: "/tours/:id(\\d+)", destination: "/tours", permanent: true },
     ];
   },
   images: {

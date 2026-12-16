@@ -73,11 +73,6 @@ export default function RootLayout({
         url: SITE_URL,
         name: "Tankua",
         publisher: { "@id": `${SITE_URL}/#organization` },
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${SITE_URL}/tours?q={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   };
