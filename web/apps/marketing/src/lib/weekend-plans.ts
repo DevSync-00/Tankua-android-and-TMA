@@ -66,10 +66,6 @@ const entotoPark = {
   label: "Entoto Park visitor information",
   url: "https://www.entotopark.gov.et/",
 };
-const cityImage = {
-  image: "/images/pexels-fanuel-33019023.jpg",
-  imageAlt: "A busy avenue in Addis Ababa after rain",
-};
 const coffeeImage = {
   image: "/images/ethiopian-coffee-ceremony.jpg",
   imageAlt: "Coffee poured from a decorated clay pot into a small cup",
@@ -143,7 +139,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     timeEstimate: "Set aside most of the day for park access, exhibits, and breaks.",
     budgetEtb: 300,
     budgetNote: "Published Unity Park regular admission for one domestic adult. Allow extra for transport and food.",
-    ...cityImage,
+    image: "/images/weekend/unity-park-garden-path.jpg",
+    imageAlt: "A paved garden path with clipped hedges leads to the white palace buildings of Unity Park at sunset, with Addis Ababa towers behind",
+    imageCredit: {
+      label: "Photo by ምቅ37382, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Unity_Park_Addis_Ababa_Ethiopia_3.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     stops: [
       stop("Unity Park", "Start with the restored buildings and an exhibition your group can explore together."),
       stop("Unity Park gardens", "Spend the second part of the visit outside, with time to pause between the gardens and wildlife areas.", "Unity Park, Addis Ababa, Ethiopia"),
@@ -310,7 +312,13 @@ export const weekendPlans: readonly WeekendPlan[] = [
     timeEstimate: "Drop in for an hour or make it a half-day.",
     budgetEtb: 0,
     budgetNote: "The library lists free reader access. Allow extra for transport and any refreshments.",
-    ...cityImage,
+    image: "/images/weekend/abrehot-library-exterior.jpg",
+    imageAlt: "The columned front of Abrehot Library, a large modern building on a wide street in Addis Ababa, under a blue sky",
+    imageCredit: {
+      label: "Photo by Yohannesbek, Wikimedia Commons, converted to JPEG",
+      url: "https://commons.wikimedia.org/wiki/File:Abrehot_Library_exterior_photo.png",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
     stops: [
       stop("Abrehot Library", "Find a reading space and ask the library team where to look for books in your preferred language."),
       stop("Arat Kilo", "If you are visiting with friends, meet nearby afterward to share what you found."),

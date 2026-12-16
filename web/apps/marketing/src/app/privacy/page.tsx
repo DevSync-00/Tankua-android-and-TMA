@@ -1,19 +1,6 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowLeft, Mail, ShieldCheck } from "lucide-react";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Learn how Tankua collects, uses, shares, and protects information across its website, mobile apps, and Telegram Mini App.",
-  alternates: { canonical: "/privacy" },
-  openGraph: {
-    title: "Privacy Policy",
-    description: "Learn how Tankua collects, uses, shares, and protects information across its website, mobile apps, and Telegram Mini App.",
-    url: "/privacy",
-    type: "website",
-  },
-};
+export const metadata = createPageMetadata({ title: "Privacy Policy", description: "How Tankua collects, uses, shares and protects information across its website, Android app and Telegram Mini App, and how to access or delete your data.", path: "/privacy" });
 
 const sections = [
   {
@@ -154,86 +141,37 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8EC] text-[#181714]">
-      <header className="legacy-page-nav border-b border-[#181714]/10 bg-[#FFF8EC]/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3" aria-label="Tankua home">
-            <Image src="/favicon.png" width={36} height={36} alt="Tankua" className="rounded-lg object-contain" priority />
-            <span className="text-lg font-extrabold tracking-tight">Tankua</span>
-          </Link>
-          <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors hover:bg-[#181714]/5">
-            <ArrowLeft className="h-4 w-4" />
-            <span className="hidden sm:inline">Back to home</span>
-            <span className="sm:hidden">Back</span>
-          </Link>
-        </div>
-      </header>
-
-      <section className="border-b border-[#181714]/10 bg-gradient-to-b from-[#FFE9AD] to-[#FFF8EC]">
-        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 sm:py-20">
-          <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-2xl bg-[#FFB800] shadow-lg shadow-[#FFB800]/20">
-            <ShieldCheck className="h-7 w-7" />
-          </div>
-          <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.2em] text-[#9B6900]">Trust and transparency</p>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">Privacy Policy</h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#181714]/70">
-            This policy explains what information Tankua handles, why we use it, and the choices available to you.
+    <main className="field-page">
+      <div className="field-wrap py-12 sm:py-16 lg:py-20">
+        <header className="border-b border-[var(--field-line)] pb-9 sm:pb-12">
+          <h1 className="field-display">Privacy policy</h1>
+          <p className="mt-5 max-w-[60ch] text-base leading-7 text-[var(--field-muted)] sm:text-lg sm:leading-8">
+            This policy explains what information Tankua handles, why we use it, and the choices available to you. We use information to operate bookings and protect your account. We do not sell personal information.
           </p>
-          <p className="mt-5 text-sm font-medium text-[#181714]/55">Effective September 8, 2026</p>
-        </div>
-      </section>
+          <p className="mt-4 text-sm text-[var(--field-muted)]">Effective September 8, 2026</p>
+        </header>
 
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:py-16">
-        <aside className="h-fit rounded-2xl border border-[#181714]/10 bg-white/70 p-5 lg:sticky lg:top-6">
-          <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#9B6900]">At a glance</p>
-          <p className="mt-3 text-sm leading-6 text-[#181714]/65">
-            We use information to operate bookings and protect your account. We do not sell personal information.
-          </p>
-          <a href="mailto:support@tankua.et" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#8A5C00] hover:underline">
-            <Mail className="h-4 w-4" /> support@tankua.et
-          </a>
-        </aside>
-
-        <article className="min-w-0 rounded-3xl border border-[#181714]/10 bg-white p-6 shadow-[0_18px_60px_rgba(10,26,47,0.07)] sm:p-10">
-          <div className="space-y-10 text-[15px] leading-7 text-[#181714]/75 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:tracking-tight [&_h2]:text-[#181714] [&_li]:pl-1 [&_p+p]:mt-4 [&_strong]:font-bold [&_strong]:text-[#181714] [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6">
-            <section>
-              <h2>Introduction</h2>
-              <p className="mt-3">
-                Tankua (&quot;Tankua,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) provides a travel marketplace that helps people discover Ethiopian destinations and book trips with travel providers. We respect your privacy and aim to handle personal information responsibly and transparently.
-              </p>
+        <article className="legal-copy mx-auto max-w-[46rem]">
+          <section>
+            <h2>Introduction</h2>
+            <p>
+              Tankua (&quot;Tankua,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) provides a travel marketplace that helps people discover Ethiopian destinations and book trips with travel providers. We respect your privacy and aim to handle personal information responsibly and transparently.
+            </p>
+          </section>
+          {sections.map((section) => (
+            <section key={section.title}>
+              <h2>{section.title}</h2>
+              {section.content}
             </section>
-            {sections.map((section) => (
-              <section key={section.title}>
-                <h2>{section.title}</h2>
-                <div className="mt-3">{section.content}</div>
-              </section>
-            ))}
-            <section className="rounded-2xl bg-[#FFF3D2] p-5 sm:p-6">
-              <h2>11. Contact us</h2>
-              <p className="mt-3">
-                For privacy questions or requests, email us at{" "}
-                <a className="font-bold text-[#805500] underline decoration-[#FFB800] decoration-2 underline-offset-4" href="mailto:support@tankua.et">
-                  support@tankua.et
-                </a>.
-              </p>
-            </section>
-          </div>
+          ))}
+          <section>
+            <h2>11. Contact us</h2>
+            <p>
+              For privacy questions or requests, email us at <a href="mailto:support@tankua.et">support@tankua.et</a>.
+            </p>
+          </section>
         </article>
       </div>
-
-      <footer className="bg-[#2A1F15] px-4 py-9 text-white sm:px-6">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-5 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <Image src="/favicon.png" width={32} height={32} alt="Tankua" className="rounded-lg object-contain" />
-            <span className="font-bold">Tankua</span>
-          </div>
-          <div className="flex items-center gap-5 text-sm text-white/65">
-            <Link href="/terms" className="hover:text-[#FFB800]">Terms</Link>
-            <Link href="/contact" className="hover:text-[#FFB800]">Contact</Link>
-          </div>
-          <p className="text-sm text-white/50">© 2026 Tankua. All rights reserved.</p>
-        </div>
-      </footer>
     </main>
   );
 }

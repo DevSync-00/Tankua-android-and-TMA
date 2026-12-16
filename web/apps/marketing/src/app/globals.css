@@ -842,3 +842,17 @@
     transition: none !important;
   }
 }
+
+/* Long-form legal text (terms, privacy) */
+.legal-copy { font-size: 1rem; line-height: 1.75; }
+.legal-copy > section { margin-top: 2.75rem; }
+.legal-copy h2 { font-family: var(--font-playfair, Georgia), Georgia, serif; font-weight: 500; letter-spacing: -.02em; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; }
+.legal-copy h3 { margin-top: 1.25rem; font-weight: 600; font-size: 1.1rem; }
+.legal-copy p { margin-top: 0.9rem; }
+.legal-copy ul { margin-top: 0.9rem; padding-left: 1.4rem; list-style: disc; }
+.legal-copy li { margin-top: 0.45rem; }
+.legal-copy a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.legal-copy table { width: 100%; margin-top: 1.1rem; border-collapse: collapse; text-align: left; }
+.legal-copy th, .legal-copy td { padding: 0.7rem 1rem 0.7rem 0; border-bottom: 1px solid var(--field-line); }
+.legal-copy th { font-weight: 600; }
+.legal-copy td:first-child { color: var(--field-muted); }

@@ -321,17 +321,3 @@ export async function getTourById(id: string) {
   };
 }
 
-export async function submitContactForm(data: {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}) {
-  try {
-    console.log('Contact form submission:', data);
-    return { success: true };
-  } catch (error) {
-    console.error('Error submitting contact form:', error);
-    return { success: false, error };
-  }
-}
