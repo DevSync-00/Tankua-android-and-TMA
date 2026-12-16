@@ -2106,8 +2106,8 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "simien-mountains-trekking-guide",
-    title: "Simien Mountains Trekking Guide for First-Time Visitors",
-    description: "Prepare for a Simien Mountains trek with advice on routes, altitude, weather, equipment, wildlife, guides, and responsible travel.",
+    title: "Simien Mountains Trekking Guide: Routes, Altitude and Planning",
+    description: "Most Simien treks start in Debark and run 3 to 4 days to Chenek, or 7 or more to reach Ras Dashen at about 4,550 m. Routes, altitude, cold, wildlife, scouts and the current Amhara travel advice.",
     category: "Trekking",
     location: "Simien Mountains",
     image: "/images/simien-mountains-ethiopia.jpg",
@@ -2118,17 +2118,91 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
     },
     publishedAt: "2026-09-17",
-    updatedAt: "2026-09-28",
-    readingMinutes: 7,
-    intro: "The Simien Mountains combine dramatic escarpments, high-altitude trails, and distinctive wildlife. The scenery is accessible on short visits, but a safe and satisfying trek still requires realistic distances, warm layers, and time to adjust to elevation.",
-    advisory: { checkedAt: "2026-11-27", text: "The Simien Mountains are in Amhara region, and so is Gondar, the usual starting point for treks. The UK and Irish governments currently advise against all travel to Amhara. Don't book a Simien trek until that advice changes. Check your government's current advice before you pay a deposit.", links: northAdvisoryLinks },
+    updatedAt: "2026-12-16",
+    readingMinutes: 8,
+    intro: "Most Simien Mountains treks start at the park office in Debark, about 100 km north of Gondar. The classic trek runs 3 to 4 days to Chenek camp at around 3,600 m. Reaching Ras Dashen, Ethiopia's highest peak at about 4,550 m, takes 7 days or more. Every group walks with an armed park scout.",
+    advisory: { checkedAt: "2026-12-16", text: "The Simien Mountains, Debark and Gondar are all in Amhara region. As of December 16, 2026, the UK advises against all travel to Amhara and the US says not to travel there. Most travel insurance won't cover a trip against that advice, and a mountain trek is where you'd most need medical evacuation cover. Don't pay a deposit until the advice changes, and check it again before you book.", links: northAdvisoryLinks },
     sections: [
-      { heading: "Choose a route for your time and fitness", paragraphs: ["Day trips can reveal major viewpoints, while multi-day routes provide a stronger sense of the landscape. Longer is not automatically better: elevation, repeated climbs, and basic camps can make modest daily distances tiring.", "Tell your provider honestly about your hiking experience and any health concerns. Ask for daily distance, expected ascent, sleeping arrangements, vehicle support, and the highest elevation—not simply the number of days."], bullets: ["Compare elevation gain as well as distance", "Include an easier first day where possible", "Keep buffer time after the trek"] },
-      { heading: "Prepare for cold nights and strong sun", paragraphs: ["Highland weather changes quickly. Days may feel warm in direct sun while evenings and exposed ridges become cold. Pack layered clothing, a waterproof shell, a warm hat, gloves, and dependable walking shoes.", "Sun exposure is strong at altitude. Carry sunscreen, sunglasses, water, and a brimmed hat. Your operator should explain water treatment, meals, sleeping equipment, and what you must bring yourself."], bullets: ["Break in footwear before traveling", "Keep rain gear in your daypack", "Bring a headlamp and personal medication"] },
-      { heading: "Take altitude seriously", paragraphs: ["Move slowly, drink regularly, and report headaches, nausea, unusual fatigue, or dizziness to your guide. Fitness does not prevent altitude illness. The safest response may be to rest, change the route, or descend.", "Arriving directly from low elevation and attempting a demanding route immediately increases strain. If your itinerary permits, spend time at moderate altitude before the highest walking days." ] },
-      { heading: "Watch wildlife without crowding it", paragraphs: ["Gelada groups are often seen in the Simiens, alongside highland birds and other endemic wildlife. Keep the distance set by your guide, do not feed animals, and avoid blocking their movement for photographs.", "Choose operators who manage waste, respect park instructions, and employ local teams fairly. Responsible trekking protects both the landscape and the communities whose work makes these journeys possible."] },
+      {
+        heading: "What are the Simien Mountains?",
+        paragraphs: [
+          "The Simien Mountains are a high plateau in northern Ethiopia that ends in cliffs dropping more than 1,000 metres to the lowlands. Most of the trekking sits between 3,000 and 4,500 metres. The national park was set up in 1969, and UNESCO listed it as a World Heritage Site in 1978.",
+          "People live and farm inside and around the park. You'll walk past villages, barley fields and herders with their animals as well as the cliffs. Expect to share the trail with farmers and their animals.",
+        ],
+        links: [{ label: "UNESCO: Simien National Park", url: "https://whc.unesco.org/en/list/9" }],
+      },
+      {
+        heading: "Which Simien trek should I choose?",
+        paragraphs: [
+          "Pick the route by the number of days you have. The park road passes Sankaber and Chenek and runs close to Geech, so on the classic route a driver can shorten the trek or pick you up early.",
+          "A day trip from Gondar covers the cliffs near Sankaber and a gelada group or two. Expect 5 to 6 hours of driving there and back, and you'll miss the early morning, when the light on the cliffs is best.",
+          "The 3 to 4 day trek from Sankaber to Geech and Chenek is the one most people do. It takes in the Jinbar waterfall, the viewpoints at Imet Gogo and Saha, and the cliffs at Chenek. Daily walking is usually 5 to 7 hours.",
+          "Ras Dashen needs 7 days or more. From Chenek the route crosses the Bwahit pass at about 4,200 m, drops to Ambiko camp, and climbs to the summit and back in a long day of 8 to 10 hours. This is a remote route with little vehicle support.",
+        ],
+        bullets: [
+          "1 day: Sankaber viewpoints from Gondar",
+          "3 to 4 days: Sankaber, Geech and Chenek",
+          "7 days or more: Chenek, Bwahit pass, Ambiko and Ras Dashen",
+        ],
+      },
+      {
+        heading: "When is the best time to trek in the Simiens?",
+        paragraphs: [
+          "October to March is the dry season and the usual trekking window. October and November are green after the rains, with clear air. December and January are the driest months and the coldest at night.",
+          "The main rains fall from June to September. Trails get muddy, cloud often hides the views, and some operators stop running long routes. April and May are warm and dry but hazy.",
+        ],
+        links: [{ label: "Best time to visit Ethiopia", url: "/guides/best-time-to-visit-ethiopia" }],
+      },
+      {
+        heading: "How cold does it get, and what should I pack?",
+        paragraphs: [
+          "Nights at Geech and Chenek can drop to around freezing in December and January. In full sun at midday you may walk in a T-shirt. Plan for both on the same day.",
+          "Ask your operator what they supply. Many provide tents, sleeping mats and meals, but not sleeping bags rated for cold nights. Camps have basic toilets and no showers.",
+        ],
+        bullets: [
+          "A sleeping bag rated to about minus 5 degrees C, or confirm the operator's",
+          "A warm jacket, hat and gloves for evenings",
+          "A waterproof shell, even in the dry season",
+          "Broken-in walking shoes or boots",
+          "Sunscreen, sunglasses and a brimmed hat",
+          "A headlamp, water bottles and purification tablets",
+        ],
+        links: [{ label: "Ethiopia packing list", url: "/guides/ethiopia-packing-list" }],
+      },
+      {
+        heading: "How do I handle the altitude?",
+        paragraphs: [
+          "Chenek sits at around 3,600 m and the Bwahit pass at about 4,200 m. Going that high fast can cause altitude sickness, and fitness doesn't protect you. Spend a night or two in Gondar or Debark before you start, and walk slowly on the first day.",
+          "Tell your guide at once about a headache, nausea, dizziness or unusual tiredness. If symptoms get worse, go down. On the Simien road a vehicle can usually carry you lower within a few hours.",
+        ],
+      },
+      {
+        heading: "What wildlife will I see in the Simien Mountains?",
+        paragraphs: [
+          "Gelada monkeys are the animal you're almost certain to see. Large groups graze on the grass at the cliff edge near Sankaber and Geech, often close to the trail. Walia ibex, a wild goat found only in these mountains, live on the steep ledges around Chenek. Early morning is the best time to spot them.",
+          "Ethiopian wolves are rare here and sightings are a matter of luck, mostly on the high ground near Bwahit. Look up for lammergeiers, the large bearded vultures that ride the updrafts along the cliffs.",
+          "Keep the distance your scout or guide asks for. Don't feed the animals, and don't walk into a gelada group for a photo.",
+        ],
+      },
+      {
+        heading: "Do I need a guide and a scout?",
+        paragraphs: [
+          "Yes. Park rules require every trekking group to walk with an armed scout from the park. Most visitors also hire a guide, a cook and mules for luggage through a tour operator or at the park office in Debark.",
+          "Park entry, scout, guide, camping and mule fees are paid in Debark, and published figures differ a lot from one source to the next. Ask your operator for an itemised price that lists each of these, and check whether fees are charged per person or per group. Agree tips for the scout and crew before you set off.",
+        ],
+        bullets: [
+          "Ask for an itemised quote: park fees, scout, guide, cook, mules, transport",
+          "Confirm who supplies tents, sleeping bags and food",
+          "Ask what happens if someone gets sick on day two",
+        ],
+      },
     ],
     relatedTourQuery: "Simien Mountains",
+    sources: [
+      { label: "UNESCO World Heritage Centre: Simien National Park", url: "https://whc.unesco.org/en/list/9" },
+      { label: "UK FCDO: Ethiopia travel advice", url: "https://www.gov.uk/foreign-travel-advice/ethiopia" },
+      { label: "US State Department: Ethiopia travel advisory", url: "https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/ethiopia-travel-advisory.html" },
+    ],
   },
   {
     slug: "danakil-depression-travel-guide",
@@ -2172,8 +2246,8 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "ethiopia-cultural-etiquette",
-    title: "Ethiopia Cultural Etiquette: A Respectful Traveler’s Guide",
-    description: "Travel more thoughtfully in Ethiopia with practical guidance on greetings, hospitality, photography, religious sites, food, and local customs.",
+    title: "Ethiopian Etiquette: Greetings, Meals, Churches and Photos",
+    description: "Greet people with a handshake and take your time, eat with your right hand, cover up and take off your shoes in churches, and ask before every photo. What to expect at meals, coffee and religious sites in Ethiopia.",
     category: "Culture",
     location: "Ethiopia",
     image: "/images/ethiopian-coffee-hospitality-addis.jpg",
@@ -2184,14 +2258,78 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
     },
     publishedAt: "2026-09-20",
-    updatedAt: "2026-09-28",
-    readingMinutes: 6,
-    intro: "Ethiopia is culturally and linguistically diverse, so no short list describes every community. Respect begins with observation, patience, and asking when you are unsure. A local guide can explain regional expectations far better than a universal rulebook.",
+    updatedAt: "2026-12-16",
+    readingMinutes: 8,
+    intro: "Ethiopian etiquette comes down to a few habits. Greet people warmly and don't rush it. Eat and pass things with your right hand. Cover your shoulders and knees and take off your shoes in churches and mosques. Ask before you photograph anyone. Ethiopia has more than 80 ethnic groups, so customs vary, and a local guide can fill in the rest.",
     sections: [
-      { heading: "Greetings and everyday interaction", paragraphs: ["Greetings matter and may take more time than a quick hello. Follow the other person’s lead on handshakes or other gestures, particularly across age, gender, and religious contexts. Learning a few words in the locally used language is usually appreciated.", "Use polite titles when introduced, listen before making assumptions, and expect ideas about time or personal space to vary. Calm, patient communication works better than visible frustration." ] },
-      { heading: "Hospitality, meals, and coffee", paragraphs: ["An invitation to eat or share coffee may carry real social meaning. Accept what you comfortably can, show appreciation, and ask your guide if you are uncertain about etiquette. In many settings, eating from a shared dish is normal.", "Wash your hands when the opportunity is offered and follow your hosts. Dietary customs vary, including frequent fasting traditions in Orthodox Christian communities and halal practice in Muslim communities. Avoid treating these traditions as curiosities or inconveniences." ] },
-      { heading: "Religious sites and ceremonies", paragraphs: ["Dress modestly, remove shoes where instructed, and keep your voice low. Some spaces may have access restrictions. Services and ceremonies belong to worshippers first; visitors should avoid obstructing entrances, processions, or prayer.", "Always ask before photographing people, clergy, interiors, or ceremonies. Permission from a guide is not necessarily permission from the person in front of the camera."], bullets: ["Carry a scarf and easy-off shoes", "Turn off flash and intrusive sounds", "Accept restricted access without argument"] },
-      { heading: "Photography and community visits", paragraphs: ["Ask clearly before taking a portrait and respect a refusal without bargaining. Discuss any expected photography fee before taking the image. Be especially cautious with children: seek appropriate adult permission and never use gifts to pressure participation.", "Choose experiences that create genuine local benefit and avoid staged encounters presented without context. Your provider should be able to explain who organized the visit, how the community participates, and where your payment goes." ] },
+      {
+        heading: "How do Ethiopians greet each other?",
+        paragraphs: [
+          "Greetings take time. People shake hands, often holding the handshake while they ask after your health, your family and your work. Close friends, especially men, add a light bump of the right shoulder. Answer each question and ask in return. Cutting straight to business can come across as cold.",
+          "When an older person comes into the room, stand up to greet them. Some people offer a hand with the other hand touching their own forearm, which is a sign of respect. In more conservative Muslim and rural communities, some women and men don't shake hands with the opposite sex, so let the other person offer first.",
+          "A few words of Amharic go a long way in Addis Ababa and the north. Selam means hello, and ameseginalehu means thank you. In Oromia, try akkam for hello and galatoomi for thank you.",
+        ],
+      },
+      {
+        heading: "How should I address people by name?",
+        paragraphs: [
+          "Most Ethiopians don't have a family surname. A person's second name is their father's first name. Abebe Bikila's father was named Bikila, so calling him Mr Bikila would mean addressing his father. Use the first name with a title.",
+          "Ato means Mr, Weyzero means Mrs and Weyzerit means Miss. In conversation, Ato Abebe or Weyzero Tigist is polite and normal, including in offices and on the phone.",
+        ],
+      },
+      {
+        heading: "What are the table manners at an Ethiopian meal?",
+        paragraphs: [
+          "Meals are usually shared from one large plate of injera, the soft sour flatbread, with stews served on top. Wash your hands first. Someone often brings a jug and bowl to the table. Tear off a piece of injera with your right hand, use it to pick up the food in front of you, and don't lick your fingers.",
+          "Use your right hand for eating, passing food and handing over money. The left hand is traditionally kept for hygiene.",
+          "Your host may feed you a rolled mouthful by hand. This is gursha, a sign of friendship and respect. Accept it. Hosts will keep offering more food, and refusing once is expected. To stop, say you're full and leave a little food on the plate.",
+        ],
+        links: [{ label: "Ethiopian food guide", url: "/guides/ethiopian-food-guide" }],
+      },
+      {
+        heading: "What should I know about fasting?",
+        paragraphs: [
+          "Ethiopian Orthodox Christians fast on most Wednesdays and Fridays and through several longer fasts, including about 55 days before Easter and 43 days before Genna, Ethiopian Christmas on January 7. Fasting here means a vegan diet: no meat, dairy or eggs. Many people also skip food until midday.",
+          "Fasting food is easy to find and good, especially beyaynetu, a mixed plate of vegetable and lentil stews. Restaurants still serve meat to anyone who asks, so you won't go hungry. Don't press meat or drinks on someone who is fasting, and during Ramadan avoid eating or drinking in front of Muslim hosts in the daytime.",
+        ],
+        links: [{ label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" }],
+      },
+      {
+        heading: "What happens at a coffee ceremony?",
+        paragraphs: [
+          "If you're invited to coffee, plan on about an hour. The host roasts green beans over charcoal, carries the smoking pan around so guests can smell it, then grinds and brews the coffee in a clay pot called a jebena. Popcorn or roasted barley often comes with it.",
+          "There are usually three rounds, called abol, tona and bereka. Staying for at least the first round is polite, and staying for all three shows real appreciation. Leaving straight after one sip can read as rude.",
+        ],
+        links: [{ label: "The Ethiopian coffee ceremony", url: "/guides/ethiopian-coffee-ceremony-guide" }],
+      },
+      {
+        heading: "What should I wear and do in Ethiopian churches and mosques?",
+        paragraphs: [
+          "Cover your shoulders and knees. Women usually cover their hair in Orthodox churches, and a light scarf, like the white netela worn by local women, does the job. Take off your shoes before going inside. Shoes you can slip on and off save time at sites like Lalibela.",
+          "Some areas of a church are only for clergy, and some monasteries don't admit women. Accept these rules without argument. During a service, stay at the back and keep quiet, and don't walk in front of people who are praying. Many churches charge visitors a fee and ask for an extra fee to take photos inside.",
+        ],
+        bullets: [
+          "Carry a scarf and shoes you can slip off",
+          "Turn off the flash and switch your phone to silent",
+          "Ask before photographing priests, worshippers or church interiors",
+        ],
+        links: [{ label: "What to wear for Genna, Timkat and Shiro Meda", url: "/guides/what-to-wear-genna-timkat-shiro-meda" }],
+      },
+      {
+        heading: "Can I take photos of people in Ethiopia?",
+        paragraphs: [
+          "Ask first, every time, and accept a no without bargaining. In some places, especially in the Omo Valley and at markets, people expect a small payment for a portrait. Agree the amount before you lift the camera.",
+          "Be careful with children. Ask a parent, and don't hand out sweets, pens or money to get a photo. It teaches children to chase tourists. Don't photograph soldiers, police, military sites, airports or government buildings. Officers can delete your photos or hold you for questioning.",
+        ],
+      },
+      {
+        heading: "What other customs should visitors know?",
+        paragraphs: [
+          "Ethiopia counts time from sunrise, so 7 in the morning is 1 o'clock local time. When someone gives you a time, ask whether they mean the Ethiopian clock or the international one. The calendar is also about 7 to 8 years behind the Gregorian one.",
+          "Public kissing and hugging between couples is frowned on outside nightlife areas in Addis Ababa. Bargaining is normal at markets and with some taxi drivers, but keep it friendly. Prices in shops and restaurants are fixed. In restaurants, rounding up the bill or leaving about 10 percent is a common tip.",
+        ],
+        links: [{ label: "Ethiopian calendar and time", url: "/guides/ethiopian-calendar-and-time-guide" }],
+      },
     ],
     relatedTourQuery: "Cultural",
   },
