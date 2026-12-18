@@ -29,6 +29,133 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "lucy-fossil-national-museum-ethiopia",
+    title: "Lucy in Addis Ababa: The 3.2-Million-Year-Old Fossil and How to See Her",
+    description: "Lucy lies in the basement fossil gallery of the National Museum of Ethiopia in Arat Kilo. The skeleton on show is a cast, and the real bones are kept in the vault. Her story, her travels and how to plan the visit.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/lucy-national-museum-ethiopia.jpg",
+    imageAlt: "A cast of Lucy's bones laid out in a glass case in the fossil gallery of the National Museum of Ethiopia, with a standing skeleton model in a case behind it",
+    imageCredit: {
+      label: "Photo by ProtoplasmaKid, Wikimedia Commons, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:Colecciones_del_Museo_Nacional_de_Etiop%C3%ADa_-_2022_-_78.jpg",
+      license: { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+    },
+    publishedAt: "2026-12-18",
+    updatedAt: "2026-12-18",
+    readingMinutes: 8,
+    intro: "You can see Lucy at the National Museum of Ethiopia in Arat Kilo, Addis Ababa, in the basement fossil gallery. The skeleton in the case is an exact cast. The 3.2-million-year-old bones themselves are kept in the museum's vault.",
+    sections: [
+      {
+        heading: "Where is Lucy, and is the one on display real?",
+        paragraphs: [
+          "Lucy is in the palaeoanthropology gallery in the basement of the National Museum of Ethiopia, on King George VI Street between Arat Kilo and Sidist Kilo. She lies flat in a glass case in the middle of the room, each bone set out where it sat in her body. A standing reconstruction nearby shows how she held herself.",
+          "The skeleton in the case is a cast, a copy of every piece that was found. The original fossils are kept in the museum's vault, and researchers study them in the museum's labs. The cast shows the real shape and size of each bone, so you see exactly what was found.",
+        ],
+      },
+      {
+        heading: "Who was Lucy?",
+        paragraphs: [
+          "Lucy was a female Australopithecus afarensis, an early human ancestor who lived about 3.2 million years ago in what is now the Afar region of north-east Ethiopia. She stood about 1.1 metres tall. About 40 percent of her skeleton survives, all from one individual, which was far more than anyone had found for a human ancestor that old.",
+          "Her hips and legs made her famous. Her pelvis and thigh bone show she walked upright on two legs, while her skull held a brain about the size of a chimpanzee's. Many scientists had expected big brains to come first in human evolution. Lucy showed that walking upright came before them.",
+          "In Ethiopia she is also Dinkinesh, Amharic for \"you are marvellous\". Her catalogue number is AL 288-1.",
+        ],
+      },
+      {
+        heading: "How was Lucy found?",
+        paragraphs: [
+          "On November 24, 1974, Donald Johanson, then at the Cleveland Museum of Natural History, and his graduate student Tom Gray were surveying a gully at Hadar, in the Awash valley. Johanson spotted a piece of arm bone on the slope. They kept looking and found pieces of skull, a thigh bone, ribs and vertebrae, all from the same skeleton.",
+          "Hadar had already given up a surprise. In 1973 the same team found a 3.4-million-year-old knee joint there, the first sign that something at Hadar walked on two legs. In 1975, a year after Lucy, they found the \"First Family\", a site called AL 333 with bones from at least 13 individuals. In 1978 Johanson, Tim White and Yves Coppens named the species Australopithecus afarensis, after the Afar region.",
+        ],
+      },
+      {
+        heading: "Why is she called Lucy?",
+        paragraphs: [
+          "Because of the Beatles. On the night of the find, the camp celebrated, and \"Lucy in the Sky with Diamonds\" played over and over on a tape recorder. The name came from the song, and it stuck.",
+          "It went further than anyone at Hadar could have guessed. NASA named its Lucy asteroid mission after the fossil. On November 1, 2023, the spacecraft flew past its first target, an asteroid named Dinkinesh, and found that it has a small moon made of two rocks stuck together. The team named the moon Selam, after the fossil child in the next case.",
+        ],
+        links: [{ label: "NASA: Lucy images reveal Dinkinesh to be surprisingly complex", url: "https://www.nasa.gov/missions/lucy/nasa-lucy-images-reveal-asteroid-dinkinesh-to-be-surprisingly-complex/" }],
+      },
+      {
+        heading: "How did Lucy die?",
+        paragraphs: [
+          "Nobody knows for sure. In 2016 a University of Texas team led by John Kappelman published a study in Nature arguing that she died after falling from a tall tree. CT scans of her bones showed fractures, especially in her upper arms, that look like the injuries people get when they fall from a height and put out their arms to break the fall.",
+          "Other scientists disagree. Tim White and Donald Johanson both argued that the cracks could have formed after death, while the bones lay in the ground for 3.2 million years. The case is still open.",
+        ],
+      },
+      {
+        heading: "Who is Selam, and what else is in the gallery?",
+        paragraphs: [
+          "Selam is a 3.3-million-year-old child of Lucy's species, probably a girl of about three. Zeresenay Alemseged's team found her at Dikika, across the Awash river from Hadar, on December 10, 2000. Freeing her bones from the sandstone took years, and the team published the find in 2006. Selam means peace. Because she died so young, she shows how her species grew up.",
+          "The museum also holds Ardi, an Ardipithecus ramidus skeleton from Aramis in the Middle Awash, dated to about 4.4 million years ago. That makes her about 1.2 million years older than Lucy. Tim White's team described her in 2009 in a set of 11 papers in Science. Other cases in the gallery cover more species, including Australopithecus anamensis.",
+        ],
+      },
+      {
+        heading: "Has Lucy ever left Ethiopia?",
+        paragraphs: [
+          "A few times, and each trip started an argument. From 2007 to 2013 the original bones toured museums in the United States, starting at the Houston Museum of Natural Science. Some scientists said the fossils were too fragile to travel.",
+          "In August 2025 Lucy and Selam went to Prague for their first exhibition in Europe, shown together at the National Museum from August 25 to October 23. They came home at the end of October. A month later Lucy went on loan to the new Natural History Museum Abu Dhabi, which displayed the original bones from its opening in November 2025.",
+          "That loan was first due to end in March 2026. In June 2026 the Abu Dhabi museum's director wrote that she would return to Addis Ababa in July. We haven't found an official report of her return yet. It doesn't change your visit, because the Addis gallery shows the cast either way.",
+        ],
+      },
+      {
+        heading: "How do I plan a visit to the National Museum of Ethiopia?",
+        paragraphs: [
+          "Go on a weekday morning, carry cash birr and allow about two hours. The museum closed in December 2024 for a renovation supported by the French government and reopened on May 23, 2025. Start in the basement with Lucy while it's quiet, then go upstairs. The upper floors hold Aksumite and older finds, imperial regalia and costumes linked to Haile Selassie, and modern Ethiopian art, including work by Afewerk Tekle.",
+        ],
+        bullets: [
+          "Where: King George VI Street, Arat Kilo. Tell the driver \"National Museum, Arat Kilo\".",
+          "Hours: about 8:30 to 17:30 on weekdays, sometimes 9:00 to 17:00 at weekends. Some listings say it closes on Mondays, so check before you go.",
+          "Holidays: closed on big Orthodox holidays, including Genna on January 7 and Timkat on January 19, 2027.",
+          "Tickets: cash birr at the gate. Foreign visitors pay more than Ethiopians, and recent guides give figures from about 100 to 300 birr. Bring small notes.",
+          "Time: 90 minutes for the fossils and one more floor, three hours for everything.",
+          "Photos and guides: ask at the desk whether you need a photo permit. Guides sometimes wait at the entrance, so agree the fee first.",
+        ],
+        links: [
+          { label: "Tankua outing: a museum morning around Arat Kilo", url: "/weekend/outings/arat-kilo-museum-morning" },
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+          { label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
+        ],
+      },
+      {
+        heading: "What else is near the National Museum?",
+        paragraphs: [
+          "Plenty, so make it a half day. The Ethnological Museum sits in Haile Selassie's former palace on the Addis Ababa University campus at Sidist Kilo, about 1.5 km up the road. Holy Trinity Cathedral, where Haile Selassie is buried, is close to Arat Kilo, and Unity Park in the old palace grounds is a short ride away.",
+        ],
+        links: [{ label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" }],
+      },
+      {
+        heading: "Can I visit Hadar, where Lucy was found?",
+        paragraphs: [
+          "Not right now. Hadar is in the Afar region. UK travel advice, checked on December 16, 2026, advises against all but essential travel to most of Afar and against all travel near the Tigray and Eritrea borders, and foreigners can't currently use Afar's airports. Everything that made Hadar famous is in Addis anyway, so the museum is the place to see it.",
+        ],
+        links: [
+          { label: "UK travel advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+          { label: "Tankua's guide to the Danakil Depression", url: "/guides/danakil-depression-travel-guide" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Wikipedia: Lucy (Australopithecus)", url: "https://en.wikipedia.org/wiki/Lucy_(Australopithecus)" },
+      { label: "Scientific American: Lucy 50 years after her discovery", url: "https://www.scientificamerican.com/article/fossil-human-ancestor-lucy-remains-pivotal-50-years-after-discovery" },
+      { label: "Natural History Museum, London: Australopithecus afarensis", url: "https://www.nhm.ac.uk/discover/australopithecus-afarensis-lucy-species.html" },
+      { label: "Wikipedia: AL 333, the First Family", url: "https://en.wikipedia.org/wiki/AL_333" },
+      { label: "NPR: scientists divided over how Lucy died, 2016", url: "https://www.npr.org/sections/thetwo-way/2016/08/29/491841003/scientists-divided-over-how-lucy-died" },
+      { label: "Nature: perimortem fractures in Lucy, 2016", url: "https://www.nature.com/articles/nature19332" },
+      { label: "NPR: ancient fossil child discovered in Ethiopia, 2006", url: "https://www.npr.org/2006/09/20/6110009/ancient-fossil-child-discovered-in-ethiopia" },
+      { label: "UC Berkeley: Ardi skeleton press release, 2009", url: "https://newsarchive.berkeley.edu/news/media/releases/2009/10/01_ardiskeleton.shtml" },
+      { label: "NASA: Lucy images reveal Dinkinesh to be surprisingly complex", url: "https://www.nasa.gov/missions/lucy/nasa-lucy-images-reveal-asteroid-dinkinesh-to-be-surprisingly-complex/" },
+      { label: "PBS NewsHour (AP): Lucy leaves for her first exhibition in Europe, August 2025", url: "https://www.pbs.org/newshour/world/ethiopian-fossil-lucy-leaves-for-her-first-exhibition-in-europe" },
+      { label: "Fana: Lucy and Selam return home from Prague, 2025", url: "https://www.fanamc.com/english/ethiopias-iconic-hominid-fossils-lucy-and-selam-return-home-after-historic-exhibition-in-prague/" },
+      { label: "The National: Lucy at Natural History Museum Abu Dhabi, November 2025", url: "https://www.thenationalnews.com/arts-culture/2025/11/27/lucy-natural-history-museum-abu-dhabi/" },
+      { label: "The National: from Ethiopia to Abu Dhabi, February 2026", url: "https://www.thenationalnews.com/arts-culture/2026/02/27/from-ethiopia-to-abu-dhabi-what-lucy-our-prehuman-ancestor-teaches-us-50-years-after-discovery/" },
+      { label: "Ethiopia Driver: how to see Lucy at the National Museum, 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-see-lucy-at-the-national-museum-of-ethiopia" },
+      { label: "Drive Ethiopia: Lucy fossil in Ethiopia, October 2026", url: "https://driveethiopia.com/blog/lucy-fossil-ethiopia-human-origins/" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+    ],
+  },
+  {
     slug: "getting-around-addis-ababa",
     title: "Getting Around Addis Ababa: Ride Apps, Taxis and Light Rail",
     description: "Use Yango, with RIDE or Feres as a backup: the fare shows before you book and you pay in birr. Plus airport transfers, minibuses, light rail and walking.",
