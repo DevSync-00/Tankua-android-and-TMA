@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { AppDownloadLink } from "@/components/AppDownloadLink";
 import { PLAY_STORE_URL } from "@/lib/app-stores";
 import { SITE_URL } from "@/lib/seo";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
@@ -110,9 +111,9 @@ export default function DownloadPage() {
             Tankua is on Google Play for Android, and it runs inside Telegram on any phone or computer with nothing to install. On iPhone, use Telegram, because there&apos;s no App Store version yet. Both let you find tours across Ethiopia, book seats, pay and keep your QR ticket.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="field-button">
+            <AppDownloadLink className="field-button">
               Get it on Google Play <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
+            </AppDownloadLink>
             <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="field-button field-button--light border border-[var(--field-line)]">
               Open in Telegram <ArrowUpRight size={18} aria-hidden="true" />
             </a>

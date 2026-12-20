@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Download, Menu, X } from "lucide-react";
-import { PLAY_STORE_URL } from "@/lib/app-stores";
+import { AppDownloadLink } from "@/components/AppDownloadLink";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
 const links = [
@@ -69,9 +69,13 @@ export function MarketingNavbar() {
             </a>
           </div>
         </nav>
-        <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="tankua-button tankua-download" aria-label="Download the app on Google Play" onClick={() => setOpenPath(null)}>
+        <AppDownloadLink
+          className="tankua-button tankua-download"
+          onClick={() => setOpenPath(null)}
+          appleChildren={<>Open app <span className="sr-only">in Telegram</span><ArrowUpRight size={16} aria-hidden="true" /></>}
+        >
           <Download size={18} aria-hidden="true" /> <span>Download<span className="tankua-download-extra"> the app</span></span>
-        </a>
+        </AppDownloadLink>
       </div>
     </header>
   );
