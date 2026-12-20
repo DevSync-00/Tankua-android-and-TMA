@@ -58,7 +58,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(24px, 4vw, 58px);
+  gap: 12px;
 }
 
 .tankua-brand {
@@ -73,7 +73,7 @@
   white-space: nowrap;
 }
 
-.tankua-header .tankua-brand { align-self: center; }
+.tankua-header .tankua-brand { align-self: center; margin-right: clamp(8px, 2.6vw, 40px); }
 
 .tankua-navigation,
 .tankua-nav-links,
@@ -83,7 +83,7 @@
 }
 
 .tankua-navigation { flex: 1; justify-content: space-between; gap: 20px; }
-.tankua-nav-links { gap: clamp(17px, 2.5vw, 36px); }
+.tankua-nav-links { gap: clamp(16px, 1.7vw, 32px); }
 .tankua-nav-actions { gap: clamp(14px, 1.7vw, 24px); }
 
 .tankua-navigation a {
@@ -123,8 +123,9 @@
 
 .tankua-button:hover { background: #ffd47a; transform: translateY(-2px); }
 .tankua-button:active { transform: translateY(0); }
-.tankua-telegram { background: var(--tankua-ink); color: var(--tankua-paper); }
-.tankua-telegram:hover { background: #294637; }
+.tankua-telegram { border-color: #a7aea3; background: transparent; }
+.tankua-telegram:hover { background: var(--tankua-wash); }
+.tankua-download { flex: none; white-space: nowrap; }
 
 .tankua-text-link {
   display: inline-flex;
@@ -338,15 +339,20 @@
 .tankua-footer-legal { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 24px; margin-top: 30px; border-top: 1px solid #ffffff35; padding-top: 10px; color: #d3ddd3; font-size: .875rem; }
 .tankua-footer-legal div { display: flex; gap: 18px; }
 
-@media (max-width: 960px) {
-  :root { --tankua-header-height: 62px; }
-  .tankua-menu-button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 5px; }
+@media (max-width: 1240px) {
+  .tankua-menu-button { display: grid; place-items: center; order: 3; width: 44px; height: 44px; border-radius: 5px; }
   .tankua-menu-button:hover { background: var(--tankua-wash); }
   .tankua-navigation { display: none; position: absolute; top: 100%; inset-inline: 0; max-height: calc(100dvh - var(--tankua-header-height)); overflow-y: auto; padding: 8px var(--tankua-gutter) 22px; background: var(--tankua-paper); border-block: 1px solid var(--tankua-line); }
   .tankua-navigation.is-open, .tankua-nav-links, .tankua-nav-actions { display: grid; gap: 0; }
   .tankua-navigation.is-open { grid-template-columns: minmax(0, 1fr); }
   .tankua-navigation a:not(.tankua-button) { min-height: 48px; border-bottom: 1px solid var(--tankua-line); font-size: 1rem; }
   .tankua-navigation .tankua-button { width: fit-content; margin-top: 16px; }
+  .tankua-header .tankua-brand { margin-right: auto; }
+  .tankua-download { min-height: 44px; }
+}
+
+@media (max-width: 960px) {
+  :root { --tankua-header-height: 62px; }
   .home-hero-grid { gap: 30px; }
   .home-hero-break { display: none; }
   .home-destination-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -374,7 +380,14 @@
   .home-departure-grid { row-gap: 28px; }
 }
 
+@media (max-width: 420px) {
+  .tankua-header-inner { gap: 6px; }
+  .tankua-download { padding-inline: 12px; }
+  .tankua-download-extra { display: none; }
+}
+
 @media (max-width: 360px) {
+  .tankua-download svg { display: none; }
   .home-search-controls { grid-template-columns: minmax(0, 1fr); }
   .home-search-field { padding-inline: 9px; }
 }

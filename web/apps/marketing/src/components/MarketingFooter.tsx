@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { providerRegisterUrl } from "@/lib/portalUrls";
+import { PLAY_STORE_URL } from "@/lib/app-stores";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
 export function MarketingFooter() {
@@ -33,6 +34,7 @@ export function MarketingFooter() {
             <Link href="/about">About</Link>
             <Link href="/how-it-works">How it works</Link>
             <Link href="/contact">Support</Link>
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer">Download the app <ArrowUpRight size={15} aria-hidden="true" /></a>
             <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer">Open in Telegram <ArrowUpRight size={15} aria-hidden="true" /></a>
           </nav>
           <nav aria-label="Provider resources">

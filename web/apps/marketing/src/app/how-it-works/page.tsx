@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SITE_URL } from "@/lib/seo";
+import { PLAY_STORE_URL } from "@/lib/app-stores";
 import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
 const steps = [
@@ -103,12 +104,15 @@ export default function HowItWorksPage() {
             Find a departure on tankua.co, then book it in Tankua on Telegram or the Android app. Choose your seats and pickup point, pay through Chapa with telebirr, CBE Birr or a card, and show the QR ticket to the driver. Paid bookings can be cancelled for a full refund up to 48 hours before departure.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/tours" className="field-button">
-              Browse tours <ArrowRight size={18} aria-hidden="true" />
-            </Link>
+            <a href={PLAY_STORE_URL} target="_blank" rel="noopener noreferrer" className="field-button">
+              Download the app <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
             <a href={TELEGRAM_MINI_APP_URL} target="_blank" rel="noopener noreferrer" className="field-button field-button--light border border-[var(--field-line)]">
               Open in Telegram <ArrowUpRight size={18} aria-hidden="true" />
             </a>
+            <Link href="/tours" className="field-link sm:ml-2">
+              Browse tours <ArrowRight size={18} aria-hidden="true" />
+            </Link>
           </div>
         </header>
 
