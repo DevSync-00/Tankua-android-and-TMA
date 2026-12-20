@@ -29,6 +29,141 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "battle-of-adwa-addis-ababa-guide",
+    title: "Battle of Adwa: How Ethiopia Beat Italy, and Where to See It in Addis",
+    description: "A disputed verb, a wrong hill and an empress who cut off a fort's water. How Ethiopia beat Italy at Adwa in 1896, plus the Addis Ababa museum's hours and prices and what happens on Adwa Day, March 2, 2027.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/battle-of-adwa-painting.jpg",
+    imageAlt: "Ethiopian painting of the Battle of Adwa: rows of Ethiopian riflemen on the left face Italian troops on the right, with Saint George on a white horse in the sky between them",
+    imageCredit: {
+      label: "Battle of Adwa, unknown Ethiopian artist, British Museum. Photo by Szilas, Wikimedia Commons, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:Ethiopian_painting,_Battle_of_Adwa,_1896.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-20",
+    updatedAt: "2026-12-20",
+    readingMinutes: 8,
+    intro: "On March 1, 1896, Emperor Menelik II's army defeated an invading Italian force near the town of Adwa, and Ethiopia kept its independence. You can follow the story in Addis Ababa at the Adwa Victory Memorial in Piassa, where the official foreign ticket is US$10. Adwa Day is a public holiday on March 2.",
+    sections: [
+      {
+        heading: "Why did Italy and Ethiopia go to war?",
+        paragraphs: [
+          "Partly over a verb. On May 2, 1889, Menelik and the Italian envoy Pietro Antonelli signed the Treaty of Wuchale, written in Amharic and Italian. In Amharic, Article 17 said the emperor could use Italy's help to deal with other governments. Italy read its own version as saying he had to, which would have made Ethiopia an Italian protectorate.",
+          "Menelik rejected that reading and later renounced the treaty. Italy already held Eritrea, on the Red Sea coast, and its troops pushed south into Tigray in 1895. Menelik called up an army from across the country and marched north. Empress Taytu Betul went with him, at the head of her own troops.",
+        ],
+      },
+      {
+        heading: "What did Empress Taytu do?",
+        paragraphs: [
+          "She's credited with the plan that won the fight before Adwa. In January 1896 the Italians were dug in at a fort in Mekelle, and attacking it head-on was costing lives. Taytu proposed taking the water instead. About 900 of her men seized the stream that supplied the fort and held it.",
+          "The garrison ran dry and surrendered later that month. Menelik let the soldiers walk free. Six weeks later, at Adwa, Taytu was on the field again with about 3,000 riflemen of her own.",
+        ],
+      },
+      {
+        heading: "How did Ethiopia win the Battle of Adwa?",
+        paragraphs: [
+          "With far more soldiers, and with help from a bad map. General Oreste Baratieri had somewhere between 14,500 and 17,800 men and 56 guns. Estimates of Menelik's army run from 73,000 to 100,000, many of them carrying modern rifles.",
+          "Baratieri sent his brigades forward in the dark to take the high ground before dawn. One of them, under General Albertone, was sent to a hill called Kidane Mehret. The Italian map had the name in the wrong place. Local guides led Albertone to the real one, miles ahead of everyone else, and he met the Ethiopian army alone.",
+          "The other brigades were too scattered to help, and the Ethiopians beat them one at a time. By the end of the day about 6,000 men on the Italian side were dead and more than 3,000 were prisoners. Two of the four brigade commanders had been killed, and Albertone was captured. Ethiopia paid heavily too, with an estimated 4,000 to 7,000 dead.",
+        ],
+      },
+      {
+        heading: "Why does Adwa still matter?",
+        paragraphs: [
+          "In Rome, Prime Minister Francesco Crispi resigned within days. That October, Italy signed the Treaty of Addis Ababa, which cancelled Wuchale and recognised Ethiopia as an independent country. Italy kept Eritrea.",
+          "At a time when European powers were dividing up Africa, an African army had beaten one of them and kept its country. The news travelled, and Adwa became a symbol for Pan-Africanists and later independence movements.",
+        ],
+      },
+      {
+        heading: "Was Ethiopia ever colonised?",
+        paragraphs: [
+          "Most Ethiopians will tell you no, but it was occupied. Mussolini's Italy invaded in 1935 and took Addis Ababa on May 5, 1936. Ethiopian fighters known as the Arbegnoch, or Patriots, resisted throughout. Haile Selassie returned to the capital on May 5, 1941, five years to the day after it fell. That date is a public holiday too, Patriots' Victory Day.",
+        ],
+      },
+      {
+        heading: "How do you read a painting of Adwa?",
+        paragraphs: [
+          "Ethiopian artists have painted this battle for more than a century, and you'll see versions in museums, hotels and souvenir shops. Once you know the cast, you can read nearly all of them. The one at the top of this page is from around 1940 and belongs to the British Museum. It's cropped to fit, so follow the photo credit to see all of it.",
+        ],
+        bullets: [
+          "Menelik II: top left, watching from under a red umbrella, a sign of royalty.",
+          "Empress Taytu: lower left, on horseback in a white headscarf, close to the fighting.",
+          "Saint George: in the sky on a white horse, inside a ring of green, yellow and red. The battle fell on the 23rd of the Ethiopian month, his feast day.",
+          "The Italians: on the right, in tight rows under their own flag.",
+        ],
+      },
+      {
+        heading: "How do I visit the Adwa Victory Memorial in Addis Ababa?",
+        paragraphs: [
+          "It's in Piassa, next to City Hall and a short walk from St George's Cathedral. It opened in 2024. Inside are weapons from the campaign, a large model of the battlefield, and sections on Menelik, Taytu, and the farmers and women who supported the army. Allow two hours, or three if you like to read labels.",
+          "The prices and hours below come from the museum's own site, checked on December 20, 2026. One visitor in December 2025 reported paying US$20, in dollars only, so carry some dollars as well as birr.",
+        ],
+        bullets: [
+          "Hours: listed as 9:00 to 20:00 every day. The booking calendar marks some dates as unavailable, so check yours.",
+          "Foreign visitors: US$10, or 1,542 birr. School students pay US$5.",
+          "Ethiopians: 200 birr, or 100 birr for school students.",
+          "Guided tour: 500 birr for a group of fewer than 10. Worth it if the story is new to you.",
+          "Photos: a camera ticket is 2,000 birr, and a past visitor was told no photos inside. Ask at the desk before you take any.",
+        ],
+        links: [
+          { label: "Adwa Victory Memorial tickets", url: "https://adwavictorymemorial.gov.et/tickets" },
+          { label: "Tankua outing: Adwa history and old Piassa", url: "/weekend/outings/adwa-and-old-piassa" },
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+        ],
+      },
+      {
+        heading: "Where else in Addis can you see Adwa history?",
+        paragraphs: [
+          "Stay in Piassa, because most of it is within walking distance.",
+        ],
+        bullets: [
+          "Menelik II statue: the emperor on horseback, in the square beside the memorial.",
+          "St George's Cathedral: the eight-sided church Menelik built to mark the victory. Italian forces set it on fire in 1937, and Haile Selassie had it restored.",
+          "Taitu Hotel: opened by Empress Taytu in 1898, two years after the battle. Stop for a coffee.",
+        ],
+        links: [{ label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" }],
+      },
+      {
+        heading: "What happens on Adwa Day, March 2, 2027?",
+        paragraphs: [
+          "It's a Tuesday and a public holiday, so banks and government offices close. The main ceremony is in Piassa, around Menelik II Square and the memorial. Officials lay wreaths at the statue and a police band plays patriotic songs. Many people come dressed for 1896, in lion-mane collars, warriors' headdresses and white cotton with green, yellow and red trim.",
+          "The battle was on March 1, so why celebrate on March 2? Both are Yekatit 23 in the Ethiopian calendar. The Gregorian calendar skipped a leap day in 1900 and the Ethiopian one didn't, so the same Ethiopian date now lands a day later.",
+          "Go early, on foot for the last stretch, and expect road closures and bag checks. The crowd is usually festive, but in 2023 police used tear gas around the square and St George's Cathedral. Stay near the edge, know your way out, and leave if the mood changes. See the museum on another day, when you'll have room to look.",
+        ],
+        links: [
+          { label: "Tankua's guide to the Ethiopian calendar", url: "/guides/ethiopian-calendar-and-time-guide" },
+          { label: "Tankua's guide to Ethiopian festivals in 2027", url: "/guides/ethiopian-festivals-travel-guide" },
+        ],
+      },
+      {
+        heading: "Can I visit the Adwa battlefield?",
+        paragraphs: [
+          "Not for now. Adwa is in Tigray, in the far north. UK travel advice, checked on December 16, 2026, advises against all travel to the region. The museum in Addis is the place to see the story until that changes.",
+        ],
+        links: [{ label: "UK travel advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Adwa Victory Memorial: official site", url: "https://adwavictorymemorial.gov.et/" },
+      { label: "Adwa Victory Memorial: tickets, December 2026", url: "https://adwavictorymemorial.gov.et/tickets" },
+      { label: "Africa Tour Operators: Adwa Victory Memorial Museum", url: "https://www.africatouroperators.org/ethiopia/adwa-victory-memorial-museum/" },
+      { label: "Wikipedia: Battle of Adwa", url: "https://en.wikipedia.org/wiki/Battle_of_Adwa" },
+      { label: "Wikipedia: Treaty of Wuchale", url: "https://en.wikipedia.org/wiki/Treaty_of_Wuchale" },
+      { label: "Wikipedia: Siege of Mekelle", url: "https://en.wikipedia.org/wiki/Siege_of_Mekelle" },
+      { label: "Encyclopedia.com: Taytu", url: "https://www.encyclopedia.com/women/dictionaries-thesauruses-pictures-and-press-releases/taytu-c-1850-1918" },
+      { label: "History.com: the Battle of Adwa", url: "https://www.history.com/articles/battle-adwa-ethiopia-africa-colonization" },
+      { label: "Wikipedia: Treaty of Addis Ababa", url: "https://en.wikipedia.org/wiki/Treaty_of_Addis_Ababa" },
+      { label: "Ohio State University: Haile Selassie returns to Ethiopia", url: "https://origins.osu.edu/milestones/may-2016-emperor-haile-selassie-i-returns-triumphant-ethiopia" },
+      { label: "Wikipedia: St George's Cathedral, Addis Ababa", url: "https://en.wikipedia.org/wiki/St._George%27s_Cathedral,_Addis_Ababa" },
+      { label: "Wikipedia: Adwa Victory Day", url: "https://en.wikipedia.org/wiki/Adwa_Victory_Day" },
+      { label: "Eye Radio: the 130th Adwa celebrations, March 2026", url: "https://www.eyeradio.org/minister-chol-thon-attends-130th-adwa-victory-celebrations-in-ethiopia" },
+      { label: "Jerusalem Post (Reuters): Ethiopians celebrate Adwa", url: "https://www.jpost.com/breaking-news/ethiopians-celebrate-defeat-of-colonialists-call-for-unity-582239" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+    ],
+  },
+  {
     slug: "lucy-fossil-national-museum-ethiopia",
     title: "Lucy in Addis Ababa: The 3.2-Million-Year-Old Fossil and How to See Her",
     description: "Lucy lies in the basement fossil gallery of the National Museum of Ethiopia in Arat Kilo. The skeleton on show is a cast, and the real bones are kept in the vault. Her story, her travels and how to plan the visit.",

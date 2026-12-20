@@ -143,19 +143,19 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
   },
   "adwa-and-old-piassa": {
     answer:
-      "The Adwa Victory Memorial in Piassa tells the story of Ethiopia's 1896 victory over Italy at Adwa. Plan one to two hours inside, then walk to St George's Cathedral next door and the Menelik II statue. A December 2025 visitor paid US$20 as a foreigner, and Ethiopians pay much less.",
+      "The Adwa Victory Memorial in Piassa tells the story of Ethiopia's 1896 victory over Italy at Adwa. Plan one to two hours inside, then walk to St George's Cathedral next door and the Menelik II statue. The official ticket is US$10 for foreign visitors and 200 birr for Ethiopians.",
     sections: [
       {
         heading: "What is inside the Adwa Victory Memorial?",
         paragraphs: [
           "The museum has a large model of the battlefield, weapons from the campaign, and galleries on the farmers, women and pan-African figures connected to the victory. Tsehay, Ethiopia's first aircraft, is also on display.",
-          "Photography isn't allowed inside the museum, so plan your photos for the plaza outside.",
+          "The museum sells a camera ticket for 2,000 birr, and a past visitor was told no photos inside. Ask at the desk, or take your photos on the plaza.",
         ],
       },
       {
         heading: "When is the Adwa museum open?",
         paragraphs: [
-          "The official site lists long daily hours, from 8:00 to 22:00, but also mentions a Tuesday closure, and other listings show shorter hours. Check the site on the day, or buy a ticket online through it.",
+          "The official site lists 9:00 to 20:00 every day, checked on December 20, 2026. Its booking calendar marks some dates as unavailable, so check yours before you go. One foreign visitor in December 2025 was charged US$20 in cash dollars, so carry some.",
         ],
       },
       {
@@ -167,6 +167,7 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
       },
     ],
     sources: [
+      { label: "Adwa Victory Memorial: official tickets", url: "https://adwavictorymemorial.gov.et/tickets" },
       { label: "Africa Tour Operators: Adwa Victory Memorial Museum", url: "https://www.africatouroperators.org/ethiopia/adwa-victory-memorial-museum/" },
     ],
     checkedAt,
