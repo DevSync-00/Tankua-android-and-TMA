@@ -29,6 +29,133 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "ethio-jazz-live-music-addis-ababa",
+    title: "Ethio-Jazz and Live Music in Addis Ababa: Where to Go and What You're Hearing",
+    description: "Where to hear live Ethiopian music in Addis Ababa, from Fendika and the African Jazz Village to cultural restaurants in Bole, plus the story of Ethio-jazz, the four scales behind it and how an azmari night works.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/azmari-masinqo-tej-bet.jpg",
+    imageAlt: "An azmari smiles as he plays the masinqo, a one-string fiddle, in a tej house, with flasks of honey wine on the table in front of two listeners",
+    imageCredit: {
+      label: "Photo by meg and rahul, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Azmari_in_a_tejbeit.jpg",
+      license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    publishedAt: "2026-12-21",
+    updatedAt: "2026-12-21",
+    readingMinutes: 8,
+    intro: "For live music in Addis Ababa, go to Fendika, now playing at the Hyatt Regency on Meskel Square, for azmari singers, dancers and Ethio-jazz bands. Mulatu Astatke's African Jazz Village at the Ghion Hotel hosts jazz nights. Cultural restaurants in Bole, such as Yod Abyssinia, have music every night.",
+    sections: [
+      {
+        heading: "Where can I hear live music in Addis Ababa?",
+        paragraphs: [
+          "Pick by what you want to hear. None of these places publishes a reliable weekly schedule online, so ask your hotel to ring ahead on the day.",
+        ],
+        bullets: [
+          "Fendika at the Hyatt Regency, Meskel Square: azmari singers, eskista dancers and Ethio-jazz bands. The best single night out if you only have one.",
+          "African Jazz Village, Ghion Hotel: the jazz club Mulatu Astatke founded. Music starts late in the evening.",
+          "Moseb Music Center: a space run by the washint flute player Tasew Wendim, with live music on Monday nights.",
+          "Yod Abyssinia and 2000 Habesha, Bole: big cultural restaurants with dinner, tej and music and dancing from across Ethiopia. Busy with groups, and pricier than ordinary restaurants.",
+        ],
+      },
+      {
+        heading: "What happened to Fendika?",
+        paragraphs: [
+          "Fendika started in Kazanchis in the early 1990s as an azmari bet, a small music house. In 2008 the dancer Melaku Belay took it over. He had danced there for tips for years, and he turned it into a cultural centre with concerts, art shows and poetry nights.",
+          "When the city cleared Kazanchis for redevelopment, Fendika fought to stay. The building was demolished on October 23, 2024. Since December 2024 its musicians have performed as Fendika at the Hyatt Regency, while the team raises money to rebuild. Fendika's own website still shows the old Kazanchis address, so don't go there by mistake.",
+        ],
+      },
+      {
+        heading: "What is Ethio-jazz?",
+        paragraphs: [
+          "Ethio-jazz is Ethiopian melody played with jazz instruments and rhythms: horns, organ, vibraphone and a funk-leaning beat. Its inventor is Mulatu Astatke, born in Jimma in 1943. He studied music in Britain, then went to Berklee College of Music in Boston in 1963 as its first African student.",
+          "He came home to Addis in 1969 and recorded the music that made his name. It was mostly instrumental, built on Ethiopian scales instead of the Western ones jazz usually uses. That's why it sounds familiar and strange at the same time.",
+        ],
+      },
+      {
+        heading: "How did the rest of the world find it?",
+        paragraphs: [
+          "Late. In 1974 the Derg military government took power and put the city under a night curfew. Clubs closed early, bands broke up and many musicians left. Instrumental music had a little more room, because it had no lyrics to censor, but the scene faded.",
+          "In 1998 the Paris label Buda Musique, with the producer Francis Falceto, released Ethiopiques Volume 4: Ethio Jazz and Musique Instrumentale, 1969-1974. It was the first volume of the series given to a single musician. In 2005 Jim Jarmusch put seven of Mulatu's songs in his film Broken Flowers, and audiences abroad went looking for the records. His \"Tezeta\" plays over the end credits of Nickel Boys (2024).",
+          "Mulatu began a farewell tour in 2025, after six decades of performing, and was still playing festivals in Europe in 2026.",
+        ],
+      },
+      {
+        heading: "What was \"Swinging Addis\"?",
+        paragraphs: [
+          "The name for the city's music scene in the late 1960s and early 1970s. Nightclubs and hotel bands played until late, and singers such as Tilahun Gessesse, Mahmoud Ahmed and Alemayehu Eshete recorded hits with brass sections and electric organ. Independent labels, led by Amha Records, put the songs on vinyl. Most of the Ethiopiques series comes from those records.",
+          "You still hear these songs everywhere in Addis: in taxis, in cafes and at weddings. Ask an older Ethiopian about Tilahun and you'll get a story.",
+        ],
+      },
+      {
+        heading: "Why does Ethiopian music sound different?",
+        paragraphs: [
+          "Because it uses its own scales. Highland Ethiopian music is built on a system called qenet, with four main modes: tezeta, bati, ambassel and anchihoye. Each has five notes and its own mood. Tezeta means something like nostalgia or longing, and it's also the name of one of the best-loved song forms.",
+          "Once you know that, listen for it. When a band slows down and the melody starts to ache, you're probably hearing tezeta.",
+        ],
+      },
+      {
+        heading: "What happens at an azmari night?",
+        paragraphs: [
+          "An azmari is a singer and poet who improvises. Many play the masinqo, a one-string fiddle with a diamond-shaped body, or the krar, a small lyre. The azmari walks among the tables and makes up verses on the spot, often about the people in the room.",
+          "If you're a visitor, expect a verse about you. It's teasing, not unkind, and the room will laugh. Good azmari use \"wax and gold\", a double meaning where the surface words (the wax) hide a sharper point (the gold). You won't catch it without Amharic, so ask the person next to you.",
+          "Azmari earn much of their living from tips. Keep small birr notes in your pocket, and give one when you're sung about or when a song moves you.",
+        ],
+      },
+      {
+        heading: "What is eskista, and will I have to dance?",
+        paragraphs: [
+          "Eskista is the shoulder dance of the Amhara highlands. Dancers keep their feet nearly still and move their shoulders, chest and neck in fast, sharp shakes. There are regional styles from Gondar, Gojjam, Shewa and Wollo, and you'll see several in one night.",
+          "Dancers sometimes pull guests onto the floor. You don't have to go, but if you try, people will cheer. Nobody expects a visitor to get it right.",
+        ],
+      },
+      {
+        heading: "What should I drink?",
+        paragraphs: [
+          "Try tej, Ethiopian honey wine. It's made from honey, water and gesho, a local plant that does the job hops do in beer. It's served in a berele, a round glass flask with a narrow neck, and it's sweeter and stronger than it tastes. Cultural restaurants serve it with dinner. For the real thing, ask a local to take you to a tej bet, a plain honey wine house.",
+        ],
+        links: [{ label: "Tankua's guide to Ethiopian food", url: "/guides/ethiopian-food-guide" }],
+      },
+      {
+        heading: "How do I plan a music night in Addis?",
+        paragraphs: [
+          "Go late and come back by car.",
+        ],
+        bullets: [
+          "Timing: music in clubs starts late and the best places fill around midnight at weekends. Thursday to Saturday are the busiest nights.",
+          "Getting there: book a ride app door to door, even for short hops between venues. Don't walk in Addis after dark.",
+          "Money: carry cash birr in small notes for entry, drinks and tips. Leave your passport in the hotel safe.",
+          "Dress: smart casual. Some clubs turn away sandals and very casual clothes.",
+          "Altitude: the city sits at about 2,355 metres, so go easy on the tej your first night.",
+        ],
+        links: [
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+          { label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
+          { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Wikipedia: Mulatu Astatke", url: "https://en.wikipedia.org/wiki/Mulatu_Astatke" },
+      { label: "National Geographic: riffing with Mulatu Astatke", url: "https://www.nationalgeographic.com/culture/article/mulatu-astatke-ethiopia-jazz-addis" },
+      { label: "Red Bull Music Academy: Mulatu Astatke lecture", url: "https://www.redbullmusicacademy.com/lectures/mulatu-astatke-ethiopian-knight" },
+      { label: "Wikipedia: Ethiopian Golden Age of music", url: "https://en.wikipedia.org/wiki/Ethiopian_Golden_Age_of_music" },
+      { label: "Wikipedia: Music of Ethiopia", url: "https://en.wikipedia.org/wiki/Music_of_Ethiopia" },
+      { label: "Selamta: a brief history of Ethiojazz", url: "https://selamta.ethiopianairlines.com/?p=2537" },
+      { label: "Wikipedia: Fendika Cultural Center", url: "https://en.wikipedia.org/wiki/Fendika_Cultural_Center" },
+      { label: "The Reporter: Fendika from Kazanchis to Hyatt Regency", url: "https://www.thereporterethiopia.com/42918/" },
+      { label: "Christian Science Monitor: Ethiopian leader razes history, January 2025", url: "https://csmonitor.com/Daily/2025/20250106/In-pursuit-of-a-modern-capital-Ethiopian-leader-razes-history" },
+      { label: "Fendika Cultural Center", url: "https://fendika.org/" },
+      { label: "Atlas Obscura: Fendika Azmari Bet", url: "https://www.atlasobscura.com/places/fendika-azmari-bet" },
+      { label: "Wikipedia: Azmari", url: "https://en.wikipedia.org/wiki/Azmari" },
+      { label: "Wikipedia: Eskista", url: "https://en.wikipedia.org/wiki/Eskista" },
+      { label: "Wikipedia: Tej", url: "https://en.wikipedia.org/wiki/Tej" },
+      { label: "Ethiopia Driver: where to hear traditional music in Addis Ababa, 2026", url: "https://ethiopiadriver.com/ethiopia/where-to-hear-traditional-ethiopian-music-in-addis-ababa" },
+      { label: "Ethiopia Driver: Addis Ababa nightlife, 2026", url: "https://ethiopiadriver.com/ethiopia/addis-ababa-nightlife-where-should-you-go-out" },
+    ],
+  },
+  {
     slug: "battle-of-adwa-addis-ababa-guide",
     title: "Battle of Adwa: How Ethiopia Beat Italy, and Where to See It in Addis",
     description: "A disputed verb, a wrong hill and an empress who cut off a fort's water. How Ethiopia beat Italy at Adwa in 1896, plus the Addis Ababa museum's hours and prices and what happens on Adwa Day, March 2, 2027.",
