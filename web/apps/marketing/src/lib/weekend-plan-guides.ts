@@ -138,6 +138,7 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
     sources: [
       { label: "Wikipedia: Tomoca Coffee", url: "https://en.wikipedia.org/wiki/Tomoca_Coffee" },
       { label: "Ethiopia Driver: visiting Merkato safely, 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-visit-merkato-addis-ababa-safely" },
+      { label: "Tankua's guide to Merkato market", url: "/guides/merkato-addis-ababa-market-guide" },
     ],
     checkedAt,
   },

@@ -29,6 +29,142 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "merkato-addis-ababa-market-guide",
+    title: "Merkato Market in Addis Ababa: What to Buy, Where to Look and How to Stay Safe",
+    description: "How to visit Merkato, Addis Ababa's giant open-air market: the best time to go, which tera sells spices, coffee, clothes and recycled metal, how to bargain, how to avoid pickpockets, and what the 2026 redevelopment means for visitors.",
+    category: "City guides",
+    location: "Addis Ababa",
+    image: "/images/merkato-vegetable-stalls-addis-ababa.jpg",
+    imageAlt: "Merkato from above: tomatoes, onions and greens piled on the ground around a blue and white umbrella, with shoppers walking between the sellers",
+    imageCredit: {
+      label: "Photo by Diego Delso, Wikimedia Commons, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:Addis_Mercato,_Ad%C3%ADs_Abeba,_Etiop%C3%ADa,_2024-01-19,_DD_33.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readingMinutes: 6,
+    intro: "Visit Merkato between about 8:00 and 11:00, Monday to Saturday, and skip Sunday, when many shops close. Choose one or two sections before you go, such as spices, coffee or the recycling workshops at Minalesh Tera. Carry small birr notes, keep your phone out of sight, and go with someone who knows the market if it's your first time.",
+    sections: [
+      {
+        heading: "What is Merkato?",
+        paragraphs: [
+          "Merkato, also written Mercato, is the main market of Addis Ababa. It fills a whole district in Addis Ketema, west of Piassa, and it's often called the largest open-air market in Africa. The usual estimate is about 7,100 businesses and 13,000 workers, though nobody seems to have a recent count.",
+          "It isn't set up for tourists. Much of the trade is wholesale, and shopkeepers from around the city come here to stock up. You'll share the lanes with porters, handcarts and trucks. That's the reason to go, and also the reason to plan a short visit.",
+        ],
+      },
+      {
+        heading: "Why does it have an Italian name?",
+        paragraphs: [
+          "Because the Italians moved it. Before the 1930s the city's big market was near St George's Cathedral, where City Hall stands today. During the occupation of 1936 to 1941, the Italian authorities kept that area for Europeans, called it Piazza, and pushed the Ethiopian market west. The new site became Merkato, from the Italian word for market.",
+          "Both names stuck. Piazza is now Piassa, and you can visit the two in one morning.",
+        ],
+        links: [{ label: "Tankua outing: Piassa coffee and a Merkato shop", url: "/weekend/outings/piassa-coffee-and-merkato" }],
+      },
+      {
+        heading: "Which part of Merkato should I visit?",
+        paragraphs: [
+          "The market is divided by trade. Each section is called a tera, and once you know the word you can ask for the one you want. These are the most interesting for a visitor.",
+        ],
+        bullets: [
+          "Berbere Tera, for spices: sacks of red berbere and other spice mixes. Your nose will find it first. Check that it's open before you go, for the reason explained below.",
+          "Coffee: green and roasted beans, sold by weight.",
+          "Shema Tera, for traditional clothes: a fire in October 2024 destroyed hundreds of shops here, so older descriptions may not match what you find.",
+          "Minalesh Tera, for recycling: metalworkers and scrap dealers, and the part you're least likely to see anywhere else.",
+          "Baskets and household goods: woven baskets, pots and clay coffee pots.",
+        ],
+      },
+      {
+        heading: "What is Minalesh Tera?",
+        paragraphs: [
+          "Minalesh means \"what do you have?\" in Amharic. It's the question that starts every deal here. Collectors known as korale walk the city buying old jerry cans, shoes, wires and broken electronics from households, then bring them to Merkato to sell.",
+          "In the workshops, old barrels become washing basins, car gears become cooking stands, and sheet metal becomes charcoal stoves. The finished goods are sold across Ethiopia, and one stove maker told AFP in 2024 that he sells to Sudan, Djibouti and Somalia too.",
+          "People are welding and cutting metal in tight spaces, so wear closed shoes, watch where you step, and don't stand in the way. Ask before you take a photo of anyone at work.",
+        ],
+      },
+      {
+        heading: "Is Merkato being demolished?",
+        paragraphs: [
+          "Parts of it are being cleared, so check before you go. In September 2025, Addis Fortune reported that a 4,000-square-metre garment trading area called Shemiz Tera had been fenced off for a new mall and apartments. In September 2026, Borkena reported that crews were preparing to move into more trading areas, including Berbere Tera and Somali Tera.",
+          "We couldn't find a later report confirming what has happened to those two areas, as of December 22, 2026. Ask your hotel or guide that week which sections are open. If you come across fencing or demolition work, stay out and don't photograph it.",
+        ],
+      },
+      {
+        heading: "When is the best time to go?",
+        paragraphs: [
+          "Go on a weekday morning, from about 8:00 to 11:00. Shops are open, the light is good, and you'll be out before the afternoon. Two hours is plenty for a first visit.",
+          "Expect bigger crowds in the days before Genna on January 7, as families shop for the holiday. For an easier visit, go before the new year or wait until the holiday has passed.",
+        ],
+        links: [{ label: "Tankua's guide to Genna and Timkat 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "Is Merkato safe for tourists?",
+        paragraphs: [
+          "Pickpocketing is the main risk. UK travel advice warns of groups in Ethiopia, often including children, who jostle people to take phones and wallets. A crowded lane makes that easy, so give them nothing to reach.",
+        ],
+        bullets: [
+          "Leave your passport, jewellery and spare cards in the hotel safe. Carry a copy of your passport.",
+          "Wear your bag on your front, and keep your phone inside it. Step into a shop if you need to check a map.",
+          "Split your cash, with small notes in one pocket and the rest somewhere deeper.",
+          "If someone bumps you, spills something on you or points at your shoes, hold your bag and keep walking.",
+          "Go in daylight, and leave by car.",
+        ],
+        links: [{ label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "Do I need a guide?",
+        paragraphs: [
+          "You don't have to have one, but we'd take one on a first visit. The lanes aren't signed for visitors, and a guide can find the right tera, translate and tell you what a fair price is. An Ethiopian friend is just as good.",
+          "Arrange it before you arrive, through your hotel or a tour company, and agree the price first. Say a polite no to anyone who offers to guide you in the street.",
+        ],
+      },
+      {
+        heading: "How do I bargain?",
+        paragraphs: [
+          "Ask the price at two or three stalls before you make an offer. One local guide suggests starting at about half the first price and meeting somewhere in the middle. Keep it friendly, and don't bargain hard for something you don't plan to buy.",
+          "Pay in cash. \"Sint new?\" means \"how much is it?\", and \"ameseginalehu\" means \"thank you\".",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "What can I take home?",
+        paragraphs: [
+          "Berbere, coffee, a basket or a small piece of metalwork all travel well. Ask for spices to be double-bagged, because berbere gets into everything.",
+          "There's a limit on coffee. Ethiopian Airlines says each passenger can take out up to 2 kg of coffee products without special authorisation. Keep it in sealed bags with the receipt if you have one. Old crosses, icons and manuscripts need an export permit, so leave those alone unless the seller can show you the paperwork.",
+        ],
+        links: [
+          { label: "Ethiopian Airlines: customs rules", url: "https://www.ethiopianairlines.com/ethiopian-customs-regulation" },
+          { label: "Tankua's Ethiopia travel requirements", url: "/guides/ethiopia-travel-requirements" },
+        ],
+      },
+      {
+        heading: "How do I get to Merkato?",
+        paragraphs: [
+          "Book a ride app and ask to be dropped at the edge of the market, then walk in. Cars crawl once they're inside. The Grand Anwar Mosque, one of the oldest in the city, makes a good meeting point. St Raguel Church stands beside it, and seeing the two together is worth the stop.",
+          "If Merkato sounds like too much, try Shiro Meda instead. It's a smaller market for handwoven clothes, on the road up to Entoto.",
+        ],
+        links: [
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+          { label: "Tankua's guide to shopping at Shiro Meda", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Wikipedia: Addis Mercato", url: "https://en.wikipedia.org/wiki/Addis_Mercato" },
+      { label: "Ethiopia Driver: how to visit Merkato safely, September 2026", url: "https://ethiopiadriver.com/ethiopia/how-to-visit-merkato-addis-ababa-safely" },
+      { label: "Discover Addis: navigating Merkato", url: "https://discoveraddis.com.et/navigating-merkato-a-guide-to-africas-largest-market/" },
+      { label: "Digital Journal (AFP): Ethiopia's korale recyclers, October 2024", url: "https://www.digitaljournal.com/business/ethiopias-korale-recyclers-turn-waste-into-money/article" },
+      { label: "Addis Fortune: fire engulfs Mercato, October 2024", url: "https://addisfortune.news/fire-engulfs-mercato-exposes-citys-safety-flaws" },
+      { label: "Addis Fortune: evictions in Merkato, September 2025", url: "https://addisfortune.news/hundreds-evicted-overnight-in-atena-tera-as-city-eyes-modernisation" },
+      { label: "Borkena: Addis Ababa demolition wave, September 2026", url: "https://borkena.com/addis-ababa-demolition-wave-displaces-historic-hubs/" },
+      { label: "Wikipedia: Grand Anwar Mosque", url: "https://en.wikipedia.org/wiki/Grand_Anwar_Mosque" },
+      { label: "UK FCDO: Ethiopia safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "Ethiopian Airlines: customs regulation", url: "https://www.ethiopianairlines.com/ethiopian-customs-regulation" },
+    ],
+  },
+  {
     slug: "ethio-jazz-live-music-addis-ababa",
     title: "Ethio-Jazz and Live Music in Addis Ababa: Where to Go and What You're Hearing",
     description: "Where to hear live Ethiopian music in Addis Ababa, from Fendika and the African Jazz Village to cultural restaurants in Bole, plus the story of Ethio-jazz, the four scales behind it and how an azmari night works.",
@@ -1964,6 +2100,7 @@ export const travelGuides: TravelGuide[] = [
         links: [
           { label: "Adwa history and old Piassa", url: "/weekend/outings/adwa-and-old-piassa" },
           { label: "Piassa coffee and a Merkato shop", url: "/weekend/outings/piassa-coffee-and-merkato" },
+          { label: "Tankua's guide to Merkato market", url: "/guides/merkato-addis-ababa-market-guide" },
         ],
       },
       {
@@ -1974,7 +2111,7 @@ export const travelGuides: TravelGuide[] = [
         bullets: [
           "Red Terror Martyrs' Memorial Museum: on Meskel Square, about the killings under the Derg in the late 1970s, often with survivors as guides. Entry is free and donations are welcome.",
           "Friendship Park and the Science Museum: a newer park with a lake and fountains, next to a modern science museum",
-          "Fendika Cultural Center in Kazanchis: live azmari music and traditional dance most evenings",
+          "Fendika, now at the Hyatt Regency on Meskel Square: live azmari music and traditional dance. Ring ahead to check what's on",
         ],
         links: [{ label: "Science exhibits and a Friendship Park walk", url: "/weekend/outings/science-museum-and-friendship-park" }],
       },
@@ -2177,7 +2314,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Day 3: where can I see the city from above?",
         paragraphs: [
-          "Go up Mount Entoto in the morning for the view and the paths in Entoto Park. In the afternoon, head to Piassa for the Adwa Victory Memorial, St George's Cathedral and coffee at Tomoca. In the evening, hear live music at Fendika in Kazanchis.",
+          "Go up Mount Entoto in the morning for the view and the paths in Entoto Park. In the afternoon, head to Piassa for the Adwa Victory Memorial, St George's Cathedral and coffee at Tomoca. In the evening, hear live music at Fendika, now at the Hyatt Regency on Meskel Square.",
         ],
         links: [{ label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }],
       },
