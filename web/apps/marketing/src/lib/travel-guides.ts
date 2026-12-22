@@ -29,6 +29,145 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "addis-ababa-parks-guide",
+    title: "Addis Ababa Parks: What's New in 2026 and Which One to Visit",
+    description: "A guide to Addis Ababa's parks, including the ones that opened in 2026: Selam Park on the old Peacock Park site, Arada Park in Piassa, Addis Sport Park and the Entoto to Kechene riverside. Hours, tickets, ID rules and which park suits your day.",
+    category: "City guides",
+    location: "Addis Ababa",
+    image: "/images/weekend/friendship-park-addis-ababa.jpg",
+    imageAlt: "Friendship Park at dusk, with people on the lakeside promenade, a tall fountain and the Addis skyline behind",
+    imageCredit: {
+      label: "Photo by DaneyWiki, Wikimedia Commons, resized",
+      url: "https://commons.wikimedia.org/wiki/File:AddisView.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-22",
+    updatedAt: "2026-12-22",
+    readingMinutes: 6,
+    intro: "For a first visit, go to Unity Park for history, Friendship Park for an evening by the lake, or Entoto Park for forest and views. Four big spaces also opened in 2026: Addis Sport Park, Arada Park, the Entoto to Kechene riverside and, on December 20, the 50-hectare Selam Park. Carry your ID to all of them.",
+    sections: [
+      {
+        heading: "Which park should I choose?",
+        paragraphs: ["Start with what you feel like doing."],
+        bullets: [
+          "History: Unity Park, in the grounds of Menelik II's palace.",
+          "An evening out: Friendship Park for the lake, or Ghion Riverside Park for a free fountain show.",
+          "Cool air and a walk: Entoto Park, or Gullele Botanic Garden if you want it quieter.",
+          "Sport: Addis Sport Park in Kazanchis.",
+          "Small children: the zoo at Unity Park, or the rides at Bora in Bole.",
+          "Something brand new: Arada Park in Piassa or Selam Park near Bole.",
+        ],
+      },
+      {
+        heading: "What opened in 2026?",
+        paragraphs: [
+          "A lot, and quickly. These are the main openings, with the dates they were inaugurated.",
+        ],
+        bullets: [
+          "April: Addis Sport Park, Kazanchis. 5.7 hectares with an 800-metre running track, a swimming pool, courts for football, basketball and tennis, and statues of Ethiopia's Olympic champions.",
+          "April 30: Arada Park, Piassa. Fountains, plazas, amphitheatres, four playgrounds, running and cycling tracks, cafes and 131 shops.",
+          "June 2: Entoto to Kechene Medhanealem riverside. Walking and cycling routes along a restored river, coming down from the Entoto hills.",
+          "November: the Bole corridor by Adey Abeba Stadium, with a statue of the football pioneer Yidnekatchew Tessema. The stadium itself isn't finished yet.",
+          "December 20: Selam Park, between Selam Road and Karamara Bridge.",
+        ],
+      },
+      {
+        heading: "What is Selam Park, and is it the same as Peacock Park?",
+        paragraphs: [
+          "It takes in the old Peacock Park and much more. The official name is the Selam Road-Bole Karamara Bridge Riverside Project, and it covers 50 hectares. It has boating lakes, walking and cycling paths, sports areas, horse riding, a wildlife area, restaurants and a water park that the government calls the largest in Ethiopia.",
+          "It was inaugurated two days before we wrote this. The announcements don't give opening hours, ticket prices or which gates visitors should use, and they don't say whether every attraction is running. Ask someone local before you cross the city for the water park.",
+          "Maps haven't caught up. You may see Selam Park, Peacock Park or Central Park for the same area, and some listings still say Peacock Park is permanently closed. Agree the gate with your driver before you set off.",
+        ],
+      },
+      {
+        heading: "Are Friendship Park and Sheger Park the same place?",
+        paragraphs: [
+          "Usually, yes. Friendship Park opened in September 2020 and is also called Sheger Park. The confusion comes from Beautifying Sheger, the wider riverside project it belongs to. If a driver asks which one you want, say Friendship Park, next to Unity Park.",
+          "Go in the late afternoon and stay for the lights and fountains on the lake. Listings agree on a 6:00 opening, but give closing times from 19:00 to 21:00, so ask at the gate. Reported entry is about 120 to 140 birr.",
+          "Friendship Park 2 is somewhere else. That's the Ethio-Korea Friendship Park, a family park with playgrounds and bikes. One guide lists it as closed on Tuesdays.",
+        ],
+        links: [{ label: "Tankua outing: Science Museum and Friendship Park", url: "/weekend/outings/science-museum-and-friendship-park" }],
+      },
+      {
+        heading: "What do I need to know about Unity Park?",
+        paragraphs: [
+          "It's open Tuesday to Sunday, 9:00 to 16:00, and closed on Mondays. You'll see palace buildings from Menelik II's time, gardens, pavilions for Ethiopia's regions, and a zoo with black-maned lions. Allow three hours.",
+          "A standard ticket is about US$20 for foreign visitors. For Ethiopians, listings range from 300 to 600 birr, so check the ticketing page. Bring your passport or ID. One hotel's guide says food, laptops, power banks and personal cameras aren't allowed in, so leave them behind.",
+        ],
+        links: [
+          { label: "Unity Park tickets", url: "https://ticket.ethiotelecom.et/unitypark/ticket/" },
+          { label: "Tankua outing: Unity Park with the family", url: "/weekend/outings/unity-park-with-family" },
+        ],
+      },
+      {
+        heading: "Where can I walk in the forest?",
+        paragraphs: [
+          "Entoto Park is the easy choice. It climbs the ridge north of the city to about 3,100 metres, with eucalyptus forest, marked paths, viewpoints and cafes. Go in the morning for the clearest view, and bring a warm layer. Sources disagree on whether foreign visitors pay to enter, with figures from nothing to 1,000 birr. Ziplines, go-karts and parking cost extra.",
+          "Gullele Botanic Garden, in the north-west, is quieter and planted with native trees and shrubs. Ring first, because listings disagree about Sundays.",
+          "Stay on the busy paths and don't walk alone. UK travel advice names Entoto and the Yeka hills among the places in Addis where visitors should take care because of crime.",
+        ],
+        links: [
+          { label: "Tankua outing: Entoto and Shiro Meda", url: "/weekend/outings/entoto-and-shiro-meda" },
+          { label: "Tankua outing: Gullele Botanic Garden", url: "/weekend/outings/gullele-botanic-garden" },
+          { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+        ],
+      },
+      {
+        heading: "Which parks are good in the evening?",
+        paragraphs: [
+          "Ghion Riverside Park, by the Ghion Hotel, is free. Visit Addis Ababa lists a fountain show there from 19:00 to 19:30. Friendship Park is the other good choice, and Arada Park has a dancing fountain close to the Adwa Victory Memorial.",
+          "Take a car home, even if your hotel looks close on the map.",
+        ],
+        links: [{ label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }],
+      },
+      {
+        heading: "Where should I take children?",
+        paragraphs: [
+          "Unity Park is best for animals, and Arada Park and Friendship Park both have playgrounds. For rides, Bora Amusement Park in Bole is listed as open from 9:00 to 19:30 every day. You pay per ride, and it's calmer on weekdays.",
+          "You may see videos of Kid's World and an aquarium in Kazanchis. We couldn't confirm that either one is open to visitors, so don't promise them to anyone small.",
+        ],
+      },
+      {
+        heading: "How do I plan a park day?",
+        paragraphs: ["Pick two parks that sit close together, and leave time for traffic."],
+        bullets: [
+          "Palace and lake: Unity Park in the morning, lunch, then Friendship Park until the lights come on. Not on a Monday.",
+          "Piassa: the Adwa Victory Memorial, coffee at Tomoca, then Arada Park.",
+          "Hills: Entoto Park early, then Shiro Meda market on the way down.",
+        ],
+        links: [
+          { label: "Tankua outing: Adwa history and old Piassa", url: "/weekend/outings/adwa-and-old-piassa" },
+          { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
+        ],
+      },
+      {
+        heading: "What should I bring?",
+        paragraphs: [
+          "Your passport or ID, a small bag, water, and some way to pay besides cash. At least one listing for Entoto says the gate doesn't take cash. Hours and prices change often at the newer parks, so check on the day.",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "ENA: Selam Road-Bole Karamara Bridge project inaugurated, December 2026", url: "https://www.ena.et/web/eng/w/eng_10122061" },
+      { label: "Government Communication Service: the 50-hectare riverside project, December 2026", url: "https://www.gcs.gov.et/en/2026/12/21/the-selam-road-bole-karamara-bridge-riverside-project-spanning-50-hectares-has-been-officially-inaugurated/" },
+      { label: "allAfrica (ENA): Arada Park, May 2026", url: "https://allafrica.com/stories/202605010213.html" },
+      { label: "Addis Insight: inside Arada Park, April 2026", url: "https://addisinsight.net/2026/04/30/inside-the-new-addis-ababas-expanding-urban-green-space/" },
+      { label: "ENA: Entoto to Kechene Medhanealem riverside, June 2026", url: "https://www.ena.et/web/eng/w/eng_8970992" },
+      { label: "Pulse of Africa: Addis Sport Park", url: "https://pulseofafrica.info/sport/364" },
+      { label: "Pulse of Africa: Yidnekachew Tessema statue, November 2026", url: "https://pulseofafrica.info/sport/762" },
+      { label: "Visit Addis Ababa on X: Ghion Riverside Park", url: "https://x.com/Visitaddis_et/status/2128386339997458748" },
+      { label: "Wikipedia: Sheger Park", url: "https://en.wikipedia.org/wiki/Sheger_Park" },
+      { label: "Wikipedia: Entoto Natural Park", url: "https://en.wikipedia.org/wiki/Entoto_Natural_Park" },
+      { label: "Visit Ethiopia: Unity Park", url: "https://visitethiopia.et/space/unity-park" },
+      { label: "Ramada Addis: the city's new parks", url: "https://www.ramadaaddis.com/blogs/new-parks-in-addis-ababa.html" },
+      { label: "Ethiopia Unlocked: parks in Addis Ababa, 2026", url: "https://ethiopiaunlocked.com/best-parks-picnic-spots-addis-ababa/" },
+      { label: "Wanderlog: Bora Amusement Park listing", url: "https://wanderlog.com/place/details/2127891/bora-amusement-park--bole" },
+      { label: "UK FCDO: Ethiopia safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+    ],
+  },
+  {
     slug: "merkato-addis-ababa-market-guide",
     title: "Merkato Market in Addis Ababa: What to Buy, Where to Look and How to Stay Safe",
     description: "How to visit Merkato, Addis Ababa's giant open-air market: the best time to go, which tera sells spices, coffee, clothes and recycled metal, how to bargain, how to avoid pickpockets, and what the 2026 redevelopment means for visitors.",
@@ -2120,7 +2259,7 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Mount Entoto rises north of the city to over 3,000 metres. Entoto Park has walking paths, viewpoints and cafes, and nearby are the Entoto Maryam church and Menelik II's first palace. Go in the morning, when the air is clearer, and bring a warm layer, because it's noticeably colder than the city.",
         ],
-        links: [{ label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }],
+        links: [{ label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }, { label: "Tankua's guide to Addis Ababa parks", url: "/guides/addis-ababa-parks-guide" }],
       },
       {
         heading: "What should I eat and drink in Addis Ababa?",
