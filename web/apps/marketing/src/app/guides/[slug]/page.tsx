@@ -5,12 +5,14 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, MapPin } from "lucide-react";
 import { formatDepartureDate } from "@/lib/departure-date";
 import { getTours } from "@/lib/queries";
-import { getGuide, travelGuides } from "@/lib/travel-guides";
+import { getGuide, getRelatedGuides, travelGuides } from "@/lib/travel-guides";
 import { SITE_URL } from "@/lib/seo";
 
 type Props = { params: { slug: string } };
 
 export const revalidate = 300;
+
+const sectionId = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 export function generateStaticParams() {
   // Generate guides with live inventory on their first request.
@@ -24,7 +26,8 @@ export function generateMetadata({ params }: Props): Metadata {
   // 1200x630 share card made by scripts/make-og-images.py; the build fails if one is missing.
   const image = { url: `/images/og/${guide.slug}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: guide.title };
   return {
-    title: guide.title,
+    // Without the " | Tankua" suffix, which pushed long titles past what search results show.
+    title: { absolute: guide.title },
     description: guide.description,
     alternates: { canonical: path },
     openGraph: { title: guide.title, description: guide.description, url: path, type: "article", publishedTime: guide.publishedAt, modifiedTime: guide.updatedAt, siteName: "Tankua", images: [image] },
@@ -46,7 +49,7 @@ export default async function GuidePage({ params }: Props) {
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Article", "@id": `${canonicalUrl}#article`, headline: guide.title, description: guide.description, datePublished: guide.publishedAt, dateModified: guide.updatedAt, image: `${SITE_URL}${guide.image}`, mainEntityOfPage: canonicalUrl, author: { "@type": "Organization", name: "Tankua Travel Team", url: `${SITE_URL}/about` }, publisher: { "@id": `${SITE_URL}/#organization` }, articleSection: guide.category, about: { "@type": "Place", name: guide.location }, ...(guide.sources ? { citation: guide.sources.map((source) => source.url) } : {}) },
+      { "@type": "Article", "@id": `${canonicalUrl}#article`, headline: guide.title, description: guide.description, datePublished: guide.publishedAt, dateModified: guide.updatedAt, image: [`${SITE_URL}/images/og/${guide.slug}.jpg`, `${SITE_URL}${guide.image}`], mainEntityOfPage: canonicalUrl, inLanguage: "en", isPartOf: { "@id": `${SITE_URL}/#website` }, author: { "@type": "Organization", name: "Tankua Travel Team", url: `${SITE_URL}/about` }, publisher: { "@id": `${SITE_URL}/#organization` }, articleSection: guide.category, about: { "@type": "Place", name: guide.location }, ...(guide.sources ? { citation: guide.sources.map((source) => source.url) } : {}) },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
         { "@type": "ListItem", position: 2, name: "Travel guides", item: `${SITE_URL}/guides` },
@@ -107,8 +110,16 @@ export default async function GuidePage({ params }: Props) {
               </aside>
             )}
             <p className="text-xl font-medium leading-9">{guide.intro}</p>
+            <nav aria-labelledby="on-this-page" className="mt-10 border-y border-[var(--field-line)] py-6">
+              <h2 id="on-this-page" className="text-base font-semibold leading-6">On this page</h2>
+              <ul className="mt-3 space-y-1 text-base leading-7">
+                {guide.sections.map(({ heading }) => (
+                  <li key={heading}><a href={`#${sectionId(heading)}`} className="underline decoration-[var(--field-line)] underline-offset-4 hover:decoration-current">{heading}</a></li>
+                ))}
+              </ul>
+            </nav>
             {guide.sections.map((section) => (
-              <section key={section.heading} className="mt-12">
+              <section key={section.heading} id={sectionId(section.heading)} className="mt-12 scroll-mt-24">
                 <h2 className="field-display">{section.heading}</h2>
                 {section.paragraphs.map((paragraph) => <p key={paragraph} className="mt-5">{paragraph}</p>)}
                 {section.bullets && <ul className="mt-6 space-y-3 border border-[var(--field-line)] bg-[var(--field-wash)] p-6 pl-8">{section.bullets.map((bullet) => <li key={bullet} className="list-disc pl-1">{bullet}</li>)}</ul>}
@@ -128,9 +139,9 @@ export default async function GuidePage({ params }: Props) {
               </section>
             ))}
             {guide.sources && (
-              <section className="mt-14 border-t border-[var(--field-line)] pt-9" aria-labelledby="official-sources">
-                <h2 id="official-sources" className="field-display">Official sources checked</h2>
-                <p className="mt-3 text-base leading-7 text-[var(--field-muted)]">Entry, health, and security information can change. These sources were checked on {new Date(`${guide.updatedAt}T00:00:00Z`).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}.</p>
+              <section className="mt-14 border-t border-[var(--field-line)] pt-9" aria-labelledby="sources">
+                <h2 id="sources" className="field-display">Sources</h2>
+                <p className="mt-3 text-base leading-7 text-[var(--field-muted)]">Prices, opening hours and travel advice can change. We last checked these sources on {new Date(`${guide.updatedAt}T00:00:00Z`).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}.</p>
                 <ul className="mt-5 space-y-3 text-base">
                   {guide.sources.map((source) => (
                     <li key={source.url}>
@@ -140,6 +151,16 @@ export default async function GuidePage({ params }: Props) {
                 </ul>
               </section>
             )}
+            <section className="mt-14 border-t border-[var(--field-line)] pt-9" aria-labelledby="related-guides">
+              <h2 id="related-guides" className="field-display">Read next</h2>
+              <ul className="mt-5 divide-y divide-[var(--field-line)] border-y border-[var(--field-line)]">
+                {getRelatedGuides(guide).map((related) => (
+                  <li key={related.slug} className="py-4">
+                    <Link href={`/guides/${related.slug}`} className="font-semibold hover:underline">{related.title}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
           <aside className="h-fit border border-[var(--field-line)] bg-[var(--field-wash)] p-6 lg:sticky lg:top-24">
             <h2 className="text-xl font-semibold leading-tight">Tours in {guide.location}</h2>

@@ -6,9 +6,11 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, Clock3, MapPin, Share2, Star, UsersRound } from "lucide-react";
 import { formatCurrency, RichText, type TripPromotionChannel } from "@tankua/ui";
 import { formatDepartureDate } from "@/lib/departure-date";
+import { formatDuration } from "@/lib/duration";
 import type { getTourById } from "@/lib/queries";
 import { getTelegramTripUrl } from "@/lib/telegram";
 import { supabase } from "@/lib/supabase";
+import { getTourAdvisory } from "@/lib/tour-advisory";
 
 type Props = {
   tour: NonNullable<Awaited<ReturnType<typeof getTourById>>>;
@@ -18,6 +20,7 @@ type Props = {
 
 export default function TourDetail({ tour, from, channel }: Props) {
   const { id } = tour;
+  const advisory = getTourAdvisory(tour.region);
   const [imageFailed, setImageFailed] = useState(false);
   const [shareStatus, setShareStatus] = useState("");
   const [shareUrl, setShareUrl] = useState("");
@@ -116,11 +119,11 @@ export default function TourDetail({ tour, from, channel }: Props) {
                 </dd>
               </div>
             )}
-            {tour.durationMinutes !== null && (
+            {tour.durationMinutes !== null && tour.durationMinutes > 0 && (
               <div className="flex items-baseline gap-2">
                 <Clock3 size={16} aria-hidden="true" className="shrink-0 self-center" />
                 <dt>Duration</dt>
-                <dd className="ml-auto text-right font-semibold">{tour.durationMinutes} minutes</dd>
+                <dd className="ml-auto text-right font-semibold">{formatDuration(tour.durationMinutes)}</dd>
               </div>
             )}
             {tour.tripType && (
@@ -133,6 +136,22 @@ export default function TourDetail({ tour, from, channel }: Props) {
           </dl>
         </section>
       </div>
+
+      {advisory && (
+        <aside role="note" aria-labelledby="travel-advisory" className="mt-6 border-l-4 border-[var(--field-accent)] bg-[var(--field-wash)] p-6">
+          <h2 id="travel-advisory" className="text-base font-semibold leading-6">
+            Travel advisory, checked {new Date(`${advisory.checkedAt}T00:00:00Z`).toLocaleDateString("en", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
+          </h2>
+          <p className="mt-2 max-w-[70ch] text-base leading-7">{advisory.text}</p>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm leading-6">
+            {advisory.links.map(({ label, url }) => (
+              <li key={url}>
+                {url.startsWith("/") ? <Link href={url} className="field-link">{label}</Link> : <a href={url} className="field-link">{label}</a>}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       <div className="grid gap-9 py-9 sm:py-12 lg:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)] lg:gap-14">
         <aside className="rounded-xl border border-[var(--field-line)] bg-[var(--field-wash)] p-6 sm:p-7 lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:self-start" aria-labelledby="booking-heading">

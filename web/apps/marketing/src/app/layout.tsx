@@ -5,7 +5,9 @@ import "./globals.css";
 import "./home.css";
 import { MarketingNavbar } from "@/components/MarketingNavbar";
 import { MarketingFooter } from "@/components/MarketingFooter";
+import { PLAY_STORE_URL } from "@/lib/app-stores";
 import { SITE_URL } from "@/lib/seo";
+import { TELEGRAM_MINI_APP_URL } from "@/lib/telegram";
 
 const inter = localFont({
   src: "../../../../packages/ui/src/fonts/Inter-Latin.woff2",
@@ -66,6 +68,9 @@ export default function RootLayout({
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.png`,
         description: "A marketplace for discovering and booking tours across Ethiopia with trusted local travel providers.",
+        email: "support@tankua.et",
+        address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
+        sameAs: [PLAY_STORE_URL, TELEGRAM_MINI_APP_URL],
       },
       {
         "@type": "WebSite",

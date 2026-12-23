@@ -4,12 +4,18 @@ import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { HomeDepartures } from "@/components/HomeDepartures";
 import { WeekendPhoto } from "@/components/WeekendPhoto";
 import { getFeaturedTours } from "@/lib/queries";
+import { travelGuides } from "@/lib/travel-guides";
 
 const destinations = [
   { name: "Simien Mountains", region: "Amhara", image: "/siemen.jpg" },
   { name: "Danakil Depression", region: "Afar", image: "/images/pexels-atypeek-12131129.jpg" },
   { name: "Lake Tana", region: "Amhara", image: "/images/pexels-lovetosmile-5034469.jpg" },
 ];
+
+// New guides get a link from the home page, the page search engines visit most.
+const latestGuides = travelGuides
+  .slice(0, 4)
+  .map((guide) => ({ href: `/guides/${guide.slug}`, label: guide.title }));
 
 const guideLinks = [
   { href: "/guides/ethiopia-cultural-etiquette", label: "Ethiopian etiquette: greetings, meals and church visits" },
@@ -96,7 +102,7 @@ export default async function HomePage() {
             <h2 id="home-guide-title">Good to know before you go</h2>
             <p>Read up on local customs, short trips out of the city, and trekking in the highlands.</p>
             <ul className="home-guide-links">
-              {guideLinks.map((guide) => (
+              {[...guideLinks, ...latestGuides].map((guide) => (
                 <li key={guide.href}>
                   <Link href={guide.href}>{guide.label}</Link>
                 </li>

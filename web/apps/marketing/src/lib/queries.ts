@@ -310,6 +310,7 @@ export async function getTourById(id: string) {
     soldOut,
     indexable: bookingOpen && destination !== null,
     paymentOpen: bookingOpen && data.status === 'active',
+    region: (destination?.region ?? null) as string | null,
     description: (data.summary || destination?.description || '') as string,
     provider,
     providerReviews: await getProviderReviewSummary(provider?.id),

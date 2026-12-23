@@ -3259,3 +3259,15 @@ export const travelGuides: TravelGuide[] = [
 export function getGuide(slug: string) {
   return travelGuides.find((guide) => guide.slug === slug);
 }
+
+/** Guides to show at the end of a guide. The next guide in the list is always one of them, so every guide gets a link. */
+export function getRelatedGuides(guide: TravelGuide, count = 4) {
+  const next = travelGuides[(travelGuides.indexOf(guide) + 1) % travelGuides.length];
+  const linked = new Set(guide.sections.flatMap((section) => section.links?.map((link) => link.url) ?? []));
+  const score = (other: TravelGuide) =>
+    (other.location === guide.location ? 2 : 0) + (other.category === guide.category ? 1 : 0) - (linked.has(`/guides/${other.slug}`) ? 3 : 0);
+  const closest = travelGuides
+    .filter((other) => other !== guide && other !== next)
+    .sort((a, b) => score(b) - score(a));
+  return [...closest.slice(0, count - 1), next];
+}
