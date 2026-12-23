@@ -29,6 +29,155 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "where-to-stay-addis-ababa",
+    title: "Where to Stay in Addis Ababa: Bole, Kazanchis, Piassa and Beyond",
+    description: "How to choose an area to stay in Addis Ababa. Bole, Kazanchis, Meskel Square, Piassa and Old Airport compared by sights, airport access and price, plus the new 5% hotel tax and what to ask before you book.",
+    category: "City guides",
+    location: "Addis Ababa",
+    image: "/images/bole-road-hotels-addis-ababa.jpg",
+    imageAlt: "High-rise buildings along Bole Road in Addis Ababa, with cars passing and people walking on a tree-lined pavement",
+    imageCredit: {
+      label: "Photo by Radosław Botev, Wikimedia Commons, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:Bole_Road,_Addis_Ababa_(2).jpg",
+      license: { label: "CC BY 3.0 PL", url: "https://creativecommons.org/licenses/by/3.0/pl/deed.en" },
+    },
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    readingMinutes: 6,
+    intro: "Stay in Bole if it's your first visit or you have an early flight. It has the most hotels and restaurants, and the airport is close. Choose Kazanchis or Meskel Square to be more central, and Piassa for old streets, museums and cheaper rooms. Wherever you stay, plan to take a car after dark.",
+    sections: [
+      {
+        heading: "Which area of Addis Ababa should I choose?",
+        paragraphs: ["Pick the area by what you'll do most. Crossing the city in traffic takes time, so a hotel near your plans is worth more than a slightly nicer room far away."],
+        bullets: [
+          "First visit, short stay or early flight: Bole.",
+          "Meetings at the UN, or a central base: Kazanchis.",
+          "A big hotel between Bole and the old city: Meskel Square.",
+          "Museums, churches and a small budget: Piassa.",
+          "African Union meetings, or a long and quiet stay: Old Airport and Sarbet.",
+          "Hostels: Haya Hulet, on the edge of Bole, where you'll find Mad Vervet.",
+        ],
+      },
+      {
+        heading: "Is Bole a good place to stay?",
+        paragraphs: [
+          "Yes, and it's where most first-time visitors should start. You'll find every kind of room here, from simple pensions to international hotels, with cafes, restaurants, malls and nightlife around them. The main museums are across town, so allow time to reach them.",
+          "Bole is a big district, and a Bole address doesn't always mean the airport is close. Check the hotel on a map. The Ethiopian Skylight Hotel is the easy one for flights: it says it's five minutes' walk from the airport.",
+          "Being popular doesn't make it free of crime. UK travel advice names two parts of the district, Bole Medhanealem and Bole Atlas, among the places in Addis where reported crime has gone up.",
+        ],
+        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }],
+      },
+      {
+        heading: "What are Kazanchis and Meskel Square like?",
+        paragraphs: [
+          "Kazanchis is the business district, near the UN's Economic Commission for Africa. Radisson Blu and Jupiter International are both here. It's a practical base, roughly halfway between Bole and the old city.",
+          "Don't expect the Kazanchis of older guidebooks. Large parts were cleared for redevelopment from 2024, and many of the small bars and music houses went with them. Ask your hotel if there's building work next door.",
+          "The Hyatt Regency is on Meskel Square, and Hyatt puts it about 15 minutes from the airport. You're close to the Red Terror Martyrs' Memorial Museum. The square fills up for festivals and big events, and roads around it can close. It's also on the UK's list of places to be careful.",
+        ],
+      },
+      {
+        heading: "Should I stay in Piassa?",
+        paragraphs: [
+          "Stay here if history matters more to you than a new bathroom. You're near St George's Cathedral, the Adwa Victory Memorial and Tomoca coffee, with the National Museum a short ride away. Rooms are usually cheaper than in Bole.",
+          "The famous address is the Itegue Taitu Hotel, the city's first hotel, named after Empress Taytu. Guests like the building and the vegan buffet. They also call the rooms dated, and one says the cheapest aren't worth it. Look at the room before you pay, or just come for lunch.",
+          "It's lively by day, but be careful after dark and take a car back to the door.",
+        ],
+        links: [
+          { label: "Tankua outing: Adwa history and old Piassa", url: "/weekend/outings/adwa-and-old-piassa" },
+          { label: "Lucy and the National Museum", url: "/guides/lucy-fossil-national-museum-ethiopia" },
+        ],
+      },
+      {
+        heading: "Where can I stay that's quieter?",
+        paragraphs: [
+          "Look around Old Airport, in the south-west. It's a wealthy residential area with many embassies and foreign families, and the African Union is just to the north. Nearby Sarbet is busier, with more shops and restaurants. Both suit a longer stay in an apartment better than two days of sightseeing.",
+          "We wouldn't stay in Merkato. Visit the market in the morning and sleep somewhere else.",
+        ],
+        links: [{ label: "Tankua's guide to Merkato market", url: "/guides/merkato-addis-ababa-market-guide" }],
+      },
+      {
+        heading: "How much does a hotel in Addis Ababa cost?",
+        paragraphs: [
+          "Prices vary a lot from site to site, so treat these as a rough guide. They're one travel site's 2026 averages per night for a mid-range room.",
+        ],
+        bullets: [
+          "Bole: about US$96, with budget rooms around US$43.",
+          "Kazanchis: about US$75, with budget rooms around US$32.",
+          "Piassa: about US$43, with budget rooms around US$16.",
+        ],
+      },
+      {
+        heading: "Is there a hotel tax in Addis Ababa?",
+        paragraphs: [
+          "Yes. Since June 19, 2026, the city has charged a 5% municipal tax on every kind of accommodation, from five-star hotels to guesthouses and pensions. It's worked out on the room rate before VAT, so a US$100 room adds US$5. Food and spa treatments aren't included.",
+          "VAT comes on top, and many hotels add a service charge too. Booking sites don't always show these in the first price, so ask for the full total in writing.",
+          "Ask which currency you'll be charged in as well. In 2024, the hotel owners' association said foreign passport holders were again expected to pay hotel bills in US dollars. We haven't found a newer rule, and hotels may handle it differently.",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "When do hotels fill up?",
+        paragraphs: ["Book early if your dates touch any of these."],
+        bullets: [
+          "Genna on January 7 and Timkat on January 19, when families come home from abroad.",
+          "The African Union summit, usually in February. In 2026 it was on February 14 and 15. We couldn't find confirmed dates for 2027.",
+          "Meskel, in late September.",
+          "COP32, the UN climate conference, from November 8 to 19, 2027. The city expects more than 80,000 visitors and has about 25,000 beds today.",
+        ],
+        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "Are any well-known hotels closing or being renovated?",
+        paragraphs: [
+          "Yes, so check that a hotel is still running before you trust an old recommendation. The Ethiopia Hotel on Yohannes Street, which opened in 1963, was reported this autumn as being demolished to make way for a new complex. A second Ethiopia Hotel, on Debre Zeit Road, is a different building. The old Harambe Hotel is becoming a clinic.",
+          "The Sheraton Addis has funding for a full refurbishment. We didn't find dates for the work, so ask about noise and closed facilities if you're booking there.",
+        ],
+      },
+      {
+        heading: "What should I ask before I book?",
+        paragraphs: ["Send the hotel one message with these questions, and keep the reply."],
+        bullets: [
+          "What's the total price with VAT, service charge and the 5% city tax?",
+          "Do I pay in dollars or birr, and do you take my card?",
+          "Do you pick up from the airport, at what times, and is it free?",
+          "Do you have a generator, and does it run the hot water and the lift?",
+          "Is there construction, a nightclub or a bar next door?",
+          "Can you send a map pin? Street addresses are hard to use here.",
+        ],
+      },
+      {
+        heading: "How do I stay safe around my hotel?",
+        paragraphs: [
+          "The UK describes muggings as rising in Addis, including robberies at knifepoint. It advises against going alone in Bole Medhanealem, Bole Atlas, Meskel Square, the Yeka hills and Entoto if you can avoid it, and suggests using a car, especially after dark.",
+          "In practice, walk in daylight on busy streets, keep your phone out of sight near the road, and ask reception to call a car or book one on an app at night, even for a short trip. Leave your passport in the safe and carry a copy.",
+        ],
+        links: [
+          { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+          { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "UK FCDO: Ethiopia safety and security (checked December 23, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "Addis Fortune: city levy lands on hotels, 2026", url: "https://addisfortune.news/city-levy-lands-on-hotels-before-the-registers-get-ready" },
+      { label: "Capital: Addis Ababa enacts 5% tax on accommodation, July 2026", url: "https://capitalethiopia.com/2026/07/10/addis-ababa-enacts-5-tax-on-hotel-and-lodging-accommodations/" },
+      { label: "Capital: hotels and US dollar payments, July 2024", url: "https://www.capitalethiopia.com/2024/07/22/hotels-reinstate-full-us-dollar-payments-for-foreign-nationals" },
+      { label: "Addis Fortune: the Ethiopia Hotel demolition, 2026", url: "https://addisfortune.news/the-hotel-that-housed-the-oau-meets-the-wrecking-ball" },
+      { label: "Addis Fortune: the Harambe Hotel becomes a clinic", url: "https://addisfortune.news/a-landmark-hotel-loses-its-past-as-a-clinic-claims-its-future" },
+      { label: "Addis Insight: Sheraton Addis refurbishment loan, June 2026", url: "https://addisinsight.net/2026/06/10/ifc-approves-80m-loan-to-upgrade-sheraton-addis-and-build-new-luxury-hotel/" },
+      { label: "ATTA: COP32 and the city's hotel beds, December 2026", url: "https://atta.travel/resource/addis-ababa-turns-to-private-investment-to-close-cop32-bed-gap.html" },
+      { label: "GoTripzi: where to stay in Addis Ababa, 2026 prices", url: "https://www.gotripzi.com/destinations/addis-ababa-et/where-to-stay" },
+      { label: "Ethiopian Skylight Hotel", url: "https://www.ethiopianskylighthotel.com/" },
+      { label: "Hyatt Regency Addis Ababa", url: "https://www.hyatt.com/hyatt-regency/en-US/addra-hyatt-regency-addis-ababa" },
+      { label: "Addis Insight: Kazanchis redevelopment, September 2024", url: "https://addisinsight.net/2024/09/05/kasanchis-area-set-for-demolition-as-pm-abiy-expands-corridor-projects/" },
+      { label: "Wanderlog: Taitu Hotel reviews", url: "https://wanderlog.com/place/details/1174078/taitu-hotel--piazza" },
+      { label: "Wanted in Africa: Old Airport", url: "https://www.wantedinafrica.com/area/mekanisa-old-airport" },
+      { label: "Hostelworld: Mad Vervet hostel, Haya Hulet", url: "https://www.hostelworld.com/hostels/p/307690/mad-vervet-hostel/" },
+    ],
+  },
+  {
     slug: "addis-ababa-parks-guide",
     title: "Addis Ababa Parks: What's New in 2026 and Which One to Visit",
     description: "A guide to Addis Ababa's parks, including the ones that opened in 2026: Selam Park on the old Peacock Park site, Arada Park in Piassa, Addis Sport Park and the Entoto to Kechene riverside. Hours, tickets, ID rules and which park suits your day.",
@@ -742,7 +891,7 @@ export const travelGuides: TravelGuide[] = [
           "Ask your hotel about a pickup before you fly. Many Addis hotels send a driver to meet guests, some for free, and it's the easiest option if you land late or tired.",
           "Otherwise, buy a SIM in the arrivals hall and book a ride on an app from the terminal. Taxis wait outside too, but there's no published tariff and most fares are agreed, not metered. Settle the price before you put your bags in the car. Leave extra time on the way back, because security checks at Bole can be slow.",
         ],
-        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }],
+        links: [{ label: "Tankua's guide to Bole airport layovers", url: "/guides/addis-ababa-airport-layover" }, { label: "Tankua's guide to where to stay in Addis Ababa", url: "/guides/where-to-stay-addis-ababa" }],
       },
       {
         heading: "Should I take a street taxi in Addis Ababa?",
@@ -2206,7 +2355,7 @@ export const travelGuides: TravelGuide[] = [
           "Pick one area per half day. The city spreads across hills, traffic is heavy at rush hour, and crossing town for one sight can cost more time than the visit. The three clusters below cover most of what visitors come for.",
           "Ride apps are the easiest way to get between areas. Yango shows the fare before you book and you pay in birr.",
         ],
-        links: [{ label: "Getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }],
+        links: [{ label: "Getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }, { label: "Where to stay in Addis Ababa", url: "/guides/where-to-stay-addis-ababa" }],
       },
       {
         heading: "What is there to see around Arat Kilo and Sidist Kilo?",
