@@ -29,6 +29,158 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "genna-ethiopian-christmas-addis-ababa",
+    title: "Genna in Addis Ababa: Ethiopian Christmas Hour by Hour, 2027",
+    description: "How to spend Ethiopian Christmas in Addis Ababa on January 6 and 7, 2027. When the night service starts, which churches to choose, what to wear, how to behave, what closes and where to eat.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/genna-eve-bole-medhane-alem.jpg",
+    imageAlt: "Bole Medhane Alem Cathedral in Addis Ababa seen from above on Christmas Eve, surrounded by thousands of people holding candles",
+    imageCredit: {
+      label: "Photo by Henok Gizachew, Wikimedia Commons, January 6, 2025",
+      url: "https://commons.wikimedia.org/wiki/File:%E1%8B%A8%E1%8A%A0%E1%8A%A5%E1%88%8B%E1%8D%8B%E1%89%B5_%E1%8B%9D%E1%88%9B%E1%88%AC_Melody_of_myriad.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+    readingMinutes: 6,
+    intro: "Genna, Ethiopian Christmas, is on Thursday, January 7, 2027. The part to see is the night before. Church services on Wednesday, January 6 usually start around 18:00 and finish around 3:00, with people in white holding candles. Visitors are welcome. Go to a church near your hotel, dress warmly and arrange your ride home first.",
+    sections: [
+      {
+        heading: "What happens hour by hour?",
+        paragraphs: ["Times vary from church to church, and no citywide programme for 2027 had been published when we checked. Use this as a plan, then ask your hotel or a local friend to confirm the times at your church."],
+        bullets: [
+          "January 6, morning: markets are packed with people buying chickens, eggs, butter and spices. Get cash and finish your own shopping.",
+          "January 6, 16:00 to 18:00: people in white start walking to church. The biggest churches fill from late afternoon.",
+          "January 6, 18:00 to midnight: prayers, hymns, drums and candles. This is the easiest part for a visitor to join.",
+          "January 7, midnight to about 3:00: the Christmas mass. When it ends, people go home to break the fast.",
+          "January 7, morning: the streets are quiet. Families eat, rest and visit each other.",
+          "January 7, afternoon: a good time for a slow lunch or a coffee ceremony.",
+        ],
+      },
+      {
+        heading: "Which church should I go to?",
+        paragraphs: [
+          "Start with the one nearest your hotel. Every Orthodox parish in the city holds the night service, and a small one is easier to follow, easier to leave and much less crowded. If someone at your hotel is going to church, ask if you can go along.",
+          "For the big scene, Bole Medhane Alem Cathedral draws thousands of people from late afternoon. That's the church in the photo above. Holy Trinity Cathedral, near Arat Kilo, is the other well-known choice.",
+        ],
+      },
+      {
+        heading: "Is there a candlelight event at Meskel Square?",
+        paragraphs: [
+          "There was at the last Genna. Thousands of people filled Meskel Square on January 6, 2026 for a candlelit evening of hymns called Ye'Aelafat Zemare, roughly \"the hymn of the multitudes\". The all-night church service followed. The photo above shows the 2025 gathering, at Bole Medhane Alem.",
+          "We couldn't find a confirmed place or time for January 2027. The Genna Expo is also listed at Meskel Square until January 6, so don't assume the hymns will be there again. Ask your hotel that week.",
+        ],
+      },
+      {
+        heading: "Can visitors go inside the church?",
+        paragraphs: ["Yes, if you're respectful, but you don't have to go in. On Genna eve most of the crowd stands in the churchyard, and that's a good place for a visitor too."],
+        bullets: [
+          "Take your shoes off before you step inside. Socks are fine.",
+          "Use the right door. Many churches have separate entrances for men and women.",
+          "Stay out of the inner sanctuary, which is only for clergy.",
+          "Don't go up for communion. It's for Orthodox Christians who have prepared for it.",
+          "Ask before you photograph anyone, and never use flash. Put the phone away during prayers.",
+          "Keep to the back or the side, and leave quietly when you've had enough. Nobody expects you to stay until 3:00.",
+        ],
+        links: [{ label: "Tankua's guide to Ethiopian etiquette", url: "/guides/ethiopia-cultural-etiquette" }],
+      },
+      {
+        heading: "What should I wear?",
+        paragraphs: [
+          "White is lovely but not required. Cover your shoulders and knees, and women should bring a scarf for their hair. A netela, the thin white cotton shawl, does the job for everyone.",
+          "You'll be standing outside on a cold highland night, so put a proper warm layer underneath. Wear thick socks and shoes that slip off easily.",
+        ],
+        links: [
+          { label: "What to wear for Genna and Timkat, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "Addis Ababa weather in January", url: "/guides/addis-ababa-weather-december-january" },
+        ],
+      },
+      {
+        heading: "What do people eat at Genna?",
+        paragraphs: [
+          "Doro wot, a slow-cooked spicy chicken stew with boiled eggs, served on injera. For many families it's the first meat in 43 days, because Orthodox Christians fast from animal products until Genna. Lamb and beef dishes often follow, then coffee.",
+          "The best place to eat it is somebody's home. If you're invited, say yes, and take fruit, cake or good coffee. Don't expect a big exchange of presents, since the day is mostly about church, food and family.",
+          "No invitation? Book lunch at your hotel or an Ethiopian restaurant a few days ahead, and ask if they'll have doro wot on the 7th.",
+        ],
+        links: [
+          { label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" },
+          { label: "Tankua's Ethiopian food guide", url: "/guides/ethiopian-food-guide" },
+        ],
+      },
+      {
+        heading: "What's closed on January 7?",
+        paragraphs: [
+          "It's a public holiday, so expect banks, government offices and many shops and smaller restaurants to close. Big hotels keep running. We couldn't confirm holiday hours for the museums and parks, so plan those for January 5 or 8, or call first.",
+          "Take out cash by January 5, before the last-minute rush. Fuel has been short across the country, so book any car or driver early too.",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "Is there a Christmas market?",
+        paragraphs: ["Yes, two big holiday fairs are listed this year. Both end on January 6."],
+        bullets: [
+          "Genna Expo 2027: Addis Ababa Exhibition Center and Meskel Square, December 18 to January 6, according to the organiser.",
+          "Millennium Hall bazaar: December 18 to January 6, listed as 9:00 to 22:00 with entry at 150 birr. We only found this on one events site, so check before you go.",
+          "Shola market: an ordinary city market that gets very busy before the holiday. Go for the atmosphere, and leave your valuables behind.",
+        ],
+      },
+      {
+        heading: "Will I see the Genna hockey game?",
+        paragraphs: [
+          "Probably not in the city. Yegenna chewata is played with curved sticks and a wooden ball, and tradition links it to the shepherds on the night Jesus was born. These days it's mostly a village game, so treat it as a lucky find.",
+        ],
+      },
+      {
+        heading: "How do I say Merry Christmas in Amharic?",
+        paragraphs: [
+          "Say \"Melkam Genna\", which means Happy Genna. You may also hear \"Melkam Yelidet Beal\", a happy feast of the birth.",
+          "Watch the clock when you ask about times. The Ethiopian day starts at 6:00, so \"two o'clock at night\" means 20:00, and midnight is \"six o'clock\". Ask if they mean Ethiopian or international time.",
+        ],
+        links: [{ label: "Tankua's guide to the Ethiopian calendar and time", url: "/guides/ethiopian-calendar-and-time-guide" }],
+      },
+      {
+        heading: "Is it safe to go out on Genna eve?",
+        paragraphs: [
+          "Most people have a peaceful night, but take the advice seriously. The UK says attacks could happen at religious events and public holidays, and tells travellers to stay away from large gatherings. It also names Bole Medhanealem and Meskel Square among the areas of Addis where reported crime has gone up.",
+          "A small local church is the lower-risk choice. Wherever you go:",
+        ],
+        bullets: [
+          "Book your ride home before you leave, and agree exactly where you'll meet the car.",
+          "Take a phone, some cash, a copy of your passport and your hotel's address. Leave the rest.",
+          "Stay near the edge, know the way out and pick a meeting point.",
+          "Keep clear of candles if you're wearing loose cotton.",
+          "Leave if people start to push.",
+        ],
+        links: [
+          { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+        ],
+      },
+      {
+        heading: "Should I go to Lalibela for Genna instead?",
+        paragraphs: [
+          "Not this year. Lalibela has the most famous Genna in the country, but it's in Amhara region, where the UK advises against all travel. Addis gives you the same night service without that risk, and Timkat follows on January 19.",
+        ],
+        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Africanews: Christmas Eve in Addis Ababa, January 2026", url: "https://www.africanews.com/2026/01/07/ethiopias-orthodox-christians-celebrate-christmas-eve-in-addis-ababa/" },
+      { label: "Africanews: markets and Bole Medhane Alem, January 2024", url: "https://www.africanews.com/2024/01/08/ethiopia-orthodox-christians-shop-at-markets-and-celebrate-christmas/" },
+      { label: "Drive Ethiopia: Ethiopian Christmas guide, 2027", url: "https://driveethiopia.com/blog/ethiopian-christmas-genna/" },
+      { label: "The Rio Times: Ethiopian Christmas 2027 guide, December 2026", url: "https://www.riotimesonline.com/ethiopian-christmas-2027-genna-guide-2026/" },
+      { label: "ENA: how Ethiopia celebrates Genna, January 2026", url: "https://www.ena.et/web/eng/w/eng_8073270" },
+      { label: "The Reporter: the story of Genna and holiday markets", url: "https://www.thereporterethiopia.com/43196/" },
+      { label: "Century Promotion: Genna Expo 2027", url: "https://centurypromotion.com/" },
+      { label: "Eventful: Millennium Hall bazaar listing", url: "https://eventful.et/" },
+      { label: "Rough Guides: church etiquette in Ethiopia", url: "https://www.roughguides.com/ethiopia/culture-etiquette/" },
+      { label: "UK FCDO: Ethiopia safety and security (checked December 24, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+    ],
+  },
+  {
     slug: "where-to-stay-addis-ababa",
     title: "Where to Stay in Addis Ababa: Bole, Kazanchis, Piassa and Beyond",
     description: "How to choose an area to stay in Addis Ababa. Bole, Kazanchis, Meskel Square, Piassa and Old Airport compared by sights, airport access and price, plus the new 5% hotel tax and what to ask before you book.",
@@ -1261,7 +1413,7 @@ export const travelGuides: TravelGuide[] = [
           "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Addis is cold at those hours, so wear a warm layer under the shawl. You'll take your shoes off at the church door, so wear thick socks and shoes you can slip off in a second.",
           "Women usually cover their hair inside a church. Pulling the netela up over your head does that.",
         ],
-        links: [{ label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "What are the clothes called?",
@@ -1396,7 +1548,7 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Yes, if your dates can move. The main services are on the night of January 6. The weeks before have their own shopping. At last season's bazaar in the Addis Ababa Exhibition Center, a small table tree cost about 2,000 birr and a large imported one up to 110,000.",
         ],
-        links: [{ label: "Genna and Timkat plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
     ],
     relatedTourQuery: "Addis Ababa",
@@ -1673,6 +1825,7 @@ export const travelGuides: TravelGuide[] = [
           "Agree on a meeting point in case you're separated in the crowd",
           "Book your ride back before you go, not at midnight",
         ],
+        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }],
       },
       {
         heading: "How do I see Timkat in Addis Ababa?",
@@ -2280,6 +2433,7 @@ export const travelGuides: TravelGuide[] = [
           "In Addis, large churches such as Holy Trinity Cathedral and Bole Medhane Alem hold services that visitors can attend from the back or the churchyard. Lalibela is the famous Genna pilgrimage but is under travel warnings this season.",
         ],
         links: [
+          { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" },
           { label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" },
           { label: "What to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
         ],
