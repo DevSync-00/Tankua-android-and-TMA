@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { TravelCatalog } from "@/components/TravelCatalog";
 import { getTours } from "@/lib/queries";
 
@@ -11,6 +12,13 @@ type Props = {
 };
 
 export const dynamic = "force-dynamic";
+
+// Filtered views repeat /tours or come back empty, so only the plain page belongs in search results.
+// The canonical is dropped too: pointing it at /tours while asking for noindex sends mixed signals.
+export function generateMetadata({ searchParams }: Props): Metadata {
+  const { q, category, region, view } = searchParams;
+  return q || category || region || view ? { robots: { index: false, follow: true }, alternates: {} } : {};
+}
 
 export default async function ToursPage({ searchParams }: Props) {
   const query = typeof searchParams.q === "string" ? searchParams.q : "";
