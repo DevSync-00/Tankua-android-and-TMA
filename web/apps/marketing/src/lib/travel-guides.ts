@@ -29,6 +29,151 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "new-years-eve-addis-ababa",
+    title: "New Year's Eve in Addis Ababa 2026: Parties and Tickets",
+    description: "Where to go in Addis Ababa on December 31, 2026. NE-YO at the Sheraton, Maleek Berry at Addis Water Park, hotel concerts, jazz for 400 birr and free nights, with ticket prices and how to get home.",
+    category: "City guides",
+    location: "Addis Ababa",
+    image: "/images/addis-ababa-skyline-night.jpg",
+    imageAlt: "Addis Ababa skyline at night, with one tall lit tower standing above the rest of the city",
+    imageCredit: {
+      label: "Photo by Abshewaga, Wikimedia Commons, February 26, 2022, cropped",
+      url: "https://commons.wikimedia.org/wiki/File:Addis_in_night.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    readingMinutes: 5,
+    intro: "Ethiopia had its own New Year in September, so December 31 isn't a national holiday. Addis Ababa throws parties anyway. The biggest this year is NE-YO and Dawit Tsige at the Sheraton. Maleek Berry plays the new Addis Water Park in Bole, and there's Ethio-jazz at Fendika for 400 birr. Buy your ticket and book your ride home before Thursday.",
+    sections: [
+      {
+        heading: "Where are the big parties?",
+        paragraphs: ["These were listed for Thursday, December 31, 2026 when we checked on December 27. Line-ups and times can still change, so confirm with the venue before you pay."],
+        bullets: [
+          "Sheraton Addis, Musical Fountain: NE-YO and Dawit Tsige, outdoors. The ticket covers food and an open bar. Set times weren't announced.",
+          "Addis Water Park by Kuriftu, Bole: Maleek Berry, with more acts to come. Start time wasn't announced.",
+          "Marriott Executive Apartments, Kazanchis: the Evangadi Concert, with Eden Aysheshem, Gossaye Tesfaye and Getachew H/Mariyam. A good pick if you want Ethiopian singers.",
+          "Monarch Hotel, near Tewodros Square in Piassa: City Walk, a DJ party with DJ Milion and DJ Kulu Peter from Uganda. Listed from 20:00 in one place and 21:00 in another.",
+          "Addis International Convention Center, Gate 8 parking lot: an open-air DJ party from 20:00, with fireworks promised.",
+          "Oak Bar, Ramada by Wyndham, Bole: a live band and a welcome cocktail from 20:00.",
+          "RoseBar, Kazanchis: a countdown party from 19:00.",
+        ],
+        links: [
+          { label: "Explore Addis: event listings", url: "https://explore-addis.com/events/" },
+          { label: "Addis Today: New Year's Eve events", url: "https://addistoday.com/new-years-eve-events-addis/" },
+        ],
+      },
+      {
+        heading: "How much are tickets?",
+        paragraphs: [
+          "Only a few prices were public. For Maleek Berry, regular tickets are listed at 3,000 birr and VIP at 10,000 until December 28. After that they go up to 5,000 and 15,000.",
+          "We couldn't find this year's Sheraton price. Last year's party there cost 25,000 birr with food and drinks, and the Marriott's was 4,000, so expect a similar gap.",
+          "Before you pay, ask what's included, whether tax and service are extra, and whether you get a seat.",
+        ],
+      },
+      {
+        heading: "Where do I buy them?",
+        paragraphs: ["Ethiopian apps handle most sales, and you may not be able to pay on them with a foreign card. If the apps don't work for you, go to the hotel in person or ask someone local to buy for you."],
+        bullets: [
+          "Sheraton: at the hotel lobby, or in the Dashen Bank app",
+          "Addis Water Park: in the Dashen Bank app or on telebirr",
+          "Monarch: on telebirr",
+          "Marriott: by phone, through the listing on Addis Today",
+        ],
+        links: [{ label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "What if I don't want a big party?",
+        paragraphs: ["Good news: December 31 is a Thursday, and Thursday is a regular live music night in Addis. These are weekly events, so ring ahead to make sure they're on as usual for New Year's Eve."],
+        bullets: [
+          "Fendika at the Hyatt Regency, Meskel Square: pianist Girma Beyene with the Four Stars Band. Doors at 20:00, music at 20:30, 400 birr. This is our pick for a visitor.",
+          "African Jazz Village, Ghion Hotel: live Ethio-jazz at the club Mulatu Astatke founded. Doors at 19:00, band at 21:30.",
+          "Table 5, Kazanchis: Addis Village Jazz from 19:00, listed as free.",
+          "Moseb Music Center: the Bernos Band from 20:00, listed as free.",
+          "Eyomer Hotel, Bole: salsa night from 19:00, listed as free.",
+        ],
+        links: [{ label: "Tankua's guide to Ethio-jazz and live music", url: "/guides/ethio-jazz-live-music-addis-ababa" }],
+      },
+      {
+        heading: "Will there be fireworks?",
+        paragraphs: ["At some parties, yes. The Convention Center event promises them, and the Sheraton's party was due to have them last year. We found no public city display announced for December 31, so don't plan your night around seeing one from the street."],
+      },
+      {
+        heading: "Is January 1 a holiday in Ethiopia?",
+        paragraphs: [
+          "No. It's a normal working Friday for most people, so shops, banks and offices should be open. Some embassies close. The next public holiday is Genna, Ethiopian Christmas, on Thursday, January 7.",
+          "Ethiopian New Year, Enkutatash, comes in September. On the Ethiopian calendar, December 31 is Tahsas 22, 2019, so you can fairly say you're celebrating twice.",
+        ],
+        links: [
+          { label: "How the Ethiopian calendar works", url: "/guides/ethiopian-calendar-and-time-guide" },
+          { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" },
+        ],
+      },
+      {
+        heading: "What time is midnight in Ethiopia?",
+        paragraphs: ["Midnight is \"six o'clock at night\" on the Ethiopian clock, which runs six hours apart from yours. If someone says the doors open at two, they may mean 20:00. Ask which clock they're using. Addis is three hours ahead of London and eight ahead of New York."],
+      },
+      {
+        heading: "Can I eat and drink normally during the fast?",
+        paragraphs: ["Yes. Many Orthodox Christians are fasting from meat, eggs and dairy until Genna, but hotels and restaurants serve everyone. If you're going out with Ethiopian friends, check that the menu has fasting dishes."],
+        links: [{ label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" }],
+      },
+      {
+        heading: "What should I wear?",
+        paragraphs: ["Dress up for the hotels, and smart casual is fine for jazz. Several of the parties are outdoors, and nights in late December drop to about 9 °C, so bring a proper jacket."],
+        links: [{ label: "Addis Ababa weather in December and January", url: "/guides/addis-ababa-weather-december-january" }],
+      },
+      {
+        heading: "How do I get home safely?",
+        paragraphs: [
+          "Sort this out first, because everyone leaves at the same time and fuel shortages have meant fewer cars this year. Ask your hotel to send a car at a fixed time and price, or pick a party you can reach in a short ride. Staying at the hotel that hosts it is easier still.",
+          "The UK warns that attacks could target places visitors go, including hotels, bars and nightclubs, and tells travellers to stay away from large gatherings. It also names Bole Medhanealem, Bole Atlas and Meskel Square among the areas where reported crime has gone up. If you go out:",
+        ],
+        bullets: [
+          "Go with someone, and don't walk between venues after dark.",
+          "Wait for your car inside, and check the plate before you get in.",
+          "Keep your phone and wallet in a front pocket, and leave your passport in the hotel safe.",
+          "Watch your drink, and go easy. At about 2,355 metres, alcohol can hit harder than you expect.",
+        ],
+        links: [
+          { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
+          { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+        ],
+      },
+      {
+        heading: "Should I leave the city for New Year?",
+        paragraphs: ["Check the travel advice before you book. A camping festival at Lake Langano and a trip to the Danakil are both on sale for the holiday. The UK advises against all but essential travel to most of East Shewa and to West Arsi, the zones around Langano, and against at least all but essential travel to the whole of Afar, where the Danakil is. Ignoring that can cancel your travel insurance."],
+        links: [
+          { label: "Day trips from Addis Ababa: where you can go right now", url: "/guides/day-trips-from-addis-ababa" },
+          { label: "UK travel advice: warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+        ],
+      },
+      {
+        heading: "What can I do on January 1?",
+        paragraphs: ["Sleep in, then get outside. Mornings are cool, afternoons are sunny, and it's a good day for a park or a slow coffee. If you'd rather have a festive meal, the Hilton's poolside brunch at Gazebo is listed for Sunday, January 3 at 12:30, with drinks included."],
+        links: [
+          { label: "Which Addis Ababa park to visit", url: "/guides/addis-ababa-parks-guide" },
+          { label: "How the Ethiopian coffee ceremony works", url: "/guides/ethiopian-coffee-ceremony-guide" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Addis Today: NE-YO and Dawit Tsige at Sheraton Addis", url: "https://addistoday.com/listings/the-new-years-eve-experience-with-dawit-tsige-at-s/" },
+      { label: "Addis Today: New Year's Eve at Addis Water Park", url: "https://addistoday.com/listings/2027-nye-at-addis-water-park-by-kuriftu/" },
+      { label: "Addis Today: Evangadi Concert at Marriott Executive Apartments", url: "https://addistoday.com/listings/nye-evangadi-concert-at-marriott-executive-apartme/" },
+      { label: "Addis Today: festive brunches at the Hilton", url: "https://addistoday.com/listings/festive-brunches-at-gazebo-restaurant-hilton-addis/" },
+      { label: "Explore Addis: City Walk at Monarch Hotel", url: "https://explore-addis.com/events/4290/" },
+      { label: "Explore Addis: party at the Convention Center", url: "https://explore-addis.com/events/1710/" },
+      { label: "Explore Addis: Four Stars Band at Fendika", url: "https://explore-addis.com/events/4476/" },
+      { label: "Explore Addis: African Jazz Village on Thursdays", url: "https://explore-addis.com/events/4474/" },
+      { label: "Addis Fortune: last year's New Year's Eve ticket prices", url: "https://addisfortune.news/addis-rings-in-the-new-year-at-a-premium" },
+      { label: "timeanddate: public holidays in Ethiopia, 2027", url: "https://www.timeanddate.com/holidays/ethiopia/2027" },
+      { label: "UK FCDO: Ethiopia safety and security (checked December 27, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+    ],
+  },
+  {
     slug: "timkat-addis-ababa-jan-meda",
     title: "Timkat in Addis Ababa 2027: Jan Meda Hour by Hour",
     description: "How to see Timkat (Timket), Ethiopian Epiphany, in Addis Ababa on January 18 to 20, 2027. What happens when, whether to go to Jan Meda or a local procession, road closures, what to bring and how to stay safe.",
@@ -852,6 +997,7 @@ export const travelGuides: TravelGuide[] = [
           "Altitude: the city sits at about 2,355 metres, so go easy on the tej your first night.",
         ],
         links: [
+          { label: "New Year's Eve in Addis Ababa: parties and tickets", url: "/guides/new-years-eve-addis-ababa" },
           { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
           { label: "Tankua's guide to money in Ethiopia", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
           { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
@@ -1688,7 +1834,7 @@ export const travelGuides: TravelGuide[] = [
           "If someone says the party starts at 2 in the evening, they may mean 8 p.m. Local time counts from 6, so ask which clock they're using. Confirm the venue with the organizer before you send money.",
           "Book your ride home before dinner. UK advice on December 3 describes fuel shortages across Ethiopia and rising crime in Addis. It names Bole Medhanealem, Bole Atlas, and Meskel Square among the areas where you shouldn't go alone if you can avoid it. It also tells travelers to stay away from large gatherings.",
         ],
-        links: [{ label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+        links: [{ label: "New Year's Eve in Addis Ababa: parties and tickets", url: "/guides/new-years-eve-addis-ababa" }, { label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
       },
       {
         heading: "Should I stay for Genna?",
