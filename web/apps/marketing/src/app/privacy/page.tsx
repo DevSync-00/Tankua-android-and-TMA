@@ -167,7 +167,7 @@ export default function PrivacyPage() {
           <section>
             <h2>11. Contact us</h2>
             <p>
-              For privacy questions or requests, email us at <a href="mailto:support@tankua.et">support@tankua.et</a>.
+              For privacy questions or requests, email us at <a href="mailto:support@tankua.co">support@tankua.co</a>.
             </p>
           </section>
         </article>

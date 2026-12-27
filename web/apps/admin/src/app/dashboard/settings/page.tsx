@@ -349,7 +349,7 @@ export default function SettingsPage() {
                         <label className="block text-sm font-medium mb-2">Support Email</label>
                         <input
                           type="email"
-                          defaultValue="support@tankua.et"
+                          defaultValue="support@tankua.co"
                           className="w-full px-4 py-2 rounded-xl border border-border focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none"
                         />
                       </div>

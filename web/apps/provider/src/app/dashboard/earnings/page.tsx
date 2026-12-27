@@ -176,7 +176,7 @@ export default function EarningsPage() {
             <Button variant="outline" size="sm" leftIcon={<Download className="h-4 w-4" />} onClick={exportTransactions} disabled={!earningsData || !transactions.length}>
               Export
             </Button>
-            <Button size="sm" leftIcon={<Wallet className="h-4 w-4" />} onClick={()=>{window.location.href="mailto:provider-support@tankua.et?subject=Payout request";}}>
+            <Button size="sm" leftIcon={<Wallet className="h-4 w-4" />} onClick={()=>{window.location.href="mailto:support@tankua.co?subject=Payout request";}}>
               Request Payout
             </Button>
           </div>
@@ -315,7 +315,7 @@ export default function EarningsPage() {
                   <CardTitle>Bank Account</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <Button variant="outline" className="w-full" onClick={()=>{window.location.href="mailto:provider-support@tankua.et?subject=Update bank details";}}>
+                  <Button variant="outline" className="w-full" onClick={()=>{window.location.href="mailto:support@tankua.co?subject=Update bank details";}}>
                     Contact Finance About Bank Details
                   </Button>
                 </CardContent>

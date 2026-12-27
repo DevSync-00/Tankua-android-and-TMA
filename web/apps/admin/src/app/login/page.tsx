@@ -149,8 +149,8 @@ export default function LoginPage() {
 
         <p className="mt-8 text-center text-sm text-stone-500">
           Need help? Contact{" "}
-          <a href="mailto:support@tankua.et" className="text-[#D4A017] hover:underline">
-            support@tankua.et
+          <a href="mailto:support@tankua.co" className="text-[#D4A017] hover:underline">
+            support@tankua.co
           </a>
         </p>
       </div>

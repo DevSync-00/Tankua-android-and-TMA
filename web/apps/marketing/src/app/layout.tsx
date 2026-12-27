@@ -68,7 +68,7 @@ export default function RootLayout({
         url: SITE_URL,
         logo: `${SITE_URL}/favicon.png`,
         description: "A marketplace for discovering and booking tours across Ethiopia with trusted local travel providers.",
-        email: "support@tankua.et",
+        email: "support@tankua.co",
         address: { "@type": "PostalAddress", addressLocality: "Addis Ababa", addressCountry: "ET" },
         sameAs: [PLAY_STORE_URL, TELEGRAM_MINI_APP_URL],
       },

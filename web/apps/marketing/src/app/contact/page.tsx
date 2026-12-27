@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 
-const SUPPORT_EMAIL = "support@tankua.et";
+const SUPPORT_EMAIL = "support@tankua.co";
 
 const inputClass =
   "mt-2 w-full rounded-lg border border-[var(--field-line)] bg-white px-4 py-3 text-base text-[var(--field-ink)] outline-none focus-visible:border-[var(--field-ink)] focus-visible:ring-2 focus-visible:ring-[var(--field-ink)]/20";
@@ -78,7 +78,7 @@ export default function ContactPage() {
             </div>
             <div>
               <h2 className="text-lg font-semibold">Legal questions</h2>
-              <p className="mt-2 text-sm leading-6 text-[var(--field-muted)]"><a href="mailto:legal@tankua.et" className="field-link">legal@tankua.et</a></p>
+              <p className="mt-2 text-sm leading-6 text-[var(--field-muted)]"><a href="mailto:support@tankua.co" className="field-link">support@tankua.co</a></p>
             </div>
           </aside>
         </div>

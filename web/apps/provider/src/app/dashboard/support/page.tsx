@@ -87,13 +87,13 @@ export default function SupportPage() {
             </a>
           </Card>
           <Card className="p-6 hover:border-primary transition-colors cursor-pointer">
-            <a href="mailto:provider-support@tankua.et" className="flex items-center gap-4">
+            <a href="mailto:support@tankua.co" className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
                 <Mail className="h-6 w-6 text-blue-500" />
               </div>
               <div>
                 <p className="font-semibold">Email</p>
-                <p className="text-sm text-muted-foreground">provider-support@tankua.et</p>
+                <p className="text-sm text-muted-foreground">support@tankua.co</p>
               </div>
             </a>
           </Card>

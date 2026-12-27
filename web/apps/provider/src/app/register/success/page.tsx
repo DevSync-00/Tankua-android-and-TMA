@@ -4,7 +4,7 @@ import { AuthHeading, AuthShell } from "@/components/auth-shell";
 
 export default function RegistrationSuccessPage() {
   return (
-    <AuthShell footer={<p>Questions? <a className="auth-link" href="mailto:support@tankua.et">Contact support</a></p>}>
+    <AuthShell footer={<p>Questions? <a className="auth-link" href="mailto:support@tankua.co">Contact support</a></p>}>
       <span className="auth-state-icon"><CircleCheck aria-hidden="true" size={24} /></span>
       <AuthHeading title="Application submitted">
         We’ll review your company details and documents before opening your provider account.

@@ -67,7 +67,7 @@ export default function AboutPage() {
 
           <section className="mt-14 border-t border-[var(--field-line)] pt-10" aria-labelledby="contact-title">
             <h2 id="contact-title" className="field-display">Get in touch</h2>
-            <p className="mt-5 text-base leading-7">Email <a href="mailto:support@tankua.et" className="field-link">support@tankua.et</a> or use the <Link href="/contact" className="field-link">contact form</Link>.</p>
+            <p className="mt-5 text-base leading-7">Email <a href="mailto:support@tankua.co" className="field-link">support@tankua.co</a> or use the <Link href="/contact" className="field-link">contact form</Link>.</p>
           </section>
         </div>
       </div>

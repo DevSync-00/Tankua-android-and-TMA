@@ -75,7 +75,7 @@ const HelpCenterScreen = ({ navigation }) => {
       questions: [
         {
           q: 'How do I contact support?',
-          a: 'Email support@tankua.et. Include your booking details if your question is about a trip.',
+          a: 'Email support@tankua.co. Include your booking details if your question is about a trip.',
         },
         {
           q: 'What are your support hours?',
@@ -142,7 +142,7 @@ const HelpCenterScreen = ({ navigation }) => {
           <Ionicons name="mail-outline" size={32} color={COLORS.primary} />
           <Text style={styles.contactTitle}>Still need help?</Text>
           <Text style={styles.contactText}>
-            Email support@tankua.et
+            Email support@tankua.co
           </Text>
         </View>
       </ScrollView>

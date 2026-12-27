@@ -103,7 +103,7 @@ export default function TermsPage() {
 
           <section>
             <h2>8. Contact</h2>
-            <p>For questions about these terms, email <a href="mailto:legal@tankua.et">legal@tankua.et</a>. How we handle personal information is covered in the <Link href="/privacy">privacy policy</Link>.</p>
+            <p>For questions about these terms, email <a href="mailto:support@tankua.co">support@tankua.co</a>. How we handle personal information is covered in the <Link href="/privacy">privacy policy</Link>.</p>
           </section>
         </article>
       </div>
