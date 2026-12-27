@@ -29,6 +29,153 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "timkat-addis-ababa-jan-meda",
+    title: "Timkat in Addis Ababa 2027: Jan Meda Hour by Hour",
+    description: "How to see Timkat (Timket), Ethiopian Epiphany, in Addis Ababa on January 18 to 20, 2027. What happens when, whether to go to Jan Meda or a local procession, road closures, what to bring and how to stay safe.",
+    category: "Culture",
+    location: "Addis Ababa",
+    image: "/images/timkat-tabots-jan-meda.jpg",
+    imageAlt: "Priests at Jan Meda in Addis Ababa carrying tabots on their heads, wrapped in dark red and gold cloth, under white and gold umbrellas during Timkat",
+    imageCredit: {
+      label: "Photo by Jean Rebiffé, Wikimedia Commons, January 19, 2015, cropped",
+      url: "https://commons.wikimedia.org/wiki/File:Priests_carring_Tabots_for_Timkat_(25549852544).jpg",
+      license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readingMinutes: 6,
+    intro: "Timkat, Ethiopian Epiphany, is on Tuesday, January 19, 2027. The processions start the afternoon before, on Monday, January 18, and the biggest gathering in Addis Ababa is at Jan Meda, a large field in the north of the city. It's free and visitors are welcome. If you only have time for one part, watch a procession on Monday afternoon. You'll see the colour and the singing without the dawn crowds.",
+    sections: [
+      {
+        heading: "What happens hour by hour?",
+        paragraphs: ["No official programme for 2027 had been published when we checked. This is the usual order, and times differ from church to church."],
+        bullets: [
+          "Monday, January 18, early to mid afternoon: Ketera, the eve. Priests carry each church's tabot through the streets, with drums, singing and crowds in white.",
+          "Monday evening and overnight: the tabots rest in tents near the water. Prayers and hymns go on all night.",
+          "Tuesday, January 19, before sunrise: the main prayers, then the blessing of the water.",
+          "Tuesday, after the blessing: the water is sprinkled over the crowd.",
+          "Tuesday, from about 10:00: the tabots go home, with more singing and dancing on the way.",
+          "Wednesday, January 20: churches of Saint Michael bring their tabots home a day later than the rest.",
+        ],
+      },
+      {
+        heading: "What is Timkat about?",
+        paragraphs: [
+          "It marks the baptism of Jesus in the River Jordan. Ketera means blocking the flow of water, because people used to dam a stream to make a pool for the blessing.",
+          "The tabot is a replica of the Ark of the Covenant, and every Orthodox church keeps one in its inner sanctuary. You won't see the tabot itself, only the rich cloth around it as a priest carries it on his head. UNESCO added Timkat to its list of living heritage in 2019. You'll also see it spelled Timket or Temket.",
+        ],
+        links: [{ label: "UNESCO: Ethiopian Epiphany", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" }],
+      },
+      {
+        heading: "Which part should I go to?",
+        paragraphs: ["It depends on how you feel about crowds and early mornings."],
+        bullets: [
+          "Monday afternoon procession: our pick for most visitors. It's daylight, it's warm, and you can walk away whenever you like.",
+          "Tuesday before dawn at Jan Meda: the most moving part, and the hardest. It's cold, dark and packed. One local guide suggests arriving by 5:00.",
+          "Tuesday from 10:00: a good second choice. You get the singing and dancing after a proper night's sleep.",
+          "Wednesday: the quiet option, if there's a Saint Michael church near you.",
+        ],
+      },
+      {
+        heading: "Do I have to go to Jan Meda?",
+        paragraphs: [
+          "No. Churches far from Jan Meda hold their own ceremonies, and a neighbourhood procession is calmer and easier to follow. Ask your hotel which church is nearest, where its tabot goes and what time it leaves.",
+          "Jan Meda is where you'll find the scale. Tabots from many churches meet there, and in 2026 the Patriarch was there to receive them. Reports of the crowd run from thousands to millions, so just expect it to be enormous.",
+        ],
+      },
+      {
+        heading: "How do I get to Jan Meda?",
+        paragraphs: [
+          "Take a ride app to somewhere near Sidist Kilo (6 Kilo), then walk the last stretch with the crowd. Don't try to drive in or park.",
+          "Closures for 2027 hadn't been announced when we checked. In January 2026 the closed junctions included Kebena roundabout and Sidist Kilo, according to Addis Today. In 2025 police also banned parking within 500 metres of ceremony sites and procession routes. Expect something similar, and look for the police notice in the days before.",
+          "Leaving is the slow part. Walk well clear of the closed roads before you book your ride back, and allow plenty of time if you have a flight on either day.",
+        ],
+        links: [{ label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }],
+      },
+      {
+        heading: "Will I get wet?",
+        paragraphs: ["If you're near the front, yes. In 2026 the blessed water was sprayed over the crowd with a hose. It's a blessing, so take it with a smile. Stand further back if you'd rather stay dry, and keep your phone in a waterproof pouch."],
+      },
+      {
+        heading: "What should I wear and bring?",
+        paragraphs: ["White or light clothes fit in best, but you don't need the full outfit. Cover your shoulders and knees. A netela, the thin white cotton shawl, is enough to look the part."],
+        bullets: [
+          "A warm layer. January nights in Addis drop to about 9 °C, and colder is possible.",
+          "Closed, comfortable shoes for uneven ground and hours of standing",
+          "Water, sunscreen and a hat for the late morning",
+          "A little cash and a copy of your passport",
+          "A small bag at most. Police searched people at checkpoints before they went into Jan Meda in 2026.",
+          "Nothing in camouflage. It's illegal for civilians to wear in Ethiopia.",
+        ],
+        links: [
+          { label: "What to wear for Genna and Timkat, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "Addis Ababa weather in January", url: "/guides/addis-ababa-weather-december-january" },
+        ],
+      },
+      {
+        heading: "How should I behave around the procession?",
+        paragraphs: ["Remember that you're at a church service that happens to be outdoors."],
+        bullets: [
+          "Step back when a tabot comes through. Never walk in front of it, touch it or try to look under the cloth.",
+          "Don't walk on the carpets laid out for the priests.",
+          "Ask before you take a close-up of anyone, and turn off your flash at night.",
+          "Leave the drone at home. You need permits to fly one.",
+          "Don't photograph police, soldiers or checkpoints.",
+        ],
+        links: [{ label: "Tankua's guide to Ethiopian etiquette", url: "/guides/ethiopia-cultural-etiquette" }],
+      },
+      {
+        heading: "Is it safe to go?",
+        paragraphs: [
+          "Know the official advice before you decide. The UK names Timkat as a day of large crowds, tells travellers to stay away from large gatherings, and says attacks could happen at religious events and public holidays. Jan Meda is exactly that kind of crowd. A small local procession is the lower-risk choice.",
+          "Pickpockets work the crowds too. If you go:",
+        ],
+        bullets: [
+          "Stay near the edge and know your way out.",
+          "Agree on a meeting point outside the field, in case your phone has no signal.",
+          "Keep your phone and money in a front or inside pocket.",
+          "Move away before the water blessing if you feel boxed in, because people press forward.",
+        ],
+        links: [{ label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "What's closed for Timkat?",
+        paragraphs: [
+          "Tuesday, January 19 is a public holiday. Banks, offices, schools and many shops close, and the National Museum, where Lucy is, shuts for big Orthodox holidays. See the museums on Sunday, or later in the week.",
+          "Monday isn't a public holiday, but traffic slows from the afternoon as the processions set out. Get cash and run your errands in the morning.",
+        ],
+        links: [{ label: "How to see Lucy at the National Museum", url: "/guides/lucy-fossil-national-museum-ethiopia" }],
+      },
+      {
+        heading: "Where should I stay?",
+        paragraphs: ["Piassa and Arat Kilo put you closest to Jan Meda, so you can do more of it on foot. Bole has more hotels and is nearer the airport, but you'll cross the city in holiday traffic. Wherever you stay, book now, and ask if breakfast can be early or packed on Tuesday."],
+        links: [{ label: "Where to stay in Addis Ababa", url: "/guides/where-to-stay-addis-ababa" }],
+      },
+      {
+        heading: "Should I go to Gondar instead?",
+        paragraphs: ["Not this year. Gondar's old royal pool is the most famous place for Timkat, but it's in Amhara region, where the UK advises against all travel. Lalibela is in Amhara too. Addis is the one to plan around for 2027."],
+        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+      },
+      {
+        heading: "How do I ask about times?",
+        paragraphs: ["Carefully, because the Ethiopian clock runs six hours apart from yours. \"Four o'clock\" in the morning means 10:00, and \"eleven o'clock\" at night can mean 5:00, before sunrise. Always ask whether it's Ethiopian or international time. In the Ethiopian calendar, Timkat is Tir 11."],
+        links: [{ label: "Tankua's guide to the Ethiopian calendar and time", url: "/guides/ethiopian-calendar-and-time-guide" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "UNESCO: Ethiopian Epiphany (order of the festival)", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" },
+      { label: "Addis Today: Timket 2027 guide, updated December 22, 2026", url: "https://addistoday.com/pages/blog/your-complete-guide-to-timket-in-addis-2026/" },
+      { label: "Borkena: Timket at Jan Meda, January 2026", url: "https://borkena.com/2026/01/19/ethiopia-epiphany-timket-celebrated-across-ethiopia/" },
+      { label: "ENA: Ketera at Jan Meda, January 2026", url: "https://www.ena.et/web/eng/w/eng_8142622" },
+      { label: "The Rio Times: Timkat 2027 guide", url: "https://www.riotimesonline.com/timkat-2027-addis-ababa-guide-2026/" },
+      { label: "Explore Addis: festivals in Addis Ababa", url: "https://explore-addis.com/festivals/" },
+      { label: "Vatican News: Timkat and the tabot, January 2026", url: "https://www.vaticannews.va/en/church/news/2026-01/news-from-the-orient-ethiopia-eritrea-timkat.html" },
+      { label: "UK FCDO: Ethiopia safety and security (checked December 25, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+    ],
+  },
+  {
     slug: "genna-ethiopian-christmas-addis-ababa",
     title: "Genna in Addis Ababa: Ethiopian Christmas Hour by Hour, 2027",
     description: "How to spend Ethiopian Christmas in Addis Ababa on January 6 and 7, 2027. When the night service starts, which churches to choose, what to wear, how to behave, what closes and where to eat.",
@@ -162,7 +309,7 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Not this year. Lalibela has the most famous Genna in the country, but it's in Amhara region, where the UK advises against all travel. Addis gives you the same night service without that risk, and Timkat follows on January 19.",
         ],
-        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
     ],
     relatedTourQuery: "Addis Ababa",
@@ -1413,7 +1560,7 @@ export const travelGuides: TravelGuide[] = [
           "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Addis is cold at those hours, so wear a warm layer under the shawl. You'll take your shoes off at the church door, so wear thick socks and shoes you can slip off in a second.",
           "Women usually cover their hair inside a church. Pulling the netela up over your head does that.",
         ],
-        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "What are the clothes called?",
@@ -1835,6 +1982,7 @@ export const travelGuides: TravelGuide[] = [
           "You don't have to be at Jan Meda to see Timkat. Every parish holds a procession, so the street outside your hotel may be the best spot you'll find. Jan Meda gets very crowded on the main morning and pickpocketing is common there. If you go, arrive early, stay near the edge, and don't step into the path of a procession or a tabot.",
         ],
         links: [
+          { label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
           { label: "UNESCO: Ethiopian Epiphany", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" },
           { label: "Tankua's festivals guide", url: "/guides/ethiopian-festivals-travel-guide" },
         ],
@@ -2421,10 +2569,10 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Where can I see Timkat in 2027?",
         paragraphs: [
-          "In Addis Ababa, the biggest gathering is at Jan Meda, a large field in the north of the city. On the eve, January 18, priests carry the tabots, wrapped replicas of the Ark of the Covenant, from churches across the city to Jan Meda, with crowds in white, singing and drums. Prayers run through the night, and on the morning of January 19 the water is blessed and sprinkled over the crowd. The tabots return to their churches in the afternoon and on the next day.",
+          "In Addis Ababa, the biggest gathering is at Jan Meda, a large field in the north of the city. On the eve, January 18, priests carry the tabots, wrapped replicas of the Ark of the Covenant, from churches across the city to Jan Meda, with crowds in white, singing and drums. Prayers run through the night, and on the morning of January 19 the water is blessed and sprinkled over the crowd. The tabots start back to their churches at about 10:00, and Saint Michael churches return theirs the next day.",
           "Gondar's Fasilides Bath is the most famous Timkat venue, but Gondar is in Amhara and off limits for now. You can see a procession from almost any Orthodox church in Addis, so ask your hotel which church is nearby.",
         ],
-        links: [{ label: "Genna and Timkat 2027 travel update", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timkat 2027 travel update", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "How is Genna celebrated?",
