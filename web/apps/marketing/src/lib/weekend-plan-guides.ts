@@ -47,8 +47,15 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
           "Hand-woven pieces take days to make and cost more than machine-embroidered ones, which look flatter up close. Compare a few stalls before you buy. The market is busiest in the weeks before Timkat and Enkutatash.",
         ],
       },
+      {
+        heading: "Is Entoto Park safe?",
+        paragraphs: [
+          "Go with a guide or a group, not alone. In February 2026 the US embassy warned of groups robbing walkers in the park with knives and rocks. Stay near the cafes, viewpoints and busy paths, leave valuables at home, and hand things over if anyone threatens you.",
+        ],
+      },
     ],
     sources: [
+      { label: "Tankua's guide: is Addis Ababa safe?", url: "/guides/is-addis-ababa-safe" },
       { label: "The Reporter: habesha kemis prices", url: "https://www.thereporterethiopia.com/8619/" },
       { label: "Tankua's guide to what to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
     ],
@@ -221,8 +228,15 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
           "Wear shoes with grip, because the upper paths are steep and can be muddy after rain. Bring water, since there's little to buy once you leave the café area. Confirm the hours by phone before you set off, because listings disagree.",
         ],
       },
+      {
+        heading: "Is it safe to walk at Gullele?",
+        paragraphs: [
+          "Don't go alone. It's a quiet forest on the Entoto side of the city, and UK travel advice names Entoto among the areas where attacks on visitors and residents have gone up. Go with a group, stay on the main paths and leave valuables at home.",
+        ],
+      },
     ],
     sources: [
+      { label: "Tankua's guide: is Addis Ababa safe?", url: "/guides/is-addis-ababa-safe" },
       { label: "Newflower: Gullele Botanical Garden", url: "https://newflower.com/blog/gullele-botanical-garden" },
       { label: "Tripadvisor: Gullele Botanical Garden reviews", url: "https://www.tripadvisor.com/Attraction_Review-g293791-d10895149-Reviews-Gullele_Botanical_Garden-Addis_Ababa.html" },
     ],

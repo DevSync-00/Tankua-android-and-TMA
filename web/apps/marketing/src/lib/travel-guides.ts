@@ -29,6 +29,168 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "is-addis-ababa-safe",
+    title: "Is Addis Ababa Safe? What Visitors Need to Know in 2027",
+    description: "Is Addis Ababa safe to visit right now? What UK, US, Canadian and Irish travel advice says, which areas need care, common street tricks, taxis, solo women, Genna and Timkat crowds, and who to call.",
+    category: "Travel planning",
+    location: "Addis Ababa",
+    image: "/images/churchill-avenue-addis-ababa-street.jpg",
+    imageAlt: "People walking along the pavement on Churchill Avenue in Addis Ababa in daylight, with cars and office blocks beside them",
+    imageCredit: {
+      label: "Photo by Francisco Anzola, Wikimedia Commons, February 2016, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Walking_dowh_Churchill_(25070199852).jpg",
+      license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
+    },
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    readingMinutes: 7,
+    intro: "Yes, with care. The UK, Canada and Ireland don't warn against visiting Addis Ababa itself. The US rates all of Ethiopia \"Reconsider Travel\" but calls the city stable. The risk you're most likely to meet is theft: pickpockets, phone snatching and a growing number of muggings, mostly after dark. Use a car at night, keep your phone out of sight, and don't assume that what's true in Addis is true outside it.",
+    sections: [
+      {
+        heading: "What do governments say about Addis Ababa right now?",
+        paragraphs: ["We checked these on December 28, 2026. Read your own country's page again before you book and before you fly, because your insurance may depend on it."],
+        bullets: [
+          "UK: no warning against travel to Addis itself, but many of the regions around it are covered by one. Last updated December 23. It says mugging is on the rise.",
+          "US: Level 3, \"Reconsider Travel\", for Ethiopia as a whole. It describes the security situation in Addis as stable.",
+          "Canada: avoid non-essential travel to Ethiopia, but the city is left out of that. For Addis the advice is a high degree of caution, because of crime and protests that could turn violent.",
+          "Ireland: calls the city \"currently calm\", and asks for a high degree of caution.",
+        ],
+        links: [
+          { label: "UK travel advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia" },
+          { label: "US travel advisory for Ethiopia", url: "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html" },
+          { label: "Canada's travel advice for Ethiopia", url: "https://travel.gc.ca/destinations/ethiopia" },
+          { label: "Ireland's travel advice for Ethiopia", url: "https://www.ireland.ie/en/dfa/overseas-travel/advice/ethiopia/" },
+        ],
+      },
+      {
+        heading: "What is the real risk for a visitor?",
+        paragraphs: [
+          "Losing your phone. Ireland's advice says violent crime against foreigners is unusual, but that street robberies and muggings have gone up and can turn violent. Canada says assaults and burglaries in Addis happen most often after dark. The UK has reports of knifepoint robberies and of victims being choked unconscious.",
+          "There is also a terrorism threat across the country. The UK lists hotels, restaurants, markets, places of worship and festivals among the places that could be targeted. You can't plan that risk away, but you can stay out of large crowds and leave if something feels wrong.",
+          "We looked for recent police crime figures for the city and couldn't find any, so be wary of websites that give Addis an exact safety score.",
+        ],
+      },
+      {
+        heading: "Which areas need the most care?",
+        paragraphs: ["You'll probably visit some of these, and that's fine. Go in daylight, go with someone, and take a car between stops."],
+        bullets: [
+          "Bole Medhanealem, Bole Atlas and Meskel Square: the UK reports a rise in crime here and says not to travel alone if you can avoid it.",
+          "Entoto and the Yeka hills: same UK advice. In February 2026 the US embassy also warned of groups robbing walkers in Entoto Park with knives and rocks, and some victims were hurt.",
+          "Piassa, Merkato, Bole and Churchill Road: Ireland names these for bag snatching and pickpockets, especially as you get out of a taxi.",
+          "Bole Airport: watch your bags in the crowd outside, and at the security check on the way in.",
+        ],
+        links: [
+          { label: "Where to stay in Addis Ababa, area by area", url: "/guides/where-to-stay-addis-ababa" },
+          { label: "How to visit Merkato", url: "/guides/merkato-addis-ababa-market-guide" },
+          { label: "US embassy alert on Entoto Park, February 2026", url: "https://allafrica.com/stories/202602090195.html" },
+        ],
+      },
+      {
+        heading: "Can I still go to Entoto Park?",
+        paragraphs: ["Yes, but not alone and not on the empty trails. Go in the morning with a guide or a group, stay near the main gate, cafes and viewpoints, and have your driver wait. Leave jewellery and your good watch at the hotel. If you'd rather skip the hill, Friendship Park and Unity Park are in the middle of the city."],
+        links: [{ label: "Which Addis Ababa park to visit", url: "/guides/addis-ababa-parks-guide" }],
+      },
+      {
+        heading: "Can I walk around during the day?",
+        paragraphs: ["Yes, on busy streets. Bole, Kazanchis, Piassa and Arat Kilo are all places visitors explore on foot. Both Canada and Ireland warn about phones, so step into a shop or cafe to check your map or take a call. Canada also suggests facing the traffic as you walk and not wearing a bag strapped across your body, because thieves grab them from passing motorbikes and cars."],
+      },
+      {
+        heading: "Is it safe to go out at night?",
+        paragraphs: ["Yes, if you go by car, door to door. Ireland advises against walking alone after nightfall, and Canada says to avoid walking outside after dark. Book your ride from inside the restaurant or club, check the plate, and go home with the people you came with. Use an ATM in the daytime, inside a bank or hotel."],
+        links: [
+          { label: "Ethio-jazz and live music in Addis Ababa", url: "/guides/ethio-jazz-live-music-addis-ababa" },
+          { label: "Money in Ethiopia: cash, cards and ATMs", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" },
+        ],
+      },
+      {
+        heading: "What tricks should I look out for?",
+        paragraphs: ["Most start with someone getting close to you or your bag. A firm \"no, thank you\" and a few steps away usually ends it."],
+        bullets: [
+          "The spill: someone spits or spills something on you, then helps you clean up while a friend goes through your pockets.",
+          "The grab: a young person takes your arm, begs or pretends to be ill while another takes your phone.",
+          "The tray: a seller holds a tray of goods against you with one hand and checks your pocket with the other.",
+          "The new friend: a friendly stranger invites you to celebrate a \"special holiday\", then you get a huge bill for khat, a leaf people chew. Travellers on Wikivoyage describe this one. Ask the price of everything first.",
+          "The hidden passenger: Ireland reports thieves hiding in the back or boot of airport taxis to go through bags on the back seat. Sit in the back with your valuables beside you.",
+        ],
+      },
+      {
+        heading: "Are taxis safe?",
+        paragraphs: [
+          "Choose an app or a yellow taxi. The UK advises those over the blue and white ones, and says to leave the airport only in a car arranged by your hotel or travel company. Keep the doors locked, the windows up and your bag on the floor, because thieves reach into cars at traffic lights.",
+          "Traffic is a danger too. Accidents are common in Addis, and people on foot are often the ones hurt, so take your time crossing.",
+        ],
+        links: [{ label: "Getting around Addis Ababa: ride apps, taxis and light rail", url: "/guides/getting-around-addis-ababa" }],
+      },
+      {
+        heading: "Is Addis Ababa safe for women travelling alone?",
+        paragraphs: ["Many women do visit alone, but expect some unwanted attention. Canada says women on their own may face harassment and verbal abuse, and the UK mentions a number of cases of sexual harassment. Dress modestly, above all at churches, stay somewhere with staff at the door all night, and arrange cars for the evening. A guide for your first day makes the rest of the trip easier."],
+      },
+      {
+        heading: "Is it safe for LGBT+ travellers?",
+        paragraphs: ["The risk is serious. Same-sex acts are illegal, with prison sentences of up to 15 years according to the UK, which also says that hotels, bars and their guests in Addis have been targeted by the authorities. It calls Ethiopia dangerous for LGBT+ people even when they take precautions. Read the full advice before you decide."],
+        links: [{ label: "UK travel advice: laws and cultural differences", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+      },
+      {
+        heading: "What if the police stop me?",
+        paragraphs: [
+          "Stay calm, be polite and do what they ask. Checkpoints can appear on main roads in the city, mostly at night. Carry a paper copy of your passport photo page, your visa and your entry stamp. The UK warns that people thought to be Amhara, Tigrayan or Oromo may face closer checks, which matters if you're visiting family from abroad.",
+          "Don't photograph soldiers, military sites or the area around the Presidential Palace. Leave your drone at home, since you'd need official permission to fly it.",
+        ],
+      },
+      {
+        heading: "Are the Genna and Timkat crowds safe?",
+        paragraphs: ["Most people's worst problem will be a missing phone, but the UK does name Ethiopian Christmas on January 7 and Timkat among the dates when large crowds gather and could be a target. If you go, stand at the edge, know your way out, agree a meeting point, and take almost nothing with you. A local church is calmer than the biggest gatherings."],
+        links: [
+          { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" },
+          { label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
+        ],
+      },
+      {
+        heading: "Is it safe to leave the city?",
+        paragraphs: [
+          "That depends on the road, so check each place by name. The UK advises against all travel to Tigray and Amhara, which includes Lalibela, Gondar and the Simien Mountains. On December 23 it added West Arsi and the A7 road in East Shewa to the places it advises against for all but essential travel.",
+          "Closer to Addis, Bishoftu and its crater lakes are outside the UK warning if you stay within 10 km of the expressway. Go by day. Ireland discourages using the old A1 road to Bishoftu at night.",
+        ],
+        links: [
+          { label: "Day trips from Addis Ababa: where you can go right now", url: "/guides/day-trips-from-addis-ababa" },
+          { label: "UK travel advice: warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+        ],
+      },
+      {
+        heading: "What about health?",
+        paragraphs: ["Drink bottled or boiled water, and skip ice. Addis sits at around 2,400 metres, so take the first day slowly. That's too high for the malaria found lower down, but trips to lower areas are different, so ask a travel clinic before you leave. Private hospitals in Addis can handle minor problems and usually want a deposit first. Buy insurance that covers medical evacuation."],
+        links: [{ label: "Ethiopia travel requirements, including yellow fever", url: "/guides/ethiopia-travel-requirements" }],
+      },
+      {
+        heading: "Who do I call in an emergency?",
+        paragraphs: ["Save these before you land, along with your hotel's number. The person who answers may only speak Amharic, so ask hotel staff to call for you if you can."],
+        bullets: [
+          "Police: 911 according to the UK, 991 according to Canada. Save both.",
+          "Ambulance in Addis: 907.",
+          "Fire: 939.",
+          "Your embassy. The British one is +251 11 617 0100, and the American one is +251 11 130 7900.",
+        ],
+      },
+      {
+        heading: "What should I do if I'm robbed?",
+        paragraphs: ["Hand it over. Every government we checked that covers this says the same: don't fight back. Get to a hotel or a busy shop, then call the police, block your cards and lock your phone from another device. Ask for a written police report, because your insurer will want one. If your passport is gone, call your embassy."],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "UK FCDO: Ethiopia safety and security (checked December 28, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
+      { label: "UK FCDO: Ethiopia warnings and insurance (updated December 23, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      { label: "UK FCDO: Ethiopia health", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/health" },
+      { label: "UK FCDO: getting help in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/getting-help" },
+      { label: "Government of Canada: Ethiopia (updated October 29, 2026)", url: "https://travel.gc.ca/destinations/ethiopia" },
+      { label: "Ireland, Department of Foreign Affairs: Ethiopia (updated October 5, 2026)", url: "https://www.ireland.ie/en/dfa/overseas-travel/advice/ethiopia/" },
+      { label: "US State Department: Ethiopia travel advisory", url: "https://travel.state.gov/en/international-travel/travel-advisories/ethiopia.html" },
+      { label: "The Rio Times: is Ethiopia safe for expats in 2026 (quotes the US advisory of August 26)", url: "https://www.riotimesonline.com/is-ethiopia-safe-for-expats-2026/" },
+      { label: "US embassy security alert, February 6, 2026, via allAfrica", url: "https://allafrica.com/stories/202602090195.html" },
+      { label: "Wikivoyage: Addis Ababa, stay safe", url: "https://en.wikivoyage.org/wiki/Addis_Ababa" },
+    ],
+  },
+  {
     slug: "new-years-eve-addis-ababa",
     title: "New Year's Eve in Addis Ababa 2026: Parties and Tickets",
     description: "Where to go in Addis Ababa on December 31, 2026. NE-YO at the Sheraton, Maleek Berry at Addis Water Park, hotel concerts, jazz for 400 birr and free nights, with ticket prices and how to get home.",
@@ -596,6 +758,7 @@ export const travelGuides: TravelGuide[] = [
           "In practice, walk in daylight on busy streets, keep your phone out of sight near the road, and ask reception to call a car or book one on an app at night, even for a short trip. Leave your passport in the safe and carry a copy.",
         ],
         links: [
+          { label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" },
           { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
           { label: "Tankua's guide to getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" },
           { label: "Tankua's best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" },
@@ -635,7 +798,7 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     },
     publishedAt: "2026-12-22",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-28",
     readingMinutes: 6,
     intro: "For a first visit, go to Unity Park for history, Friendship Park for an evening by the lake, or Entoto Park for forest and views. Four big spaces also opened in 2026: Addis Sport Park, Arada Park, the Entoto to Kechene riverside and, on December 20, the 50-hectare Selam Park. Carry your ID to all of them.",
     sections: [
@@ -697,9 +860,10 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Entoto Park is the easy choice. It climbs the ridge north of the city to about 3,100 metres, with eucalyptus forest, marked paths, viewpoints and cafes. Go in the morning for the clearest view, and bring a warm layer. Sources disagree on whether foreign visitors pay to enter, with figures from nothing to 1,000 birr. Ziplines, go-karts and parking cost extra.",
           "Gullele Botanic Garden, in the north-west, is quieter and planted with native trees and shrubs. Ring first, because listings disagree about Sundays.",
-          "Stay on the busy paths and don't walk alone. UK travel advice names Entoto and the Yeka hills among the places in Addis where visitors should take care because of crime.",
+          "In February 2026 the US embassy warned of groups robbing walkers in Entoto Park with knives and rocks, so stay on the busy paths and don't walk alone here or at Gullele. UK travel advice names Entoto and the Yeka hills among the places in Addis where visitors should take care because of crime.",
         ],
         links: [
+          { label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" },
           { label: "Tankua outing: Entoto and Shiro Meda", url: "/weekend/outings/entoto-and-shiro-meda" },
           { label: "Tankua outing: Gullele Botanic Garden", url: "/weekend/outings/gullele-botanic-garden" },
           { label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
@@ -1366,7 +1530,7 @@ export const travelGuides: TravelGuide[] = [
           "In daytime, in busy areas, yes. Bole, Kazanchis, Piassa and Arat Kilo are easy to explore on foot, and recent road works have widened the pavements on several main roads. The city sits at about 2,355 metres, so hills tire you faster than you'd expect for the first few days.",
           "After dark, take a car, even for short distances. UK travel advice from December 3 describes rising crime in Addis. It names Bole Medhanealem, Bole Atlas and Meskel Square among the areas where you shouldn't walk alone if you can avoid it. Bag and phone snatching happens on foot and from cars stopped at traffic lights, so keep your phone out of sight near the road and your window up in traffic.",
         ],
-        links: [{ label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
+        links: [{ label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" }, { label: "UK safety advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
       },
       {
         heading: "Can I take a bajaj in Addis Ababa?",
@@ -1950,7 +2114,7 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY 2.0", url: "https://creativecommons.org/licenses/by/2.0/" },
     },
     publishedAt: "2026-12-01",
-    updatedAt: "2026-12-01",
+    updatedAt: "2026-12-28",
     readingMinutes: 8,
     intro: "With Lalibela and Gondar off the map this season, more visitors are spending their whole trip in Addis Ababa. You can still get out of the city. Within a few hours' drive there are crater lakes, a church cut into the rock, a field of carved standing stones, and a crater lake with a monastery on an island. This guide covers the day trips that current travel advice allows, how long each one takes, and which popular trips to skip for now.",
     advisory: {
@@ -1980,8 +2144,9 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "The Entoto hills rise above the north of Addis to more than 3,000 meters. Menelik II held court at Entoto before he founded Addis Ababa below it, and in 1889 he was crowned emperor at the church of Entoto Maryam. The church and its small museum are still there, along with Entoto Park's walking trails, cafes, and views back over the city.",
           "Go in the morning, when the air is clearest. It's colder up there than in the city, so bring a layer. On the way back down, stop in Shiro Meda, where weavers and shops sell handwoven scarves and traditional cotton clothing.",
+          "In February 2026 the US embassy warned of groups robbing walkers in Entoto Park with knives and rocks, so go with a guide or a group and keep to the busy paths.",
         ],
-        links: [{ label: "Tankua's Entoto and Shiro Meda outing", url: "/weekend/outings/entoto-and-shiro-meda" }],
+        links: [{ label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" }, { label: "Tankua's Entoto and Shiro Meda outing", url: "/weekend/outings/entoto-and-shiro-meda" }],
       },
       {
         heading: "Bishoftu: crater lakes on the expressway",
@@ -2793,7 +2958,7 @@ export const travelGuides: TravelGuide[] = [
     image: "/images/pexels-fanuel-33019023.jpg",
     imageAlt: "A busy modern avenue in Addis Ababa after rain",
     publishedAt: "2026-10-01",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-28",
     readingMinutes: 8,
     intro: "The best things to do in Addis Ababa are the National Museum, where a cast of the 3.2-million-year-old Lucy skeleton is on display, Unity Park in the old palace grounds, the view from Entoto, the Red Terror Martyrs' Memorial Museum, Holy Trinity Cathedral and the Adwa Victory Memorial. Group them by area, because traffic between neighbourhoods can take an hour.",
     sections: [
@@ -2855,8 +3020,9 @@ export const travelGuides: TravelGuide[] = [
         heading: "Where can I get a view over Addis Ababa?",
         paragraphs: [
           "Mount Entoto rises north of the city to over 3,000 metres. Entoto Park has walking paths, viewpoints and cafes, and nearby are the Entoto Maryam church and Menelik II's first palace. Go in the morning, when the air is clearer, and bring a warm layer, because it's noticeably colder than the city.",
+          "In February 2026 the US embassy warned of groups robbing walkers in Entoto Park with knives and rocks, so go with a guide or a group and stay near the cafes and viewpoints.",
         ],
-        links: [{ label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }, { label: "Tankua's guide to Addis Ababa parks", url: "/guides/addis-ababa-parks-guide" }],
+        links: [{ label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" }, { label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }, { label: "Tankua's guide to Addis Ababa parks", url: "/guides/addis-ababa-parks-guide" }],
       },
       {
         heading: "What should I eat and drink in Addis Ababa?",
@@ -3013,7 +3179,7 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
     },
     publishedAt: "2026-09-29",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-28",
     readingMinutes: 7,
     intro: "For a first week in Ethiopia while Lalibela, Gondar and the Simien Mountains are under travel warnings, spend three days in Addis Ababa, fly to Dire Dawa for two nights in the walled city of Harar, then finish with a day at the Bishoftu crater lakes. It needs two domestic flights and no long drives.",
     advisory: { checkedAt: "2026-12-16", text: "This route avoids Amhara and Tigray, where the UK advises against all travel and the US says not to travel. Harar, Dire Dawa, Arba Minch and the Bishoftu expressway are outside current UK warnings. Bishoftu sits in East Shewa, where the UK makes an exception for the expressway, so travel there on the expressway only. Check the advice again before you book.", links: northAdvisoryLinks },
@@ -3050,9 +3216,9 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Day 3: where can I see the city from above?",
         paragraphs: [
-          "Go up Mount Entoto in the morning for the view and the paths in Entoto Park. In the afternoon, head to Piassa for the Adwa Victory Memorial, St George's Cathedral and coffee at Tomoca. In the evening, hear live music at Fendika, now at the Hyatt Regency on Meskel Square.",
+          "Go up Mount Entoto in the morning for the view and the paths in Entoto Park. Go with a guide or a group, because walkers have been robbed there. In the afternoon, head to Piassa for the Adwa Victory Memorial, St George's Cathedral and coffee at Tomoca. In the evening, hear live music at Fendika, now at the Hyatt Regency on Meskel Square.",
         ],
-        links: [{ label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }],
+        links: [{ label: "Is Addis Ababa safe? What visitors need to know", url: "/guides/is-addis-ababa-safe" }, { label: "Entoto views and Shiro Meda textiles", url: "/weekend/outings/entoto-and-shiro-meda" }],
       },
       {
         heading: "Days 4 and 5: how do I fit in Harar?",
