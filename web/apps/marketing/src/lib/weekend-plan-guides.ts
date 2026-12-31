@@ -44,7 +44,7 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
         heading: "What can I buy at Shiro Meda?",
         paragraphs: [
           "Stalls along Entoto Road sell netela shawls, habesha kemis dresses and gabi blankets, many woven from shemma cotton. The Reporter put habesha kemis between 3,000 and 10,000 birr, depending on the design and the cloth.",
-          "Hand-woven pieces take days to make and cost more than machine-embroidered ones, which look flatter up close. Compare a few stalls before you buy. The market is busiest in the weeks before Timkat and Enkutatash.",
+          "Hand-woven pieces take days to make and cost more than machine-embroidered ones, which look flatter up close. Compare a few stalls before you buy. The market is busiest in the weeks before Timket and Enkutatash.",
         ],
       },
       {
@@ -57,7 +57,7 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
     sources: [
       { label: "Tankua's guide: is Addis Ababa safe?", url: "/guides/is-addis-ababa-safe" },
       { label: "The Reporter: habesha kemis prices", url: "https://www.thereporterethiopia.com/8619/" },
-      { label: "Tankua's guide to what to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+      { label: "Tankua's guide to what to wear for Genna and Timket", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
     ],
     checkedAt,
   },
@@ -69,7 +69,7 @@ export const weekendPlanGuides: Record<string, WeekendPlanGuide> = {
         heading: "Where is Lucy in the National Museum?",
         paragraphs: [
           "Lucy is in the palaeontology gallery in the basement. The skeleton on show is a cast, and the original bones are kept in the museum's vault. Upper floors cover Ethiopian history, royal objects and modern art.",
-          "Guides report opening hours of about 8:30 to 17:30, with shorter weekend hours in some listings. The museum closes for Genna, Timkat and Meskel.",
+          "Guides report opening hours of about 8:30 to 17:30, with shorter weekend hours in some listings. The museum closes for Genna, Timket and Meskel.",
         ],
       },
       {

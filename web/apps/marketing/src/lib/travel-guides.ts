@@ -31,7 +31,7 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "is-addis-ababa-safe",
     title: "Is Addis Ababa Safe? What Visitors Need to Know in 2027",
-    description: "Is Addis Ababa safe to visit right now? What UK, US, Canadian and Irish travel advice says, which areas need care, common street tricks, taxis, solo women, Genna and Timkat crowds, and who to call.",
+    description: "Is Addis Ababa safe to visit right now? What UK, US, Canadian and Irish travel advice says, which areas need care, common street tricks, taxis, solo women, Genna and Timket crowds, and who to call.",
     category: "Travel planning",
     location: "Addis Ababa",
     image: "/images/churchill-avenue-addis-ababa-street.jpg",
@@ -138,11 +138,11 @@ export const travelGuides: TravelGuide[] = [
         ],
       },
       {
-        heading: "Are the Genna and Timkat crowds safe?",
-        paragraphs: ["Most people's worst problem will be a missing phone, but the UK does name Ethiopian Christmas on January 7 and Timkat among the dates when large crowds gather and could be a target. If you go, stand at the edge, know your way out, agree a meeting point, and take almost nothing with you. A local church is calmer than the biggest gatherings."],
+        heading: "Are the Genna and Timket crowds safe?",
+        paragraphs: ["Most people's worst problem will be a missing phone, but the UK does name Ethiopian Christmas on January 7 and Timket among the dates when large crowds gather and could be a target. If you go, stand at the edge, know your way out, agree a meeting point, and take almost nothing with you. A local church is calmer than the biggest gatherings."],
         links: [
           { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" },
-          { label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
+          { label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
         ],
       },
       {
@@ -337,12 +337,12 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "timkat-addis-ababa-jan-meda",
-    title: "Timkat in Addis Ababa 2027: Jan Meda Hour by Hour",
-    description: "How to see Timkat (Timket), Ethiopian Epiphany, in Addis Ababa on January 18 to 20, 2027. What happens when, whether to go to Jan Meda or a local procession, road closures, what to bring and how to stay safe.",
+    title: "Timket in Addis Ababa 2027: Jan Meda Hour by Hour",
+    description: "How to see Timket, Ethiopian Epiphany, in Addis Ababa on January 18 to 20, 2027. What happens when, whether to go to Jan Meda or a local procession, road closures, what to bring and how to stay safe.",
     category: "Culture",
     location: "Addis Ababa",
     image: "/images/timkat-tabots-jan-meda.jpg",
-    imageAlt: "Priests at Jan Meda in Addis Ababa carrying tabots on their heads, wrapped in dark red and gold cloth, under white and gold umbrellas during Timkat",
+    imageAlt: "Priests at Jan Meda in Addis Ababa carrying tabots on their heads, wrapped in dark red and gold cloth, under white and gold umbrellas during Timket",
     imageCredit: {
       label: "Photo by Jean Rebiffé, Wikimedia Commons, January 19, 2015, cropped",
       url: "https://commons.wikimedia.org/wiki/File:Priests_carring_Tabots_for_Timkat_(25549852544).jpg",
@@ -351,7 +351,7 @@ export const travelGuides: TravelGuide[] = [
     publishedAt: "2026-12-25",
     updatedAt: "2026-12-25",
     readingMinutes: 6,
-    intro: "Timkat, Ethiopian Epiphany, is on Tuesday, January 19, 2027. The processions start the afternoon before, on Monday, January 18, and the biggest gathering in Addis Ababa is at Jan Meda, a large field in the north of the city. It's free and visitors are welcome. If you only have time for one part, watch a procession on Monday afternoon. You'll see the colour and the singing without the dawn crowds.",
+    intro: "Timket, Ethiopian Epiphany, is on Tuesday, January 19, 2027. The processions start the afternoon before, on Monday, January 18, and the biggest gathering in Addis Ababa is at Jan Meda, a large field in the north of the city. It's free and visitors are welcome. If you only have time for one part, watch a procession on Monday afternoon. You'll see the colour and the singing without the dawn crowds.",
     sections: [
       {
         heading: "What happens hour by hour?",
@@ -366,10 +366,10 @@ export const travelGuides: TravelGuide[] = [
         ],
       },
       {
-        heading: "What is Timkat about?",
+        heading: "What is Timket about?",
         paragraphs: [
           "It marks the baptism of Jesus in the River Jordan. Ketera means blocking the flow of water, because people used to dam a stream to make a pool for the blessing.",
-          "The tabot is a replica of the Ark of the Covenant, and every Orthodox church keeps one in its inner sanctuary. You won't see the tabot itself, only the rich cloth around it as a priest carries it on his head. UNESCO added Timkat to its list of living heritage in 2019. You'll also see it spelled Timket or Temket.",
+          "The tabot is a replica of the Ark of the Covenant, and every Orthodox church keeps one in its inner sanctuary. You won't see the tabot itself, only the rich cloth around it as a priest carries it on his head. UNESCO added Timket to its list of living heritage in 2019. You'll also see it spelled Timkat or Temket.",
         ],
         links: [{ label: "UNESCO: Ethiopian Epiphany", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" }],
       },
@@ -415,7 +415,7 @@ export const travelGuides: TravelGuide[] = [
           "Nothing in camouflage. It's illegal for civilians to wear in Ethiopia.",
         ],
         links: [
-          { label: "What to wear for Genna and Timkat, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "What to wear for Genna and Timket, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
           { label: "Addis Ababa weather in January", url: "/guides/addis-ababa-weather-december-january" },
         ],
       },
@@ -434,7 +434,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Is it safe to go?",
         paragraphs: [
-          "Know the official advice before you decide. The UK names Timkat as a day of large crowds, tells travellers to stay away from large gatherings, and says attacks could happen at religious events and public holidays. Jan Meda is exactly that kind of crowd. A small local procession is the lower-risk choice.",
+          "Know the official advice before you decide. The UK names Timket as a day of large crowds, tells travellers to stay away from large gatherings, and says attacks could happen at religious events and public holidays. Jan Meda is exactly that kind of crowd. A small local procession is the lower-risk choice.",
           "Pickpockets work the crowds too. If you go:",
         ],
         bullets: [
@@ -446,7 +446,7 @@ export const travelGuides: TravelGuide[] = [
         links: [{ label: "UK travel advice: safety and security in Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
       },
       {
-        heading: "What's closed for Timkat?",
+        heading: "What's closed for Timket?",
         paragraphs: [
           "Tuesday, January 19 is a public holiday. Banks, offices, schools and many shops close, and the National Museum, where Lucy is, shuts for big Orthodox holidays. See the museums on Sunday, or later in the week.",
           "Monday isn't a public holiday, but traffic slows from the afternoon as the processions set out. Get cash and run your errands in the morning.",
@@ -460,12 +460,12 @@ export const travelGuides: TravelGuide[] = [
       },
       {
         heading: "Should I go to Gondar instead?",
-        paragraphs: ["Not this year. Gondar's old royal pool is the most famous place for Timkat, but it's in Amhara region, where the UK advises against all travel. Lalibela is in Amhara too. Addis is the one to plan around for 2027."],
-        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        paragraphs: ["Not this year. Gondar's old royal pool is the most famous place for Timket, but it's in Amhara region, where the UK advises against all travel. Lalibela is in Amhara too. Addis is the one to plan around for 2027."],
+        links: [{ label: "Genna and Timket 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "How do I ask about times?",
-        paragraphs: ["Carefully, because the Ethiopian clock runs six hours apart from yours. \"Four o'clock\" in the morning means 10:00, and \"eleven o'clock\" at night can mean 5:00, before sunrise. Always ask whether it's Ethiopian or international time. In the Ethiopian calendar, Timkat is Tir 11."],
+        paragraphs: ["Carefully, because the Ethiopian clock runs six hours apart from yours. \"Four o'clock\" in the morning means 10:00, and \"eleven o'clock\" at night can mean 5:00, before sunrise. Always ask whether it's Ethiopian or international time. In the Ethiopian calendar, Timket is Tir 11."],
         links: [{ label: "Tankua's guide to the Ethiopian calendar and time", url: "/guides/ethiopian-calendar-and-time-guide" }],
       },
     ],
@@ -475,9 +475,9 @@ export const travelGuides: TravelGuide[] = [
       { label: "Addis Today: Timket 2027 guide, updated December 22, 2026", url: "https://addistoday.com/pages/blog/your-complete-guide-to-timket-in-addis-2026/" },
       { label: "Borkena: Timket at Jan Meda, January 2026", url: "https://borkena.com/2026/01/19/ethiopia-epiphany-timket-celebrated-across-ethiopia/" },
       { label: "ENA: Ketera at Jan Meda, January 2026", url: "https://www.ena.et/web/eng/w/eng_8142622" },
-      { label: "The Rio Times: Timkat 2027 guide", url: "https://www.riotimesonline.com/timkat-2027-addis-ababa-guide-2026/" },
+      { label: "The Rio Times: Timket 2027 guide", url: "https://www.riotimesonline.com/timkat-2027-addis-ababa-guide-2026/" },
       { label: "Explore Addis: festivals in Addis Ababa", url: "https://explore-addis.com/festivals/" },
-      { label: "Vatican News: Timkat and the tabot, January 2026", url: "https://www.vaticannews.va/en/church/news/2026-01/news-from-the-orient-ethiopia-eritrea-timkat.html" },
+      { label: "Vatican News: Timket and the tabot, January 2026", url: "https://www.vaticannews.va/en/church/news/2026-01/news-from-the-orient-ethiopia-eritrea-timkat.html" },
       { label: "UK FCDO: Ethiopia safety and security (checked December 25, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" },
       { label: "UK FCDO: Ethiopia warnings and insurance", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
     ],
@@ -546,7 +546,7 @@ export const travelGuides: TravelGuide[] = [
           "You'll be standing outside on a cold highland night, so put a proper warm layer underneath. Wear thick socks and shoes that slip off easily.",
         ],
         links: [
-          { label: "What to wear for Genna and Timkat, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "What to wear for Genna and Timket, and where to buy it", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
           { label: "Addis Ababa weather in January", url: "/guides/addis-ababa-weather-december-january" },
         ],
       },
@@ -614,9 +614,9 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Should I go to Lalibela for Genna instead?",
         paragraphs: [
-          "Not this year. Lalibela has the most famous Genna in the country, but it's in Amhara region, where the UK advises against all travel. Addis gives you the same night service without that risk, and Timkat follows on January 19.",
+          "Not this year. Lalibela has the most famous Genna in the country, but it's in Amhara region, where the UK advises against all travel. Addis gives you the same night service without that risk, and Timket follows on January 19.",
         ],
-        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timket 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
     ],
     relatedTourQuery: "Addis Ababa",
@@ -725,12 +725,12 @@ export const travelGuides: TravelGuide[] = [
         heading: "When do hotels fill up?",
         paragraphs: ["Book early if your dates touch any of these."],
         bullets: [
-          "Genna on January 7 and Timkat on January 19, when families come home from abroad.",
+          "Genna on January 7 and Timket on January 19, when families come home from abroad.",
           "The African Union summit, usually in February. In 2026 it was on February 14 and 15. We couldn't find confirmed dates for 2027.",
           "Meskel, in late September.",
           "COP32, the UN climate conference, from November 8 to 19, 2027. The city expects more than 80,000 visitors and has about 25,000 beds today.",
         ],
-        links: [{ label: "Genna and Timkat 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Genna and Timket 2027: planning holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "Are any well-known hotels closing or being renovated?",
@@ -991,7 +991,7 @@ export const travelGuides: TravelGuide[] = [
           "Go on a weekday morning, from about 8:00 to 11:00. Shops are open, the light is good, and you'll be out before the afternoon. Two hours is plenty for a first visit.",
           "Expect bigger crowds in the days before Genna on January 7, as families shop for the holiday. For an easier visit, go before the new year or wait until the holiday has passed.",
         ],
-        links: [{ label: "Tankua's guide to Genna and Timkat 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Tankua's guide to Genna and Timket 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "Is Merkato safe for tourists?",
@@ -1401,7 +1401,7 @@ export const travelGuides: TravelGuide[] = [
         bullets: [
           "Where: King George VI Street, Arat Kilo. Tell the driver \"National Museum, Arat Kilo\".",
           "Hours: about 8:30 to 17:30 on weekdays, sometimes 9:00 to 17:00 at weekends. Some listings say it closes on Mondays, so check before you go.",
-          "Holidays: closed on big Orthodox holidays, including Genna on January 7 and Timkat on January 19, 2027.",
+          "Holidays: closed on big Orthodox holidays, including Genna on January 7 and Timket on January 19, 2027.",
           "Tickets: cash birr at the gate. Foreign visitors pay more than Ethiopians, and recent guides give figures from about 100 to 300 birr. Bring small notes.",
           "Time: 90 minutes for the fossils and one more floor, three hours for everything.",
           "Photos and guides: ask at the desk whether you need a photo permit. Guides sometimes wait at the entrance, so agree the fee first.",
@@ -1636,7 +1636,7 @@ export const travelGuides: TravelGuide[] = [
           "No. Coverage is good in Addis Ababa and most larger towns, weaker on rural roads and in the mountains, and patchy or missing in much of the Simien and the Danakil. Download offline maps and your booking details before you leave a city.",
           "The government also cuts mobile and internet service in some regions. Since February 2, 2026, mobile and internet service has been cut in several zones of Amhara, and monitoring groups recorded outages there into October. If travel advice for the north changes, expect your phone to work only in some towns there. Tell your family how you'll check in, and agree on a time when they shouldn't worry.",
         ],
-        links: [{ label: "Tankua's guide to Genna and Timkat travel this season", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Tankua's guide to Genna and Timket travel this season", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "What apps should I set up for Ethiopia?",
@@ -1734,13 +1734,13 @@ export const travelGuides: TravelGuide[] = [
         ],
       },
       {
-        heading: "How much cash should I carry for Genna and Timkat?",
+        heading: "How much cash should I carry for Genna and Timket?",
         paragraphs: [
-          "Get your birr before the holidays. Genna on January 7 and Timkat on January 19 are public holidays, so banks close, and ATMs near busy areas can empty fast.",
+          "Get your birr before the holidays. Genna on January 7 and Timket on January 19 are public holidays, so banks close, and ATMs near busy areas can empty fast.",
           "Small notes help at church gates, coffee stalls and markets. Ask for 50 and 100 birr notes when you change money, and keep a stack of them separate from the larger notes.",
         ],
         links: [
-          { label: "Genna and Timkat 2027: dates and holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" },
+          { label: "Genna and Timket 2027: dates and holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" },
           { label: "Can you leave Addis Ababa airport during a layover?", url: "/guides/addis-ababa-airport-layover" },
         ],
       },
@@ -1760,7 +1760,7 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "addis-ababa-weather-december-january",
     title: "Addis Ababa Weather in December and January: Warm Days, Cold Nights",
-    description: "Addis Ababa averages 23 to 24 °C by day and 7 to 9 °C at night in December and January, with rain on one to three days a month. What that means for Genna, Timkat, the sun and your bag.",
+    description: "Addis Ababa averages 23 to 24 °C by day and 7 to 9 °C at night in December and January, with rain on one to three days a month. What that means for Genna, Timket, the sun and your bag.",
     category: "Travel planning",
     location: "Addis Ababa",
     image: "/images/addis-ababa-from-entoto-january.jpg",
@@ -1791,14 +1791,14 @@ export const travelGuides: TravelGuide[] = [
         ],
       },
       {
-        heading: "How cold is it at the Genna vigil and at Timkat?",
+        heading: "How cold is it at the Genna vigil and at Timket?",
         paragraphs: [
-          "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Both fall in the coldest hours of the day, so plan for the January low of about 9 °C, and colder if you stand outside a church for hours.",
+          "Genna services run through the night of January 6, and Timket starts at dawn on January 19. Both fall in the coldest hours of the day, so plan for the January low of about 9 °C, and colder if you stand outside a church for hours.",
           "This is what the gabi is for. It's a thick, four-layer cotton shawl, and it's warm enough for a night vigil. Wear socks you're happy to stand in, because you'll take your shoes off at the church door.",
         ],
         links: [
-          { label: "What to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
-          { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" },
+          { label: "What to wear for Genna and Timket", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "Genna and Timket dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" },
         ],
       },
       {
@@ -1820,7 +1820,7 @@ export const travelGuides: TravelGuide[] = [
         heading: "What should I pack for Addis Ababa in December and January?",
         paragraphs: ["Pack for two seasons in one day. This list covers both."],
         bullets: [
-          "A fleece or sweater for every evening, and a proper jacket if you'll be out for the Genna vigil or Timkat dawn.",
+          "A fleece or sweater for every evening, and a proper jacket if you'll be out for the Genna vigil or Timket dawn.",
           "T-shirts and light layers for the afternoon.",
           "Sunscreen, a hat and sunglasses for the hours around midday.",
           "Lip balm and moisturiser for the dry air.",
@@ -1831,7 +1831,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Is December or January a good time to visit Addis Ababa?",
         paragraphs: [
-          "For weather, yes. You get dry roads, clear afternoons and long hours of sun, which suit walking the city and day trips out of it. The cost is the cold evenings, and a city full of people travelling for Genna and Timkat.",
+          "For weather, yes. You get dry roads, clear afternoons and long hours of sun, which suit walking the city and day trips out of it. The cost is the cold evenings, and a city full of people travelling for Genna and Timket.",
           "If you're coming for the holidays, book rooms and transport early. The holiday guide has the 2027 dates and what to plan around.",
         ],
         links: [{ label: "Best time to visit Ethiopia, month by month", url: "/guides/best-time-to-visit-ethiopia" }],
@@ -1847,8 +1847,8 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "what-to-wear-genna-timkat-shiro-meda",
-    title: "What to Wear for Genna and Timkat, and Buying It at Shiro Meda",
-    description: "A white netela over modest clothes is enough for Genna and Timkat. What the shawls and dresses are called, what Shiro Meda charged this year, and how to spot a printed border.",
+    title: "What to Wear for Genna and Timket, and Buying It at Shiro Meda",
+    description: "A white netela over modest clothes is enough for Genna and Timket. What the shawls and dresses are called, what Shiro Meda charged this year, and how to spot a printed border.",
     category: "Culture",
     location: "Addis Ababa",
     image: "/images/shiro-meda-clothing-market.jpg",
@@ -1861,16 +1861,16 @@ export const travelGuides: TravelGuide[] = [
     publishedAt: "2026-12-06",
     updatedAt: "2026-12-06",
     readingMinutes: 5,
-    intro: "For Genna on January 7 and Timkat on January 19, wear long sleeves and long trousers or a skirt, and put a white netela over your shoulders. That's enough to blend in at a church in Addis Ababa. If you want the full outfit, buy it at Shiro Meda, the clothing market on Entoto Road, before the holiday rush.",
+    intro: "For Genna on January 7 and Timket on January 19, wear long sleeves and long trousers or a skirt, and put a white netela over your shoulders. That's enough to blend in at a church in Addis Ababa. If you want the full outfit, buy it at Shiro Meda, the clothing market on Entoto Road, before the holiday rush.",
     sections: [
       {
-        heading: "What should a visitor wear to Genna or Timkat?",
+        heading: "What should a visitor wear to Genna or Timket?",
         paragraphs: [
           "Wear white if you can, and cover your shoulders and knees. Most people at the services wear a netela, a thin white cotton shawl with a coloured border at each end, over their usual clothes. You can do the same.",
-          "Genna services run through the night of January 6, and Timkat starts at dawn on January 19. Addis is cold at those hours, so wear a warm layer under the shawl. You'll take your shoes off at the church door, so wear thick socks and shoes you can slip off in a second.",
+          "Genna services run through the night of January 6, and Timket starts at dawn on January 19. Addis is cold at those hours, so wear a warm layer under the shawl. You'll take your shoes off at the church door, so wear thick socks and shoes you can slip off in a second.",
           "Women usually cover their hair inside a church. Pulling the netela up over your head does that.",
         ],
-        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timket dates and plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "What are the clothes called?",
@@ -1925,7 +1925,7 @@ export const travelGuides: TravelGuide[] = [
       { label: "AFP via Legit.ng: Ethiopia's weavers struggle to keep garment tradition alive (October 15, 2025)", url: "https://www.legit.ng/business-economy/economy/1678654-ethiopias-weavers-struggle-garment-tradition-alive/" },
       { label: "The Reporter: Habesha kemis, the age-old holiday attire (2019)", url: "https://www.thereporterethiopia.com/8619/" },
       { label: "Wikipedia: Clothing in Ethiopia", url: "https://en.wikipedia.org/wiki/Clothing_in_Ethiopia" },
-      { label: "Wild Junket: Timkat in Ethiopia", url: "https://www.wildjunket.com/timkat-in-ethiopia/" },
+      { label: "Wild Junket: Timket in Ethiopia", url: "https://www.wildjunket.com/timkat-in-ethiopia/" },
     ],
   },
   {
@@ -1950,7 +1950,7 @@ export const travelGuides: TravelGuide[] = [
         heading: "Is December 25 a holiday in Ethiopia?",
         paragraphs: [
           "No. The public holiday is Genna, on Thursday, January 7, 2027. On the Ethiopian calendar, December 25 is Tahsas 16, 2019.",
-          "Expect a working Friday, with exceptions. Some embassies close: Norway's lists both December 25 and January 1, plus Genna and Timkat. If you need a consulate that week, check its own calendar before you go.",
+          "Expect a working Friday, with exceptions. Some embassies close: Norway's lists both December 25 and January 1, plus Genna and Timket. If you need a consulate that week, check its own calendar before you go.",
         ],
         links: [{ label: "How the Ethiopian calendar works", url: "/guides/ethiopian-calendar-and-time-guide" }],
       },
@@ -2005,7 +2005,7 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Yes, if your dates can move. The main services are on the night of January 6. The weeks before have their own shopping. At last season's bazaar in the Addis Ababa Exhibition Center, a small table tree cost about 2,000 birr and a large imported one up to 110,000.",
         ],
-        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timkat plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }, { label: "Genna and Timket plans for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
     ],
     relatedTourQuery: "Addis Ababa",
@@ -2048,7 +2048,7 @@ export const travelGuides: TravelGuide[] = [
           "You'll see it called a 40-day, 43-day, or 44-day fast. Counting every day from Hidar 15 through Tahsas 28 gives 44. Many people say 40.",
           "Some people also eat and drink nothing until 3 p.m. Others drop animal products and keep normal mealtimes. Ask before you arrange to eat together.",
         ],
-        links: [{ label: "Genna and Timkat dates for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Genna and Timket dates for 2027", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "What should I order?",
@@ -2218,12 +2218,12 @@ export const travelGuides: TravelGuide[] = [
   },
   {
     slug: "genna-timkat-2027-holiday-travel",
-    title: "Genna and Timkat 2027: Planning Holiday Travel While the North Is Off Limits",
-    description: "Dates for the fast, Genna, and Timkat in 2026-27, what current travel advice means for Lalibela and Gondar, and how to spend the holidays in Addis Ababa instead.",
+    title: "Genna and Timket 2027: Planning Holiday Travel While the North Is Off Limits",
+    description: "Dates for the fast, Genna, and Timket in 2026-27, what current travel advice means for Lalibela and Gondar, and how to spend the holidays in Addis Ababa instead.",
     category: "Travel planning",
     location: "Addis Ababa",
     image: "/images/ethiopian-timkat-addis-ababa.jpg",
-    imageAlt: "Orthodox priests hold an icon of Saint Mary beneath ceremonial umbrellas during Timkat in Addis Ababa",
+    imageAlt: "Orthodox priests hold an icon of Saint Mary beneath ceremonial umbrellas during Timket in Addis Ababa",
     imageCredit: {
       label: "Photo by Jean Rebiffé, Wikimedia Commons, resized",
       url: "https://commons.wikimedia.org/wiki/File:Celebrating_Timkat_in_Ethiopia.jpg",
@@ -2232,13 +2232,13 @@ export const travelGuides: TravelGuide[] = [
     publishedAt: "2026-11-27",
     updatedAt: "2026-11-27",
     readingMinutes: 8,
-    intro: "December and January are when most people travel to Ethiopia, and when many in the diaspora come home. This year the usual plan of Christmas in Lalibela and Timkat in Gondar doesn't work. The UK and Irish governments advise against all travel to Amhara, the region that includes both towns. The holidays are still worth the trip. This guide covers the dates, what has changed in the north, and how to spend Genna and Timkat in Addis Ababa.",
+    intro: "December and January are when most people travel to Ethiopia, and when many in the diaspora come home. This year the usual plan of Christmas in Lalibela and Timket in Gondar doesn't work. The UK and Irish governments advise against all travel to Amhara, the region that includes both towns. The holidays are still worth the trip. This guide covers the dates, what has changed in the north, and how to spend Genna and Timket in Addis Ababa.",
     sections: [
       {
         heading: "What are the holiday dates this season?",
         paragraphs: [
-          "The Advent fast, Tsome Nebiyat, began on November 24, 2026 and runs until Genna eve. Ethiopian Christmas, Genna, falls on Thursday, January 7, 2027, and the main services take place through the night of January 6. Ketera, the eve of Timkat, is Monday, January 18. Timkat itself is Tuesday, January 19.",
-          "These dates follow the Ethiopian Orthodox calendar. In some years Genna and Timkat move by a day. They don't move for 2026-27, but confirm with your hotel or a local church before you book a flight around a single service. If the calendar conversion is new to you, our calendar guide explains it.",
+          "The Advent fast, Tsome Nebiyat, began on November 24, 2026 and runs until Genna eve. Ethiopian Christmas, Genna, falls on Thursday, January 7, 2027, and the main services take place through the night of January 6. Ketera, the eve of Timket, is Monday, January 18. Timket itself is Tuesday, January 19.",
+          "These dates follow the Ethiopian Orthodox calendar. In some years Genna and Timket move by a day. They don't move for 2026-27, but confirm with your hotel or a local church before you book a flight around a single service. If the calendar conversion is new to you, our calendar guide explains it.",
         ],
         bullets: [
           "Advent fast: November 24, 2026 to January 6, 2027",
@@ -2246,7 +2246,7 @@ export const travelGuides: TravelGuide[] = [
           "Genna eve services: night of January 6",
           "Genna, a public holiday: Thursday, January 7",
           "Ketera processions: Monday, January 18, from early afternoon",
-          "Timkat: Tuesday, January 19, starting at dawn",
+          "Timket: Tuesday, January 19, starting at dawn",
         ],
         links: [{ label: "Tankua's Ethiopian calendar guide", url: "/guides/ethiopian-calendar-and-time-guide" }],
       },
@@ -2286,14 +2286,14 @@ export const travelGuides: TravelGuide[] = [
         links: [{ label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" }],
       },
       {
-        heading: "How do I see Timkat in Addis Ababa?",
+        heading: "How do I see Timket in Addis Ababa?",
         paragraphs: [
-          "Timkat is the easier festival to watch as a visitor because most of it happens outdoors. On Ketera, January 18, each church's tabot is carried through the streets from early afternoon. Priests walk under embroidered umbrellas while people sing, drum, and dance alongside them. In Addis, many processions go to Jan Meda, which has hosted Timkat for more than a century. The tabots stay there overnight.",
+          "Timket is the easier festival to watch as a visitor because most of it happens outdoors. On Ketera, January 18, each church's tabot is carried through the streets from early afternoon. Priests walk under embroidered umbrellas while people sing, drum, and dance alongside them. In Addis, many processions go to Jan Meda, which has hosted Timket for more than a century. The tabots stay there overnight.",
           "Before dawn on January 19, the clergy bless the water and sprinkle the crowd. The tabots are carried back to their churches later that morning. Some parishes return their tabot a day later, so you may still see processions on January 20.",
-          "You don't have to be at Jan Meda to see Timkat. Every parish holds a procession, so the street outside your hotel may be the best spot you'll find. Jan Meda gets very crowded on the main morning and pickpocketing is common there. If you go, arrive early, stay near the edge, and don't step into the path of a procession or a tabot.",
+          "You don't have to be at Jan Meda to see Timket. Every parish holds a procession, so the street outside your hotel may be the best spot you'll find. Jan Meda gets very crowded on the main morning and pickpocketing is common there. If you go, arrive early, stay near the edge, and don't step into the path of a procession or a tabot.",
         ],
         links: [
-          { label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
+          { label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" },
           { label: "UNESCO: Ethiopian Epiphany", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" },
           { label: "Tankua's festivals guide", url: "/guides/ethiopian-festivals-travel-guide" },
         ],
@@ -2301,7 +2301,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "Is it safe to join the holiday crowds?",
         paragraphs: [
-          "The UK names Genna and Timkat as days with large crowds and advises visitors to avoid large gatherings. It also warns that attacks can happen at religious events and public holidays. That doesn't mean you have to stay in your hotel, but it is a good reason to keep your plans modest.",
+          "The UK names Genna and Timket as days with large crowds and advises visitors to avoid large gatherings. It also warns that attacks can happen at religious events and public holidays. That doesn't mean you have to stay in your hotel, but it is a good reason to keep your plans modest.",
           "A small church instead of the biggest venue, a spot on the edge of a procession, and a known way home lower your risk without making you miss the holiday. Avoid demonstrations, follow police directions, and leave if a crowd starts to push.",
         ],
         links: [{ label: "UK travel advice: safety and security", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/safety-and-security" }],
@@ -2459,7 +2459,7 @@ export const travelGuides: TravelGuide[] = [
         heading: "The month names you are most likely to see",
         paragraphs: [
           "The year begins with Meskerem, followed by Tikimt, Hidar, Tahsas, Tir, Yekatit, Megabit, Miyazya, Ginbot, Sene, Hamle, Nehase, and Pagume. English spellings vary because names are transliterated from Ethiopian scripts. Yekatit may appear as Yakatit, for example, without referring to a different month.",
-          "Visitors most often meet these names on festival announcements, museum notices, receipts, official paperwork, and event posters. Meskerem is especially visible around New Year and Meskel; Tir appears around Timkat. Recognising the name is useful even when you still need help converting the date.",
+          "Visitors most often meet these names on festival announcements, museum notices, receipts, official paperwork, and event posters. Meskerem is especially visible around New Year and Meskel; Tir appears around Timket. Recognising the name is useful even when you still need help converting the date.",
           "A simple mental anchor is more useful than memorising 13 conversion ranges: Meskerem begins around September 11, and every full Ethiopian month after it lasts exactly 30 days. Ask a person or trusted converter for the final date rather than doing high-stakes arithmetic at a check-in desk.",
         ],
       },
@@ -2843,11 +2843,11 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "ethiopian-festivals-travel-guide",
     title: "Ethiopian Festivals 2027: Dates, Where to Go and How to Attend",
-    description: "Genna is January 7, 2027, Timkat January 19, Fasika (Easter) May 2, and Meskel September 28. Dates for every major festival, where to see them while the north is off limits, and how to attend as a visitor.",
+    description: "Genna is January 7, 2027, Timket January 19, Fasika (Easter) May 2, and Meskel September 28. Dates for every major festival, where to see them while the north is off limits, and how to attend as a visitor.",
     category: "Culture",
     location: "Ethiopia",
     image: "/images/ethiopian-timkat-addis-ababa.jpg",
-    imageAlt: "Orthodox priests hold an icon of Saint Mary beneath ceremonial umbrellas during Timkat in Addis Ababa",
+    imageAlt: "Orthodox priests hold an icon of Saint Mary beneath ceremonial umbrellas during Timket in Addis Ababa",
     imageCredit: {
       label: "Photo by Jean Rebiff\u00e9, Wikimedia Commons, resized",
       url: "https://commons.wikimedia.org/wiki/File:Celebrating_Timkat_in_Ethiopia.jpg",
@@ -2856,8 +2856,8 @@ export const travelGuides: TravelGuide[] = [
     publishedAt: "2026-10-02",
     updatedAt: "2026-12-16",
     readingMinutes: 8,
-    intro: "Ethiopia's biggest festivals in 2027 are Genna (Christmas) on January 7, Timkat (Epiphany) on January 19, Fasika (Easter) on May 2, Enkutatash (New Year) on September 12 and Meskel on September 28. Islamic holidays and Irreecha move each year. With Lalibela and Gondar under travel warnings, Addis Ababa is the best place to see most of them.",
-    advisory: { checkedAt: "2026-12-16", text: "The UK advises against all travel to Amhara and Tigray, and the US says not to travel there. That rules out Genna in Lalibela, Timkat in Gondar and Ashenda in the north for now. Every festival location suggested below is outside those regions. Check the current advice before you book.", links: northAdvisoryLinks },
+    intro: "Ethiopia's biggest festivals in 2027 are Genna (Christmas) on January 7, Timket (Epiphany) on January 19, Fasika (Easter) on May 2, Enkutatash (New Year) on September 12 and Meskel on September 28. Islamic holidays and Irreecha move each year. With Lalibela and Gondar under travel warnings, Addis Ababa is the best place to see most of them.",
+    advisory: { checkedAt: "2026-12-16", text: "The UK advises against all travel to Amhara and Tigray, and the US says not to travel there. That rules out Genna in Lalibela, Timket in Gondar and Ashenda in the north for now. Every festival location suggested below is outside those regions. Check the current advice before you book.", links: northAdvisoryLinks },
     sections: [
       {
         heading: "When are Ethiopia's festivals in 2027?",
@@ -2866,7 +2866,7 @@ export const travelGuides: TravelGuide[] = [
         ],
         bullets: [
           "Genna (Christmas): Thursday, January 7, 2027, with services through the night of January 6",
-          "Timkat (Epiphany): Tuesday, January 19, 2027, with processions on the eve, January 18",
+          "Timket (Epiphany): Tuesday, January 19, 2027, with processions on the eve, January 18",
           "Eid al-Fitr: around March 9 or 10, 2027",
           "Shuwalid in Harar: about a week after Eid al-Fitr, so around mid-March 2027",
           "Fasika (Easter): Sunday, May 2, 2027, after a 55-day fast",
@@ -2878,12 +2878,12 @@ export const travelGuides: TravelGuide[] = [
         links: [{ label: "Ethiopian calendar and time", url: "/guides/ethiopian-calendar-and-time-guide" }],
       },
       {
-        heading: "Where can I see Timkat in 2027?",
+        heading: "Where can I see Timket in 2027?",
         paragraphs: [
           "In Addis Ababa, the biggest gathering is at Jan Meda, a large field in the north of the city. On the eve, January 18, priests carry the tabots, wrapped replicas of the Ark of the Covenant, from churches across the city to Jan Meda, with crowds in white, singing and drums. Prayers run through the night, and on the morning of January 19 the water is blessed and sprinkled over the crowd. The tabots start back to their churches at about 10:00, and Saint Michael churches return theirs the next day.",
-          "Gondar's Fasilides Bath is the most famous Timkat venue, but Gondar is in Amhara and off limits for now. You can see a procession from almost any Orthodox church in Addis, so ask your hotel which church is nearby.",
+          "Gondar's Fasilides Bath is the most famous Timket venue, but Gondar is in Amhara and off limits for now. You can see a procession from almost any Orthodox church in Addis, so ask your hotel which church is nearby.",
         ],
-        links: [{ label: "Timkat in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timkat 2027 travel update", url: "/guides/genna-timkat-2027-holiday-travel" }],
+        links: [{ label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }, { label: "Genna and Timket 2027 travel update", url: "/guides/genna-timkat-2027-holiday-travel" }],
       },
       {
         heading: "How is Genna celebrated?",
@@ -2894,7 +2894,7 @@ export const travelGuides: TravelGuide[] = [
         links: [
           { label: "Genna in Addis Ababa, hour by hour", url: "/guides/genna-ethiopian-christmas-addis-ababa" },
           { label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" },
-          { label: "What to wear for Genna and Timkat", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
+          { label: "What to wear for Genna and Timket", url: "/guides/what-to-wear-genna-timkat-shiro-meda" },
         ],
       },
       {
@@ -2931,7 +2931,7 @@ export const travelGuides: TravelGuide[] = [
           "Crowds can be very large. Keep your phone and cash in a front pocket, agree a meeting point with your group, and plan to walk part of the way home, because roads close and ride apps surge.",
         ],
         bullets: [
-          "Book hotels early for Timkat and Meskel weeks",
+          "Book hotels early for Timket and Meskel weeks",
           "Expect banks and offices to close on the main day",
           "During Ramadan, many cafes and restaurants in Muslim areas close in the daytime",
         ],
@@ -2940,7 +2940,7 @@ export const travelGuides: TravelGuide[] = [
     ],
     relatedTourQuery: "Cultural",
     sources: [
-      { label: "UNESCO: Ethiopian Epiphany (Timkat)", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" },
+      { label: "UNESCO: Ethiopian Epiphany (Timket)", url: "https://ich.unesco.org/en/RL/ethiopian-epiphany-01491" },
       { label: "UNESCO: Commemoration feast of the finding of the True Holy Cross (Meskel)", url: "https://ich.unesco.org/en/RL/commemoration-feast-of-the-finding-of-the-true-holy-cross-of-christ-00858" },
       { label: "Visit Ethiopia: Irreecha", url: "https://visitethiopia.et/event/irreecha" },
       { label: "UNESCO: Shuwalid festival", url: "https://ich.unesco.org/en/RL/shuwalid-festival-01845" },
@@ -3264,7 +3264,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "What should I book before I go?",
         paragraphs: [
-          "Book the two domestic flights early, especially around Genna and Timkat in January. Ethiopian Airlines often has lower domestic fares if you also fly into Ethiopia with them, so check before you buy separately. Arrange your Harar hotel and the Dire Dawa airport transfer in advance.",
+          "Book the two domestic flights early, especially around Genna and Timket in January. Ethiopian Airlines often has lower domestic fares if you also fly into Ethiopia with them, so check before you buy separately. Arrange your Harar hotel and the Dire Dawa airport transfer in advance.",
         ],
         bullets: [
           "Tourist e-visa from evisa.gov.et",
@@ -3280,7 +3280,7 @@ export const travelGuides: TravelGuide[] = [
   {
     slug: "best-time-to-visit-ethiopia",
     title: "Best Time to Visit Ethiopia: A Month-by-Month Guide",
-    description: "October to February is the best time for most of Ethiopia: dry highland days and the Genna and Timkat festivals. The south and the Danakil run on different seasons. Here is when to go where.",
+    description: "October to February is the best time for most of Ethiopia: dry highland days and the Genna and Timket festivals. The south and the Danakil run on different seasons. Here is when to go where.",
     category: "Trip planning",
     location: "Ethiopia",
     image: "/images/blue-nile-falls-ethiopia-august.jpg",
@@ -3293,7 +3293,7 @@ export const travelGuides: TravelGuide[] = [
     publishedAt: "2026-09-15",
     updatedAt: "2026-12-09",
     readingMinutes: 8,
-    intro: "October to February is the best time to visit most of Ethiopia. The main rains are over, highland skies are clear, and Genna (January 7) and Timkat (January 19 in 2027) both fall in this window. The south and the Danakil run on different seasons, so pick your months by region, not by one national forecast.",
+    intro: "October to February is the best time to visit most of Ethiopia. The main rains are over, highland skies are clear, and Genna (January 7) and Timket (January 19 in 2027) both fall in this window. The south and the Danakil run on different seasons, so pick your months by region, not by one national forecast.",
     advisory: { checkedAt: "2026-12-09", text: "October to February is the dry season, but most of the northern route is under travel warnings. As of early December, the UK still advises against all travel to Amhara and Tigray, which include Lalibela, Gondar, Bahir Dar, the Simien Mountains and Aksum, and the US says not to travel there. Local operators report that the area has been calm and that some northern flights are running again. Until the official advice changes, most travel insurance won't cover a trip there, so check your policy before you book.", links: northAdvisoryLinks },
     sections: [
       {
@@ -3307,7 +3307,7 @@ export const travelGuides: TravelGuide[] = [
           "Trekking in the Simien or Bale Mountains: October to March",
           "Danakil Depression: November to March",
           "Omo Valley: November to February, avoiding late March to June",
-          "Festivals: early January for Genna and Timkat, late September for Meskel",
+          "Festivals: early January for Genna and Timket, late September for Meskel",
         ],
       },
       {
@@ -3316,8 +3316,8 @@ export const travelGuides: TravelGuide[] = [
           "Here is the highland pattern, with notes where other regions differ. Festival dates are for 2027.",
         ],
         bullets: [
-          "January: dry and the busiest month. Genna is January 7 and Timkat January 19. Book flights and hotels months ahead.",
-          "February: still dry in the highlands, warmer, with fewer visitors after Timkat. A good month for trekking.",
+          "January: dry and the busiest month. Genna is January 7 and Timket January 19. Book flights and hotels months ahead.",
+          "February: still dry in the highlands, warmer, with fewer visitors after Timket. A good month for trekking.",
           "March: warm and mostly dry in the north. Belg showers start in places. The Danakil starts getting very hot.",
           "April and May: belg rains, usually short afternoon showers in the highlands. The Omo Valley is at its wettest. Fasika, Ethiopian Easter, is May 2, 2027.",
           "June to August: kiremt. Heavy rain in the highlands, muddy trails, cloud on the peaks and slow roads. The Blue Nile Falls are at full flow.",
@@ -3332,7 +3332,7 @@ export const travelGuides: TravelGuide[] = [
         heading: "When should I visit Lalibela, Gondar and the Simien Mountains?",
         paragraphs: [
           "Go between October and March. In the Simien Mountains, the rains fall mostly from June to August and often last into the first half of September. October brings green slopes and wildflowers. November to February has the clearest views but cold nights at camp.",
-          "Genna in Lalibela and Timkat in Gondar are the biggest events of the northern year. Rooms in both towns sell out early, and services and processions take priority over sightseeing. If you want quiet churches, go in February, March or November.",
+          "Genna in Lalibela and Timket in Gondar are the biggest events of the northern year. Rooms in both towns sell out early, and services and processions take priority over sightseeing. If you want quiet churches, go in February, March or November.",
         ],
         links: [
           { label: "Tankua's Lalibela travel guide", url: "/guides/lalibela-travel-guide" },
@@ -3368,7 +3368,7 @@ export const travelGuides: TravelGuide[] = [
         ],
         bullets: [
           "Genna, Ethiopian Christmas: Thursday, January 7, after an overnight service on January 6",
-          "Timkat, Epiphany: Tuesday, January 19, with Ketera processions on January 18",
+          "Timket, Epiphany: Tuesday, January 19, with Ketera processions on January 18",
           "Fasika, Ethiopian Easter: Sunday, May 2, after the 55-day Lent fast",
           "Enkutatash, Ethiopian New Year: Sunday, September 12",
           "Meskel: Tuesday, September 28, with the Demera bonfire the evening before",
@@ -3381,7 +3381,7 @@ export const travelGuides: TravelGuide[] = [
       {
         heading: "When is Ethiopia quietest?",
         paragraphs: [
-          "Mid-December to late January is the peak. Diaspora families fly home for Genna and festival visitors arrive for Timkat, so flights into Addis and northern hotels fill first. February, March and November give you dry weather with fewer people.",
+          "Mid-December to late January is the peak. Diaspora families fly home for Genna and festival visitors arrive for Timket, so flights into Addis and northern hotels fill first. February, March and November give you dry weather with fewer people.",
           "June to August is the quietest stretch. It suits travelers who want Addis, the south or a relaxed pace, and who don't mind rain most afternoons.",
         ],
       },
@@ -3848,7 +3848,7 @@ export const travelGuides: TravelGuide[] = [
           "Turn off the flash and switch your phone to silent",
           "Ask before photographing priests, worshippers or church interiors",
         ],
-        links: [{ label: "What to wear for Genna, Timkat and Shiro Meda", url: "/guides/what-to-wear-genna-timkat-shiro-meda" }],
+        links: [{ label: "What to wear for Genna, Timket and Shiro Meda", url: "/guides/what-to-wear-genna-timkat-shiro-meda" }],
       },
       {
         heading: "Can I take photos of people in Ethiopia?",
