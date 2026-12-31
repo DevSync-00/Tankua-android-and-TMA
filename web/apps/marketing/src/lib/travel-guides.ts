@@ -29,6 +29,178 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "ethiopia-trip-cost",
+    title: "How Much Does a Trip to Ethiopia Cost in 2027?",
+    description: "Plan on about US$45 to US$80 a day in Addis Ababa on a budget, or US$150 to US$175 in a mid-range hotel. Prices for rooms, food, taxis, museums, day trips, flights and the visa, checked December 31, 2026.",
+    category: "Travel planning",
+    location: "Ethiopia",
+    image: "/images/addis-ababa-fruit-shop-night.jpg",
+    imageAlt: "A fruit and vegetable shop lit up at night on a street in Addis Ababa, with people sitting outside under orange awnings",
+    imageCredit: {
+      label: "Photo by Jean Rebiffé, Wikimedia Commons, July 2014, cropped and resized",
+      url: "https://commons.wikimedia.org/wiki/File:01_-_Vegetable_shop_by_night_in_Addis_Ababa,_Ethiopia.jpg",
+      license: { label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/" },
+    },
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    readingMinutes: 7,
+    intro: "For one person in Addis Ababa, plan on about US$45 to US$80 a day on a budget, US$150 to US$175 with a mid-range hotel, and US$380 or more with a five-star room and a private driver. Two people sharing a mid-range room pay about US$95 to US$110 each. That doesn't include your international flight, visa or travel insurance. Your hotel makes the biggest difference. Food, coffee and rides are cheap.",
+    sections: [
+      {
+        heading: "How much money do I need per day in Addis Ababa?",
+        paragraphs: ["These are our own estimates for one person, added up from the prices further down. Room costs include about 30% for taxes and service, which booking sites often leave out."],
+        bullets: [
+          "Budget, US$45 to US$80: a simple room, two local meals and a couple of coffees, a few app rides, one cheap museum.",
+          "Mid-range, US$150 to US$175: a mid-range hotel in Kazanchis or Bole, one meal out at a well-known restaurant, app rides all day, one bigger ticket such as Unity Park or the Adwa museum.",
+          "Comfortable, from US$380: a five-star hotel, hotel restaurants, and a car with a driver for the day.",
+          "Two people sharing a mid-range room: about US$95 to US$110 each.",
+        ],
+      },
+      {
+        heading: "What does a week in Ethiopia cost?",
+        paragraphs: [
+          "Here's a week based in Addis Ababa, with the visa, a SIM card and airport rides included. Your flight to Ethiopia, insurance, shopping and tips are extra.",
+          "Flying to Harar for a night or two adds about US$100 for the return flight to Dire Dawa at the cheapest fare, plus the road transfer and a guide.",
+        ],
+        bullets: [
+          "Budget, one person: about US$530, with no paid day trip.",
+          "Mid-range, one person: about US$1,325, with one day trip.",
+          "Mid-range, two people sharing: about US$865 each, with one day trip.",
+        ],
+        links: [
+          { label: "7-day Ethiopia itinerary", url: "/guides/7-day-ethiopia-itinerary-first-time-visitors" },
+          { label: "Harar travel guide", url: "/guides/harar-travel-guide" },
+        ],
+      },
+      {
+        heading: "Why do prices online disagree so much?",
+        paragraphs: [
+          "Mostly because of the exchange rate. Before the birr was floated in July 2024, a dollar bought between 50 and 60 birr. On December 31, 2026, the Commercial Bank of Ethiopia was buying dollars at about 161 birr. Some guides labelled 2026 still convert at 57, so their dollar prices are wrong.",
+          "Prices in birr have gone up too. Inflation was 14.6% in the year to October 2026. If a page gives a price with no date, or uses an exchange rate far from 160, don't plan around it.",
+          "Some budget calculators say you can do Addis on US$11 a day. We couldn't find a way to make that work with a room, food and transport at today's prices.",
+        ],
+        links: [{ label: "Money in Ethiopia: cash, cards and ATMs", url: "/guides/money-in-ethiopia-birr-cash-cards-telebirr" }],
+      },
+      {
+        heading: "How much is a hotel in Addis Ababa?",
+        paragraphs: [
+          "One travel site's 2026 averages put a mid-range room at about US$96 a night in Bole, US$75 in Kazanchis and US$43 in Piassa. Budget rooms average US$43, US$32 and US$16 in the same areas. Another guide, updated in September 2026, gives US$180 to US$300 for five-star hotels.",
+          "Then check the tax. VAT is 15%, the city has charged a 5% tax on rooms since June 2026, and many hotels add service, often around 10%. A US$75 room can end up close to US$100. Ask for the full total in writing.",
+          "Rooms get harder to find around Genna, Timket and the African Union summit in February, so book those dates early.",
+        ],
+        links: [{ label: "Where to stay in Addis Ababa", url: "/guides/where-to-stay-addis-ababa" }],
+      },
+      {
+        heading: "How much is food and coffee?",
+        paragraphs: ["Local food is good value, and you can eat well for under US$15 a day. Hotel restaurants cost much closer to European prices. The first three figures come from Numbeo in December 2026, where only 22 people had sent in prices, so treat them as a guide."],
+        bullets: [
+          "Simple local meal: about US$4, or 650 birr",
+          "Three-course dinner for two, mid-range: about US$45",
+          "Local beer: about US$0.80, or 130 birr",
+          "Traditional meal at a well-known restaurant: US$12 to US$20",
+          "Main course in a big hotel: US$15 to US$30, before tax and service",
+          "Macchiato at a city cafe: 120 birr, or about US$0.75, on one cafe's October 2026 menu. Coffee from a street seller costs much less.",
+        ],
+        links: [
+          { label: "What to eat in Ethiopia and how to order", url: "/guides/ethiopian-food-guide" },
+          { label: "Fasting food before Genna", url: "/guides/ethiopian-fasting-food-before-genna" },
+        ],
+      },
+      {
+        heading: "How much are taxis and transport?",
+        paragraphs: ["Use a ride app and you'll see the price before you get in. The airport is where people overpay. A local driver company says taxis there ask foreigners for US$30 to US$60, for a trip that costs a few dollars on an app. The company sells its own pickups, so bear that in mind, but the gap is real."],
+        bullets: [
+          "App ride from Bole airport to the centre: about 400 to 1,200 birr, or US$2.50 to US$7.50",
+          "Pre-booked airport pickup: from about US$30 a car. Some hotels do it free, so ask first.",
+          "Minibus: 10 birr for a short hop, up to about 55 birr for the longest city routes, after a rise in March 2026",
+          "Car with a driver in the city: from US$60 to US$75 a day for the whole car",
+        ],
+        links: [{ label: "Getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }],
+      },
+      {
+        heading: "How much are museums and sights?",
+        paragraphs: ["Foreign visitors pay more than Ethiopians at most places. The big-ticket sights are priced in dollars, and the older museums are very cheap. Carry small birr notes and a few dollars."],
+        bullets: [
+          "National Museum, home of Lucy: about 100 to 300 birr",
+          "Adwa Victory Memorial: US$10",
+          "Unity Park: US$20, or US$50 with the palace buildings",
+          "National Palace Museum: reported between US$25 and US$50",
+          "Science Museum: 400 birr",
+          "Friendship Park: about 120 to 140 birr",
+        ],
+        links: [{ label: "Best things to do in Addis Ababa", url: "/guides/best-things-to-do-addis-ababa" }],
+      },
+      {
+        heading: "How much do tours and day trips cost?",
+        paragraphs: [
+          "A guided city tour is usually listed at US$40 to US$100 a person, and a day trip out of the city at US$50 to US$115. A car and driver to the Bishoftu lakes starts at about US$80 for the whole car, so for two or more people that can work out cheaper than a tour.",
+          "Before you compare prices, ask what's included: fuel, entry fees, lunch, the guide, and whether the price is per person or per car.",
+        ],
+        links: [
+          { label: "Day trips you can take right now", url: "/guides/day-trips-from-addis-ababa" },
+          { label: "Browse trips on Tankua", url: "/tours" },
+        ],
+      },
+      {
+        heading: "How much are flights inside Ethiopia?",
+        paragraphs: [
+          "On December 31, 2026, Ethiopian Airlines listed return flights from Addis to Dire Dawa, the airport for Harar, from 16,371 birr, or about US$100. That was the price on most January dates shown. One Genna date was double, at 33,675 birr.",
+          "Those fares are from the airline's Ethiopia site, in birr. We couldn't confirm that you'll see the same price when you book from abroad, so check with your own dates.",
+        ],
+      },
+      {
+        heading: "How much is the Ethiopia visa?",
+        paragraphs: ["A tourist e-visa is listed at US$62 for 30 days and US$152 for 90 days, both single entry. Two independent visa guides give those same fees from the official portal, one of them checked on December 30, 2026. We couldn't load the fee table ourselves, so go by the price you see when you apply. Use only evisa.gov.et, because other sites add their own charges."],
+        links: [
+          { label: "Official Ethiopian e-visa site", url: "https://www.evisa.gov.et/" },
+          { label: "Ethiopia travel requirements", url: "/guides/ethiopia-travel-requirements" },
+        ],
+      },
+      {
+        heading: "What do people forget to budget for?",
+        paragraphs: ["Add 10 to 15% on top of your total, and check these before you go."],
+        bullets: [
+          "Travel insurance that covers the places on your route. Many policies don't pay out where your government advises against travel.",
+          "A SIM card with data: about US$10 for a week.",
+          "Tips: rounding up or about 10% in restaurants, and something for guides and drivers.",
+          "Camera tickets: 2,000 birr at the Adwa memorial.",
+        ],
+        links: [
+          { label: "SIM cards and eSIMs in Ethiopia", url: "/guides/ethiopia-sim-card-esim-mobile-data" },
+        ],
+      },
+      {
+        heading: "How can I spend less?",
+        paragraphs: ["Start with the room, because that's where most of the money goes."],
+        bullets: [
+          "Stay in Kazanchis or Piassa instead of Bole.",
+          "Share a car and driver with other travellers.",
+          "Eat your main meal at lunch in a busy local place.",
+          "Buy a SIM at the airport so you can use ride apps from the first day.",
+          "Watch a Genna or Timket procession. They're free.",
+        ],
+        links: [{ label: "Timket in Addis Ababa, hour by hour", url: "/guides/timkat-addis-ababa-jan-meda" }],
+      },
+    ],
+    relatedTourQuery: "Addis Ababa",
+    sources: [
+      { label: "Addis Fortune: Commercial Bank of Ethiopia exchange rates (December 31, 2026)", url: "https://exchange.addisfortune.news/bank/commercial-bank-of-ethiopia" },
+      { label: "The Rio Times: Ethiopia inflation, October 2026", url: "https://www.riotimesonline.com/?s=ethiopia+inflation" },
+      { label: "Numbeo: prices in Addis Ababa, December 2026", url: "https://www.numbeo.com/cost-of-living/in/Addis-Ababa" },
+      { label: "Ethiopia Visitors Hub: cost of visiting Addis Ababa, updated September 2026", url: "https://ethiopiavisitorshub.com/cost-of-visiting-addis-ababa/" },
+      { label: "Cafeography: coffee prices, November 2026", url: "https://www.cafeography.com/guides/coffee-prices-around-the-world" },
+      { label: "Ethiopia Driver: Bole airport taxi prices, updated December 2026", url: "https://ethiopiadriver.com/ethiopia/bole-airport-taxi-price" },
+      { label: "Ethiopia Driver: car with driver and day trip prices", url: "https://ethiopiadriver.com/private-driver/private-driver-addis-ababa" },
+      { label: "Drive Ethiopia: car with driver prices", url: "https://driveethiopia.com/ethiopia-car-rental/car-with-driver/" },
+      { label: "Borkena: minibus and bus fare rise, March 2026", url: "https://borkena.com/ethiopia-addis-ababa-city-administration-introduce-fare-hike/" },
+      { label: "Hess Travel Ethiopia: tour prices, checked July 2026", url: "https://hesstravelethiopia.com/ethiopia-tours/" },
+      { label: "Ethiopian Airlines: Addis Ababa to Dire Dawa fares", url: "https://www.ethiopianairlines.com/en-et/flights-from-addis-ababa-to-dire-dawa" },
+      { label: "Drive Ethiopia: visa fees, checked December 30, 2026", url: "https://driveethiopia.com/blog/ethiopia-e-visa-application/" },
+      { label: "eVisa Ethiopia Help: visa fees, updated December 2, 2026", url: "https://evisaethiopia.help/" },
+      { label: "PwC: Ethiopia VAT rate", url: "https://taxsummaries.pwc.com/ethiopia/corporate/other-taxes" },
+    ],
+  },
+  {
     slug: "is-addis-ababa-safe",
     title: "Is Addis Ababa Safe? What Visitors Need to Know in 2027",
     description: "Is Addis Ababa safe to visit right now? What UK, US, Canadian and Irish travel advice says, which areas need care, common street tricks, taxis, solo women, Genna and Timket crowds, and who to call.",
@@ -711,6 +883,7 @@ export const travelGuides: TravelGuide[] = [
           "Kazanchis: about US$75, with budget rooms around US$32.",
           "Piassa: about US$43, with budget rooms around US$16.",
         ],
+        links: [{ label: "How much a trip to Ethiopia costs in 2027", url: "/guides/ethiopia-trip-cost" }],
       },
       {
         heading: "Is there a hotel tax in Addis Ababa?",
@@ -1740,6 +1913,7 @@ export const travelGuides: TravelGuide[] = [
           "Small notes help at church gates, coffee stalls and markets. Ask for 50 and 100 birr notes when you change money, and keep a stack of them separate from the larger notes.",
         ],
         links: [
+          { label: "How much a trip to Ethiopia costs in 2027", url: "/guides/ethiopia-trip-cost" },
           { label: "Genna and Timket 2027: dates and holiday travel", url: "/guides/genna-timkat-2027-holiday-travel" },
           { label: "Can you leave Addis Ababa airport during a layover?", url: "/guides/addis-ababa-airport-layover" },
         ],
@@ -3075,7 +3249,7 @@ export const travelGuides: TravelGuide[] = [
       license: { label: "CC0", url: "https://creativecommons.org/publicdomain/zero/1.0/" },
     },
     publishedAt: "2026-09-30",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-31",
     readingMinutes: 7,
     intro: "Most visitors to Ethiopia need a visa. Apply for a tourist e-visa on evisa.gov.et before you travel, choosing 30 or 90 days, and fly into Addis Ababa Bole International Airport. Your passport must be machine-readable and valid for at least 6 months after you arrive. You need a yellow fever certificate if you're coming from a country with yellow fever risk.",
     sections: [
@@ -3084,9 +3258,9 @@ export const travelGuides: TravelGuide[] = [
         paragraphs: [
           "Yes, unless you hold an Ethiopian Origin ID (the Yellow Card), an Ethiopian residence permit or a diplomatic ID. Citizens of a few neighbouring countries have different rules, so check the official site for your passport.",
           "The tourist e-visa is the simplest route. Apply on evisa.gov.et, the Ethiopian Immigration and Citizenship Service's official site, with a colour scan of your passport and a passport photo. Choose 30 or 90 days, single entry. Copycat sites charge extra, so check the address before you pay.",
-          "The fee is shown when you apply. Published figures vary between sources, so rely on the official site rather than a blog. A tourist visa doesn't allow any work, including volunteering.",
+          "The fee is shown when you apply. In December 2026, two visa guides listed the official fees as US$62 for 30 days and US$152 for 90. Fees change, so go by what evisa.gov.et shows you. A tourist visa doesn't allow any work, including volunteering.",
         ],
-        links: [{ label: "Official Ethiopian e-visa site", url: "https://www.evisa.gov.et/" }],
+        links: [{ label: "How much a trip to Ethiopia costs in 2027", url: "/guides/ethiopia-trip-cost" }, { label: "Official Ethiopian e-visa site", url: "https://www.evisa.gov.et/" }],
       },
       {
         heading: "Where do I have to arrive with an e-visa?",
@@ -3272,7 +3446,7 @@ export const travelGuides: TravelGuide[] = [
           "Harar accommodation and airport transfer",
           "Travel insurance that covers medical evacuation",
         ],
-        links: [{ label: "Ethiopia travel requirements", url: "/guides/ethiopia-travel-requirements" }],
+        links: [{ label: "How much a trip to Ethiopia costs in 2027", url: "/guides/ethiopia-trip-cost" }, { label: "Ethiopia travel requirements", url: "/guides/ethiopia-travel-requirements" }],
       },
     ],
     relatedTourQuery: "Ethiopia",
