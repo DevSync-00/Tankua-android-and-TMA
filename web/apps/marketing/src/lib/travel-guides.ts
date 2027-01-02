@@ -29,6 +29,122 @@ const northAdvisoryLinks: GuideLink[] = [
 
 export const travelGuides: TravelGuide[] = [
   {
+    slug: "bishoftu-day-trip-from-addis-ababa",
+    title: "Bishoftu Day Trip from Addis Ababa: Lakes, Costs and How to Get There",
+    description: "Bishoftu's crater lakes are about an hour from Addis Ababa by expressway. Which lake to choose, what a car or minibus costs, a simple day plan and current travel advice, checked January 2, 2027.",
+    category: "Destinations",
+    location: "Bishoftu",
+    image: "/images/lake-kuriftu-bishoftu-steps.jpg",
+    imageAlt: "Stone steps lined with bougainvillea leading down to Lake Kuriftu in Bishoftu, with two people walking towards the water",
+    imageCredit: {
+      label: "Photo by Ninaras, Wikimedia Commons, December 2017, resized",
+      url: "https://commons.wikimedia.org/wiki/File:Kuriftu_Lake_in_Bishoftu,_Ethiopia.jpg",
+      license: { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
+    },
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    readingMinutes: 5,
+    intro: "Bishoftu is the easiest way to get out of Addis Ababa for a day. It's about 45 to 50 km south-east of the city, roughly an hour on the expressway, and the town is built around a group of crater lakes. Pick one lake for lunch and one for a walk, and you can be back before dark. A car with a driver starts at about US$80 for up to four people.",
+    advisory: {
+      checkedAt: "2027-01-02",
+      text: "The UK advises against all but essential travel to most of East Shewa zone, where Bishoftu is. It makes an exception for the Addis Ababa to Adama expressway and the area within 10 km of it between Addis and Bishoftu. On December 23, 2026 it added the A7 road in East Shewa to its warnings, so don't carry on south from Bishoftu towards the Rift Valley lakes. Check again the day before you go.",
+      links: [
+        { label: "UK travel advice for Ethiopia", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      ],
+    },
+    sections: [
+      {
+        heading: "Which Bishoftu lake should I visit?",
+        paragraphs: ["Two lakes are enough for one day. Much of the shoreline belongs to hotels and resorts, so the lake you pick often comes down to where you want to eat."],
+        bullets: [
+          "Lake Babogaya: lakeside lodges, with Mount Yerer behind the water. Good for a long lunch.",
+          "Lake Kuriftu: the smallest, and home to the big Kuriftu resort.",
+          "Lake Hora: about 2 km from the centre, with birds and a footpath. Ethiopia's tourism site advises against walking it alone.",
+          "Lake Bishoftu: closest to the middle of town, with views down from the crater rim.",
+          "Chelekleka: a shallow seasonal wetland rather than a crater lake. Go for the birds, which can include flamingos and pelicans.",
+        ],
+      },
+      {
+        heading: "How do I get from Addis Ababa to Bishoftu?",
+        paragraphs: [
+          "Most people go by car. The expressway takes 45 minutes to an hour in light traffic, and getting out of Addis is the slow part. The old road through Akaki and Dukem has no toll but usually takes longer.",
+          "Shared minibuses are much cheaper. The train isn't a safe plan for a day trip: Bishoftu has a station, but sources disagree on whether passenger trains stop there, and a timetable checked in December 2026 doesn't list it.",
+        ],
+        bullets: [
+          "Car and driver: from about US$80 return for one to four people. One company's price includes fuel, tolls and parking, but not meals or boats.",
+          "Minibus: one guide gives 60 to 150 birr each way, taking 1 to 1.5 hours. Ask the fare before you get in.",
+          "Around town: a short bajaj ride is listed at 10 to 50 birr.",
+        ],
+        links: [{ label: "Getting around Addis Ababa", url: "/guides/getting-around-addis-ababa" }],
+      },
+      {
+        heading: "What does a day in Bishoftu cost?",
+        paragraphs: [
+          "Transport is the biggest cost, so it helps to go as a group. Four people sharing a US$80 car pay US$20 each, plus lunch and anything they do at the lake.",
+          "We couldn't confirm a current day-pass price for the Kuriftu resort, or a fixed entry fee for the lakes. Call the place you plan to visit and ask what it costs to come in, and whether that includes food or the pool.",
+        ],
+        links: [{ label: "How much a trip to Ethiopia costs in 2027", url: "/guides/ethiopia-trip-cost" }],
+      },
+      {
+        heading: "Is Kuriftu Water Park worth adding?",
+        paragraphs: [
+          "If you're travelling with children, probably. It takes up most of a day, so treat it as the whole trip instead of squeezing it in between lakes.",
+          "On January 2, 2027, the park's ticket site listed 2,400 birr for anyone 12 and over and 2,100 birr for younger children. Those tickets work until April 1, 2027 and can't be refunded. The site doesn't give opening hours, so call 9693 before you pay.",
+        ],
+        links: [{ label: "Kuriftu Water Park tickets", url: "https://gwp.kurifturesorts.com/" }],
+      },
+      {
+        heading: "What does a good day look like?",
+        paragraphs: ["This plan leaves time for traffic and gets you back in daylight."],
+        bullets: [
+          "8:00 a.m. Leave Addis.",
+          "9:30 a.m. Walk by Lake Hora with someone else or a local guide.",
+          "11:30 a.m. Stop for coffee and the view over Lake Bishoftu.",
+          "1:00 p.m. Have lunch at Lake Babogaya or Lake Kuriftu. Book ahead at weekends.",
+          "3:30 p.m. Start back. Sunset is a little after 6 p.m. in January.",
+        ],
+      },
+      {
+        heading: "Can I swim in the lakes?",
+        paragraphs: ["Don't count on it. Advice differs from lake to lake, the crater sides are steep, and you shouldn't expect a lifeguard. Ask the lodge before you get in, or choose somewhere with a pool."],
+      },
+      {
+        heading: "What should I know before I go?",
+        bullets: [
+          "Don't photograph military sites or personnel. Bishoftu is home to the Ethiopian Air Force.",
+          "Bring cash in birr. Cards and ATMs are less reliable than in Addis.",
+          "Stay on clear paths around the crater rims.",
+          "Ask your driver about fuel the day before. Shortages this season have meant long queues.",
+          "Genna is on Thursday, January 7, so check that restaurants are open if you go that day.",
+        ],
+        paragraphs: ["Bishoftu is also called Debre Zeyit or Debre Zeit. Drivers and older maps use both names."],
+      },
+      {
+        heading: "Should I stay overnight?",
+        paragraphs: ["Stay if you want a slow evening by the water or an early start for the birds. Otherwise one day is enough. Nights by the lakes get cool, so pack a layer."],
+        links: [
+          { label: "A night beside Bishoftu's lakes", url: "/weekend/outings/bishoftu-lakes-overnight" },
+          { label: "Other day trips from Addis Ababa", url: "/guides/day-trips-from-addis-ababa" },
+          { label: "Browse trips on Tankua", url: "/tours" },
+        ],
+      },
+    ],
+    relatedTourQuery: "Bishoftu",
+    showRelatedDepartures: true,
+    sources: [
+      { label: "UK FCDO: Ethiopia warnings and insurance (updated December 23, 2026)", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/warnings-and-insurance" },
+      { label: "UK FCDO: Ethiopia regional risks", url: "https://www.gov.uk/foreign-travel-advice/ethiopia/regional-risks" },
+      { label: "Visit Ethiopia: Bishoftu", url: "https://www.visitethiopia.et/space/bishoftu" },
+      { label: "Ethiopia Driver: what to do in Bishoftu, updated December 2026", url: "https://ethiopiadriver.com/ethiopia/what-is-there-to-do-in-bishoftu-debre-zeit" },
+      { label: "Ethiopia Driver: Addis to Bishoftu by car, updated December 2026", url: "https://ethiopiadriver.com/ethiopia/how-long-addis-ababa-to-bishoftu-by-car" },
+      { label: "Ethiopia Driver: Bishoftu day trip price", url: "https://ethiopiadriver.com/private-driver/bishoftu-day-trip" },
+      { label: "Kuriftu Water Park: ticket prices, checked January 2, 2027", url: "https://gwp.kurifturesorts.com/" },
+      { label: "TravelDojo: Bishoftu transport fares", url: "https://www.traveldojo.com/bishoftu/" },
+      { label: "Ethiopia Railway (independent site): timetable, checked December 17, 2026", url: "https://ethiopiarailway.com/train-schedule/" },
+      { label: "Wikipedia: Bishoftu", url: "https://en.wikipedia.org/wiki/Bishoftu" },
+    ],
+  },
+  {
     slug: "ethiopia-trip-cost",
     title: "How Much Does a Trip to Ethiopia Cost in 2027?",
     description: "Plan on about US$45 to US$80 a day in Addis Ababa on a budget, or US$150 to US$175 in a mid-range hotel. Prices for rooms, food, taxis, museums, day trips, flights and the visa, checked December 31, 2026.",
@@ -2329,7 +2445,7 @@ export const travelGuides: TravelGuide[] = [
           "UK advice covers most of East Shewa zone, but it makes an exception for the expressway and the area within 10 km of it between Addis and Bishoftu. The lakes are inside that exception. Stay in the Bishoftu area rather than continuing to places off the expressway such as Sodere.",
           "Bishoftu also works as an overnight trip if you'd like a slower pace and a lakeside breakfast.",
         ],
-        links: [{ label: "Tankua's Bishoftu lakes overnight", url: "/weekend/outings/bishoftu-lakes-overnight" }],
+        links: [{ label: "Bishoftu day trip: lakes, costs and how to get there", url: "/guides/bishoftu-day-trip-from-addis-ababa" }, { label: "Tankua's Bishoftu lakes overnight", url: "/weekend/outings/bishoftu-lakes-overnight" }],
       },
       {
         heading: "Melka Kunture, Adadi Mariam, and Tiya: one day, three eras",
